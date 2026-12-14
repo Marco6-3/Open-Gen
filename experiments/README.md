@@ -1,5 +1,7 @@
 # OpenGen-Lab: December 2026 simulation baseline
 
+> **继续研究请先读 [NEXT.md](../NEXT.md)**。本页记录 exp_001–006。下方全量复现脚本会重写历史实验目录。
+
 This snapshot records exp_001–exp_006 from a CPU-only 2D synthetic kinematics and quasi-static contact simulator, built on a third-party Open-Gen implementation. It is not a replication of Generalist AI's GEN models or of a real-robot result. Positive and negative outcomes are retained.
 
 - [Original research mission](GEN-Research-Mission.md)

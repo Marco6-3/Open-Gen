@@ -1,3 +1,7 @@
+> **OpenGen-Lab 研究分支**　[从这里接手下一轮实验](NEXT.md) · [实验归档与审阅](experiments/README.md)
+>
+> 下方为上游架构介绍。本分支的实验使用二维合成仿真。继续研究请先看当前任务和 GPU 验收步骤。
+
 <img src="./images/open-gen.svg" width="620px"></img>
 
 ## Open-Gen
