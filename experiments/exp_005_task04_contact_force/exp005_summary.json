@@ -1,0 +1,1187 @@
+{
+  "experiment_id": "exp_005_task04_contact_force",
+  "seeds": [
+    401,
+    402,
+    403
+  ],
+  "wall_seconds": 1135.743,
+  "stage_wall_seconds": {
+    "ablation_demo_only": 377.617,
+    "ablation_no_online": 372.026,
+    "full": 386.1
+  },
+  "contact_model_scope": "Quasi-static linear normal contact law F_n = k * max(0, z_surf - z_ee) + N(0, 0.08^2) in calibrated Newtons; real hardware contact additionally exhibits damping, hysteresis, friction coupling, and probe geometry drift requiring physical force-torque calibration.",
+  "demo_a_vs_b_mean_force_verification_n": {
+    "demo_a_path_mean_n": 6.197802,
+    "demo_b_path_mean_n": 6.197802
+  },
+  "non_learned_and_classical_baselines": {
+    "motion_replay": {
+      "cond1_swap_demo_A_and_B": {
+        "success_rate": 0.0,
+        "force_rmse_n": 2.5654,
+        "peak_force_n_mean": 13.8667,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "cond2_stiffness_transfer": {
+        "success_rate": 0.25,
+        "force_rmse_n": 4.8531,
+        "peak_force_n_mean": 14.24,
+        "peak_violation_rate": 0.5,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "cond3_speed_and_local_pause": {
+        "success_rate": 0.0,
+        "force_rmse_n": 5.5215,
+        "peak_force_n_mean": 16.0,
+        "peak_violation_rate": 1.0,
+        "contact_loss_rate": 0.0625,
+        "incomplete_rate": 0.0
+      },
+      "cond4_unseen_continuous_curves": {
+        "success_rate": 0.0,
+        "force_rmse_n": 4.747,
+        "peak_force_n_mean": 9.6431,
+        "peak_violation_rate": 0.25,
+        "contact_loss_rate": 0.0625,
+        "incomplete_rate": 0.0
+      },
+      "iso_displacement_diagnostic": {
+        "success_rate": 0.0,
+        "force_rmse_n": 2.3152,
+        "peak_force_n_mean": 9.0,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "hard_2d_curved_recess_recovery": {
+        "success_rate": 0.0,
+        "force_rmse_n": 6.9745,
+        "peak_force_n_mean": 20.2667,
+        "peak_violation_rate": 1.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      }
+    },
+    "classical_progress_pi_controller": {
+      "cond1_swap_demo_A_and_B": {
+        "success_rate": 1.0,
+        "force_rmse_n": 0.8243,
+        "peak_force_n_mean": 11.0843,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "cond2_stiffness_transfer": {
+        "success_rate": 0.375,
+        "force_rmse_n": 1.6544,
+        "peak_force_n_mean": 11.0759,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "cond3_speed_and_local_pause": {
+        "success_rate": 1.0,
+        "force_rmse_n": 0.8142,
+        "peak_force_n_mean": 10.9135,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "cond4_unseen_continuous_curves": {
+        "success_rate": 0.5,
+        "force_rmse_n": 1.8221,
+        "peak_force_n_mean": 11.0606,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "iso_displacement_diagnostic": {
+        "success_rate": 1.0,
+        "force_rmse_n": 0.7083,
+        "peak_force_n_mean": 9.975,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "hard_2d_curved_recess_recovery": {
+        "success_rate": 0.0,
+        "force_rmse_n": 2.7765,
+        "peak_force_n_mean": 15.5418,
+        "peak_violation_rate": 0.5,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      }
+    },
+    "oracle_true_stiffness_diagnostic": {
+      "cond1_swap_demo_A_and_B": {
+        "success_rate": 1.0,
+        "force_rmse_n": 0.3512,
+        "peak_force_n_mean": 10.0701,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "cond2_stiffness_transfer": {
+        "success_rate": 1.0,
+        "force_rmse_n": 0.7732,
+        "peak_force_n_mean": 10.0644,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "cond3_speed_and_local_pause": {
+        "success_rate": 1.0,
+        "force_rmse_n": 0.6372,
+        "peak_force_n_mean": 10.0498,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "cond4_unseen_continuous_curves": {
+        "success_rate": 0.875,
+        "force_rmse_n": 0.9163,
+        "peak_force_n_mean": 10.226,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "iso_displacement_diagnostic": {
+        "success_rate": 1.0,
+        "force_rmse_n": 0.433,
+        "peak_force_n_mean": 9.0,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      },
+      "hard_2d_curved_recess_recovery": {
+        "success_rate": 1.0,
+        "force_rmse_n": 1.0868,
+        "peak_force_n_mean": 10.0686,
+        "peak_violation_rate": 0.0,
+        "contact_loss_rate": 0.0,
+        "incomplete_rate": 0.0
+      }
+    }
+  },
+  "learned_policies_across_seeds": {
+    "demo_motion_only_policy": {
+      "cond1_swap_demo_A_and_B": {
+        "success_rate": {
+          "mean": 1.0,
+          "std": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 0.6386,
+          "std": 0.0252,
+          "per_seed": [
+            0.6334,
+            0.6164,
+            0.6659
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 10.5611,
+          "std": 0.225,
+          "per_seed": [
+            10.3446,
+            10.545,
+            10.7938
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cond2_stiffness_transfer": {
+        "success_rate": {
+          "mean": 0.5417,
+          "std": 0.1004,
+          "per_seed": [
+            0.6562,
+            0.5,
+            0.4688
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 1.2909,
+          "std": 0.0885,
+          "per_seed": [
+            1.1997,
+            1.2966,
+            1.3764
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 10.6658,
+          "std": 0.2971,
+          "per_seed": [
+            10.4262,
+            10.5731,
+            10.9982
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cond3_speed_and_local_pause": {
+        "success_rate": {
+          "mean": 0.5,
+          "std": 0.1667,
+          "per_seed": [
+            0.5,
+            0.3333,
+            0.6667
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 1.3756,
+          "std": 0.1951,
+          "per_seed": [
+            1.5634,
+            1.174,
+            1.3893
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 10.6512,
+          "std": 0.6528,
+          "per_seed": [
+            9.8987,
+            11.0667,
+            10.9881
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cond4_unseen_continuous_curves": {
+        "success_rate": {
+          "mean": 0.2083,
+          "std": 0.0722,
+          "per_seed": [
+            0.25,
+            0.125,
+            0.25
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 2.5956,
+          "std": 0.2961,
+          "per_seed": [
+            2.9205,
+            2.5253,
+            2.3409
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 8.4607,
+          "std": 0.5669,
+          "per_seed": [
+            7.9526,
+            8.3573,
+            9.0721
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "iso_displacement_diagnostic": {
+        "success_rate": {
+          "mean": 0.1667,
+          "std": 0.2887,
+          "per_seed": [
+            0.5,
+            0.0,
+            0.0
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 2.4275,
+          "std": 0.1147,
+          "per_seed": [
+            2.513,
+            2.2972,
+            2.4724
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 7.6921,
+          "std": 1.3388,
+          "per_seed": [
+            6.1816,
+            8.1622,
+            8.7324
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "hard_2d_curved_recess_recovery": {
+        "success_rate": {
+          "mean": 0.4028,
+          "std": 0.2646,
+          "per_seed": [
+            0.7083,
+            0.25,
+            0.25
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 1.394,
+          "std": 0.0689,
+          "per_seed": [
+            1.3758,
+            1.3361,
+            1.4702
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 10.9647,
+          "std": 0.2962,
+          "per_seed": [
+            10.6374,
+            11.0426,
+            11.2142
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "no_online_contact_policy": {
+      "cond1_swap_demo_A_and_B": {
+        "success_rate": {
+          "mean": 0.1667,
+          "std": 0.2887,
+          "per_seed": [
+            0.5,
+            0.0,
+            0.0
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 2.7264,
+          "std": 1.4634,
+          "per_seed": [
+            1.4403,
+            4.3187,
+            2.4201
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 12.8942,
+          "std": 3.5667,
+          "per_seed": [
+            9.0749,
+            16.1383,
+            13.4695
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.1667,
+          "std": 0.2887,
+          "per_seed": [
+            0.0,
+            0.5,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cond2_stiffness_transfer": {
+        "success_rate": {
+          "mean": 0.125,
+          "std": 0.125,
+          "per_seed": [
+            0.0,
+            0.125,
+            0.25
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 4.784,
+          "std": 1.3028,
+          "per_seed": [
+            3.4918,
+            6.0972,
+            4.7629
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 13.2723,
+          "std": 3.6136,
+          "per_seed": [
+            9.3743,
+            16.5105,
+            13.9322
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.3854,
+          "std": 0.1985,
+          "per_seed": [
+            0.1562,
+            0.5,
+            0.5
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cond3_speed_and_local_pause": {
+        "success_rate": {
+          "mean": 0.2222,
+          "std": 0.3849,
+          "per_seed": [
+            0.6667,
+            0.0,
+            0.0
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 5.0505,
+          "std": 3.436,
+          "per_seed": [
+            1.5432,
+            8.4104,
+            5.1979
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 17.2435,
+          "std": 6.5336,
+          "per_seed": [
+            10.3931,
+            23.4059,
+            17.9314
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.4444,
+          "std": 0.4194,
+          "per_seed": [
+            0.0,
+            0.8333,
+            0.5
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cond4_unseen_continuous_curves": {
+        "success_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 4.5984,
+          "std": 0.8087,
+          "per_seed": [
+            3.8013,
+            5.4182,
+            4.5756
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 10.5589,
+          "std": 3.5835,
+          "per_seed": [
+            6.6688,
+            13.7252,
+            11.2828
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.2917,
+          "std": 0.2602,
+          "per_seed": [
+            0.0,
+            0.5,
+            0.375
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "iso_displacement_diagnostic": {
+        "success_rate": {
+          "mean": 0.3333,
+          "std": 0.2887,
+          "per_seed": [
+            0.5,
+            0.0,
+            0.5
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 2.426,
+          "std": 0.6965,
+          "per_seed": [
+            2.2483,
+            3.1942,
+            1.8356
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 10.4972,
+          "std": 3.994,
+          "per_seed": [
+            6.198,
+            14.0924,
+            11.2013
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "hard_2d_curved_recess_recovery": {
+        "success_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 6.0077,
+          "std": 2.4311,
+          "per_seed": [
+            3.3111,
+            8.0316,
+            6.6804
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 18.4005,
+          "std": 4.221,
+          "per_seed": [
+            13.6711,
+            21.7856,
+            19.7449
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.6667,
+          "std": 0.5774,
+          "per_seed": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "opengen_contact_policy": {
+      "cond1_swap_demo_A_and_B": {
+        "success_rate": {
+          "mean": 0.8333,
+          "std": 0.2887,
+          "per_seed": [
+            1.0,
+            0.5,
+            1.0
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 0.6475,
+          "std": 0.0495,
+          "per_seed": [
+            0.7002,
+            0.602,
+            0.6402
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 10.2569,
+          "std": 0.2565,
+          "per_seed": [
+            10.0806,
+            10.5512,
+            10.139
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cond2_stiffness_transfer": {
+        "success_rate": {
+          "mean": 0.5625,
+          "std": 0.1624,
+          "per_seed": [
+            0.6562,
+            0.375,
+            0.6562
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 1.1371,
+          "std": 0.0387,
+          "per_seed": [
+            1.1112,
+            1.1186,
+            1.1816
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 10.3793,
+          "std": 0.1714,
+          "per_seed": [
+            10.2059,
+            10.5486,
+            10.3835
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cond3_speed_and_local_pause": {
+        "success_rate": {
+          "mean": 0.6667,
+          "std": 0.1667,
+          "per_seed": [
+            0.6667,
+            0.5,
+            0.8333
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 1.0217,
+          "std": 0.0776,
+          "per_seed": [
+            1.0407,
+            0.9363,
+            1.088
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 10.4472,
+          "std": 0.2936,
+          "per_seed": [
+            10.1462,
+            10.7328,
+            10.4627
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cond4_unseen_continuous_curves": {
+        "success_rate": {
+          "mean": 0.4375,
+          "std": 0.0827,
+          "per_seed": [
+            0.4688,
+            0.5,
+            0.3438
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 1.5316,
+          "std": 0.1169,
+          "per_seed": [
+            1.5137,
+            1.4246,
+            1.6564
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 10.3101,
+          "std": 0.3708,
+          "per_seed": [
+            9.9211,
+            10.6595,
+            10.3497
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "iso_displacement_diagnostic": {
+        "success_rate": {
+          "mean": 1.0,
+          "std": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 0.7668,
+          "std": 0.175,
+          "per_seed": [
+            0.9605,
+            0.72,
+            0.62
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 9.4237,
+          "std": 0.4678,
+          "per_seed": [
+            9.051,
+            9.9487,
+            9.2714
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "hard_2d_curved_recess_recovery": {
+        "success_rate": {
+          "mean": 0.625,
+          "std": 0.375,
+          "per_seed": [
+            1.0,
+            0.625,
+            0.25
+          ]
+        },
+        "force_rmse_n": {
+          "mean": 1.2827,
+          "std": 0.0228,
+          "per_seed": [
+            1.3089,
+            1.2678,
+            1.2713
+          ]
+        },
+        "peak_force_n_mean": {
+          "mean": 10.6202,
+          "std": 0.4283,
+          "per_seed": [
+            10.4912,
+            11.0982,
+            10.2712
+          ]
+        },
+        "peak_violation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contact_loss_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "incomplete_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

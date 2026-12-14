@@ -1,0 +1,481 @@
+{
+  "blocks_per_pair": 4,
+  "dev_handcrafted_scores": {
+    "always_left": {
+      "by_novelty": {
+        "novel_combination": {
+          "accuracy": 0.5,
+          "hits": 48,
+          "total": 96
+        },
+        "novel_objects": {
+          "accuracy": 0.5,
+          "hits": 48,
+          "total": 96
+        }
+      },
+      "n_blocks": 24,
+      "overall": {
+        "accuracy": 0.5,
+        "hits": 96,
+        "normalized_of_8": 4.0,
+        "total": 192
+      },
+      "paired_counterfactuals": {
+        "same_demo_swap_layout_both_correct": 0,
+        "same_demo_swap_layout_pairs": 96,
+        "same_demo_swap_layout_rate": 0.0,
+        "same_scene_swap_demo_both_correct": 0,
+        "same_scene_swap_demo_pairs": 96,
+        "same_scene_swap_demo_rate": 0.0
+      },
+      "per_cell_hits": {
+        "TA_DAB_CAB": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TA_DAB_CBA": {
+          "accuracy": 0.0,
+          "hits": 0,
+          "total": 24
+        },
+        "TA_DBA_CAB": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TA_DBA_CBA": {
+          "accuracy": 0.0,
+          "hits": 0,
+          "total": 24
+        },
+        "TB_DAB_CAB": {
+          "accuracy": 0.0,
+          "hits": 0,
+          "total": 24
+        },
+        "TB_DAB_CBA": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TB_DBA_CAB": {
+          "accuracy": 0.0,
+          "hits": 0,
+          "total": 24
+        },
+        "TB_DBA_CBA": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        }
+      },
+      "policy_name": "always_left",
+      "same_layout": {
+        "accuracy": 0.5,
+        "hits": 48,
+        "normalized_of_4": 2.0,
+        "total": 96
+      },
+      "split": "dev",
+      "swapped_layout": {
+        "accuracy": 0.5,
+        "hits": 48,
+        "normalized_of_4": 2.0,
+        "total": 96
+      }
+    },
+    "copy_demo_direction": {
+      "by_novelty": {
+        "novel_combination": {
+          "accuracy": 0.5,
+          "hits": 48,
+          "total": 96
+        },
+        "novel_objects": {
+          "accuracy": 0.5,
+          "hits": 48,
+          "total": 96
+        }
+      },
+      "n_blocks": 24,
+      "overall": {
+        "accuracy": 0.5,
+        "hits": 96,
+        "normalized_of_8": 4.0,
+        "total": 192
+      },
+      "paired_counterfactuals": {
+        "same_demo_swap_layout_both_correct": 0,
+        "same_demo_swap_layout_pairs": 96,
+        "same_demo_swap_layout_rate": 0.0,
+        "same_scene_swap_demo_both_correct": 48,
+        "same_scene_swap_demo_pairs": 96,
+        "same_scene_swap_demo_rate": 0.5
+      },
+      "per_cell_hits": {
+        "TA_DAB_CAB": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TA_DAB_CBA": {
+          "accuracy": 0.0,
+          "hits": 0,
+          "total": 24
+        },
+        "TA_DBA_CAB": {
+          "accuracy": 0.0,
+          "hits": 0,
+          "total": 24
+        },
+        "TA_DBA_CBA": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TB_DAB_CAB": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TB_DAB_CBA": {
+          "accuracy": 0.0,
+          "hits": 0,
+          "total": 24
+        },
+        "TB_DBA_CAB": {
+          "accuracy": 0.0,
+          "hits": 0,
+          "total": 24
+        },
+        "TB_DBA_CBA": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        }
+      },
+      "policy_name": "copy_demo_direction",
+      "same_layout": {
+        "accuracy": 1.0,
+        "hits": 96,
+        "normalized_of_4": 4.0,
+        "total": 96
+      },
+      "split": "dev",
+      "swapped_layout": {
+        "accuracy": 0.0,
+        "hits": 0,
+        "normalized_of_4": 0.0,
+        "total": 96
+      }
+    },
+    "match_touched_object": {
+      "by_novelty": {
+        "novel_combination": {
+          "accuracy": 1.0,
+          "hits": 96,
+          "total": 96
+        },
+        "novel_objects": {
+          "accuracy": 1.0,
+          "hits": 96,
+          "total": 96
+        }
+      },
+      "n_blocks": 24,
+      "overall": {
+        "accuracy": 1.0,
+        "hits": 192,
+        "normalized_of_8": 8.0,
+        "total": 192
+      },
+      "paired_counterfactuals": {
+        "same_demo_swap_layout_both_correct": 96,
+        "same_demo_swap_layout_pairs": 96,
+        "same_demo_swap_layout_rate": 1.0,
+        "same_scene_swap_demo_both_correct": 96,
+        "same_scene_swap_demo_pairs": 96,
+        "same_scene_swap_demo_rate": 1.0
+      },
+      "per_cell_hits": {
+        "TA_DAB_CAB": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TA_DAB_CBA": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TA_DBA_CAB": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TA_DBA_CBA": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TB_DAB_CAB": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TB_DAB_CBA": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TB_DBA_CAB": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TB_DBA_CBA": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        }
+      },
+      "policy_name": "match_touched_object",
+      "same_layout": {
+        "accuracy": 1.0,
+        "hits": 96,
+        "normalized_of_4": 4.0,
+        "total": 96
+      },
+      "split": "dev",
+      "swapped_layout": {
+        "accuracy": 1.0,
+        "hits": 96,
+        "normalized_of_4": 4.0,
+        "total": 96
+      }
+    },
+    "reverse_demo_direction": {
+      "by_novelty": {
+        "novel_combination": {
+          "accuracy": 0.5,
+          "hits": 48,
+          "total": 96
+        },
+        "novel_objects": {
+          "accuracy": 0.5,
+          "hits": 48,
+          "total": 96
+        }
+      },
+      "n_blocks": 24,
+      "overall": {
+        "accuracy": 0.5,
+        "hits": 96,
+        "normalized_of_8": 4.0,
+        "total": 192
+      },
+      "paired_counterfactuals": {
+        "same_demo_swap_layout_both_correct": 0,
+        "same_demo_swap_layout_pairs": 96,
+        "same_demo_swap_layout_rate": 0.0,
+        "same_scene_swap_demo_both_correct": 48,
+        "same_scene_swap_demo_pairs": 96,
+        "same_scene_swap_demo_rate": 0.5
+      },
+      "per_cell_hits": {
+        "TA_DAB_CAB": {
+          "accuracy": 0.0,
+          "hits": 0,
+          "total": 24
+        },
+        "TA_DAB_CBA": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TA_DBA_CAB": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TA_DBA_CBA": {
+          "accuracy": 0.0,
+          "hits": 0,
+          "total": 24
+        },
+        "TB_DAB_CAB": {
+          "accuracy": 0.0,
+          "hits": 0,
+          "total": 24
+        },
+        "TB_DAB_CBA": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TB_DBA_CAB": {
+          "accuracy": 1.0,
+          "hits": 24,
+          "total": 24
+        },
+        "TB_DBA_CBA": {
+          "accuracy": 0.0,
+          "hits": 0,
+          "total": 24
+        }
+      },
+      "policy_name": "reverse_demo_direction",
+      "same_layout": {
+        "accuracy": 0.0,
+        "hits": 0,
+        "normalized_of_4": 0.0,
+        "total": 96
+      },
+      "split": "dev",
+      "swapped_layout": {
+        "accuracy": 1.0,
+        "hits": 96,
+        "normalized_of_4": 4.0,
+        "total": 96
+      }
+    }
+  },
+  "disjoint_splits": {
+    "dev": 6,
+    "holdout": 8,
+    "train": 10
+  },
+  "experiment_id": "exp_001_task01_optic_grid",
+  "minimal_counterexamples_overview": {
+    "breaks_copy_demo_direction": {
+      "cell_code": "TA_DAB_CBA",
+      "demo_direction": "LEFT",
+      "expected_answer": "RIGHT",
+      "policy_correct": {
+        "always_left": false,
+        "copy_demo_direction": false,
+        "match_touched_object": true,
+        "reverse_demo_direction": true
+      },
+      "policy_predictions": {
+        "always_left": "LEFT",
+        "copy_demo_direction": "LEFT",
+        "match_touched_object": "RIGHT",
+        "reverse_demo_direction": "RIGHT"
+      },
+      "sample_uid": "dev:DV_O01_O05:b00:TA_DAB_CBA"
+    },
+    "breaks_reverse_demo_direction": {
+      "cell_code": "TA_DAB_CAB",
+      "demo_direction": "LEFT",
+      "expected_answer": "LEFT",
+      "policy_correct": {
+        "always_left": true,
+        "copy_demo_direction": true,
+        "match_touched_object": true,
+        "reverse_demo_direction": false
+      },
+      "policy_predictions": {
+        "always_left": "LEFT",
+        "copy_demo_direction": "LEFT",
+        "match_touched_object": "LEFT",
+        "reverse_demo_direction": "RIGHT"
+      },
+      "sample_uid": "dev:DV_O01_O05:b00:TA_DAB_CAB"
+    }
+  },
+  "near_duplicate_audit": {
+    "min_full_rms_sep": 0.011055,
+    "min_kinematic_sep_cross_split_m": 0.022154,
+    "min_kinematic_sep_within_split_m": 0.022052,
+    "n_unique_demos": 384,
+    "n_unique_samples": 768
+  },
+  "per_split_audits": {
+    "dev": {
+      "counterfactuals": {
+        "background_invariance_rate": 1.0,
+        "background_probes_verified": 192,
+        "demo_swap_flip_rate": 1.0,
+        "demo_swap_pairs_verified": 96,
+        "layout_swap_flip_rate": 1.0,
+        "layout_swap_pairs_verified": 96
+      },
+      "grid": {
+        "n_blocks": 24,
+        "n_pairs": 6,
+        "n_samples": 192
+      },
+      "leakage": {
+        "optimal_demo_only_oracle_acc": 0.5,
+        "optimal_no_demo_oracle_acc": 0.5,
+        "slot_index_shortcut_acc": 0.5625
+      },
+      "shuffle": {
+        "verified_pairs": 192
+      }
+    },
+    "holdout": {
+      "counterfactuals": {
+        "background_invariance_rate": 1.0,
+        "background_probes_verified": 256,
+        "demo_swap_flip_rate": 1.0,
+        "demo_swap_pairs_verified": 128,
+        "layout_swap_flip_rate": 1.0,
+        "layout_swap_pairs_verified": 128
+      },
+      "grid": {
+        "n_blocks": 32,
+        "n_pairs": 8,
+        "n_samples": 256
+      },
+      "leakage": {
+        "optimal_demo_only_oracle_acc": 0.5,
+        "optimal_no_demo_oracle_acc": 0.5,
+        "slot_index_shortcut_acc": 0.523438
+      },
+      "shuffle": {
+        "verified_pairs": 256
+      }
+    },
+    "train": {
+      "counterfactuals": {
+        "background_invariance_rate": 1.0,
+        "background_probes_verified": 320,
+        "demo_swap_flip_rate": 1.0,
+        "demo_swap_pairs_verified": 160,
+        "layout_swap_flip_rate": 1.0,
+        "layout_swap_pairs_verified": 160
+      },
+      "grid": {
+        "n_blocks": 40,
+        "n_pairs": 10,
+        "n_samples": 320
+      },
+      "leakage": {
+        "optimal_demo_only_oracle_acc": 0.5,
+        "optimal_no_demo_oracle_acc": 0.5,
+        "slot_index_shortcut_acc": 0.49375
+      },
+      "shuffle": {
+        "verified_pairs": 320
+      }
+    }
+  },
+  "resource_usage": {
+    "cpu_seconds": 6.4258,
+    "device": "CPU",
+    "gpu_hours": 0.0,
+    "neural_training_steps": 0,
+    "wall_seconds": 10.5106
+  },
+  "seed": 20261213,
+  "unit_tests": {
+    "command": "/opt/pyenv/versions/3.12.16/bin/python3 -m unittest discover -s tests -v",
+    "executed": true,
+    "log_file": "experiments/exp_001_task01_optic_grid/unittest_run.log",
+    "returncode": 0
+  }
+}

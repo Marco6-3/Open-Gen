@@ -1,0 +1,19 @@
+{
+  "preset": "og-debug",
+  "device": "cpu",
+  "gpu_name": "CPU",
+  "parameters": {
+    "sensing": 1774848,
+    "reasoning": 746368,
+    "actuation": 790088,
+    "auxiliary": 49536,
+    "total": 3360840,
+    "sensing_pct": 52.80965472917485,
+    "reasoning_pct": 22.207781387986337,
+    "actuation_pct": 23.508646647861845
+  },
+  "steps": 10,
+  "wall_seconds": 6.348,
+  "initial_mse": 2.039123773574829,
+  "final_mse": 2.0741384029388428
+}

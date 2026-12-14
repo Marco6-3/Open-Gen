@@ -1,0 +1,16 @@
+{
+  "blocks_per_pair": 4,
+  "dataset_sha256": {
+    "dev": "2f2a460d7f9822ca9a468313e7771d16e9707e067ee417d6fb3c96a3354920b5",
+    "holdout": "53ffcf9ead7efd3b94e9a6fbf118a8593c086a2d322ac2c8fc316b76068dbae9",
+    "train": "04c5e7a99daacf5070ee3e951b7ef30cd4c7062c1b062a0d08aea0d09f88014c"
+  },
+  "disjoint_object_pairs_per_split": {
+    "dev": 6,
+    "holdout": 8,
+    "train": 10
+  },
+  "experiment_id": "exp_001_task01_optic_grid",
+  "holdout_sealed_for_blind_eval": true,
+  "seed": 20261213
+}

@@ -1,0 +1,32 @@
+{
+  "acceptance_rule": "Exact match on 8-cell table for all 4 handcrafted policies across every block; 100% pass on missing-cell, duplicate/near-duplicate, shuffle-pairing, target-leakage, and 3 counterfactual invariance audits; 100% unit test pass.",
+  "budget_cap": {
+    "compute": "Local CPU only, 0 GPU, 0 paid cloud, 0 neural training steps",
+    "max_wall_seconds": 30.0
+  },
+  "competing_explanations_and_shortcuts": [
+    "always_left: constant spatial bias (expected 2/4 same, 2/4 swapped, 4/8 total)",
+    "copy_demo_direction: spatial trajectory imitation ignoring scene layout (expected 4/4 same, 0/4 swapped, 4/8 total)",
+    "reverse_demo_direction: constant spatial inversion (expected 0/4 same, 4/4 swapped, 4/8 total)",
+    "single-side or metadata/slot-order leakage allowing > 4/8 without combining demo and current"
+  ],
+  "decision_to_make": "Verify Task 01 benchmark and scorer integrity before permitting any neural policy training.",
+  "experiment_id": "exp_001_task01_optic_grid",
+  "mission_version": "1.0 (2026-12-13)",
+  "next_round_variance_and_power_plan": {
+    "dev_block_binomial_se_at_chance": 0.1021,
+    "dev_evaluation_structure": "6 disjoint dev object pairs x 4 kinematic blocks x 8 factorial cells = 192 cells",
+    "independent_replicate_unit": "independent_training_seed (never frames, noise draws, or checkpoint replays)",
+    "minimum_meaningful_lift_over_shortcut": 0.25,
+    "pass_criterion_for_neural_demo_policy": "Swapped-layout accuracy >= 0.75, overall >= 0.80, same-scene demo-swap both-correct >= 0.60 across >= 5 independent training seeds, while matched no-demo baseline stays within 0.50 +/- 0.06.",
+    "recommended_independent_seeds": 5,
+    "shortcut_ceiling_accuracy": 0.5
+  },
+  "prior_handover_found": false,
+  "recorded_gaps": [
+    "Prior OpenGen-Lab code (766/768 synthetic direction run cited in mission brief) is not present in workspace; implemented independent anti-leakage Task 01 generator, validator, and scorer from scratch."
+  ],
+  "single_sentence_failure_hypothesis": "最可能失败的地方是生成器在样本槽位顺序、随机数种子或单侧场景复用上的隐式不对称导致无示范或仅靠槽位索引就能拿到显著高于 50% 的准确率；只有当无示范最优贝叶斯分类器与仅示范最优贝叶斯分类器在打乱数据上严格等于 50.0%（4/8），且四种手写策略在全部 8 格块上零偏差命中理论应得值时，才改变这一判断并认定判分器可信。",
+  "strongest_current_method": "match_touched_object (2-stage deterministic relational matcher: demo touch -> feature match in current)",
+  "upstream_open_gen_commit": "394e12e72f35d1ea8fa6bed4f92cd9a3e38062dd"
+}

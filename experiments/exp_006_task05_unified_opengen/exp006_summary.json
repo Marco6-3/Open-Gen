@@ -1,0 +1,197 @@
+{
+  "experiment_id": "exp_006_task05_unified_opengen",
+  "wall_seconds": 938.327,
+  "stage_wall_seconds": {
+    "train_unified_p1": 228.904,
+    "train_unified_p2": 221.759,
+    "train_unified": 450.663,
+    "train_baselines": 288.716,
+    "eval": 198.948
+  },
+  "unified_checkpoint_path": "experiments/exp_006_task05_unified_opengen/checkpoints/unified_opengen_frozen.pt",
+  "unified_model_parameters": {
+    "sensing": 607408,
+    "reasoning": 445248,
+    "actuation": 1006680,
+    "auxiliary": 18624,
+    "total": 2077960,
+    "sensing_pct": 29.23097653467824,
+    "reasoning_pct": 21.427168954166586,
+    "actuation_pct": 48.44559086796666
+  },
+  "single_system_declaration": {
+    "per_task_hyperparameter_tuning": false,
+    "task_id_or_mode_tokens": false,
+    "manual_intervention": false,
+    "prompt_mechanism": "Single sensorimotor PhysicalPrompt pinned into GenRuntime / PagedKVCache",
+    "adapter_mechanism": "In-band EmbodimentSpec hand card -> HypernetActionAdapter",
+    "fast_feedback_mechanism": "100 Hz local proprio/force ReflexHead residual"
+  },
+  "unified_frozen_vs_specialists": {
+    "task01_dev_8cell_acc": {
+      "unified_frozen": 0.9948,
+      "specialist_task01": 0.9948
+    },
+    "task01_sealed_holdout_final_blind_8cell_acc": {
+      "unified_frozen_same_layout": 0.9688,
+      "unified_frozen_swapped_layout": 0.9922,
+      "unified_frozen_overall": 0.9805
+    },
+    "task02_unseen_rotated_curves_completion": {
+      "unified_frozen": 0.125,
+      "specialist_draw": 0.875
+    },
+    "task02_unseen_pick_place_combinations_success": {
+      "unified_frozen": 1.0
+    },
+    "task04_stiffness_transfer_wipe_success": {
+      "unified_frozen": 0.5,
+      "specialist_wipe": 0.5833
+    },
+    "sealed_compound_blind_task_select_and_wipe": {
+      "pad_selection_acc_on_sealed_holdout": 0.9688,
+      "full_compound_select_and_force_wipe_success": 0.5938
+    }
+  },
+  "stress_test_1_composition_and_memory": {
+    "two_prompt_chaining": {
+      "n_trials": 24,
+      "stage1_completion_rate": 1.0,
+      "bridging_step2_recovery_rate": 1.0,
+      "full_two_step_chain_success_rate": 1.0
+    },
+    "paged_kv_distractor_memory": {
+      "distractor_0s": {
+        "pinned_prompt_retrieval_acc": 0.875,
+        "unpinned_evictable_prompt_acc": 0.7917
+      },
+      "distractor_5s": {
+        "pinned_prompt_retrieval_acc": 0.7083,
+        "unpinned_evictable_prompt_acc": 0.5417
+      },
+      "distractor_18s": {
+        "pinned_prompt_retrieval_acc": 0.4583,
+        "unpinned_evictable_prompt_acc": 0.4583
+      },
+      "distractor_32s": {
+        "pinned_prompt_retrieval_acc": 0.625,
+        "unpinned_evictable_prompt_acc": 0.5417
+      }
+    }
+  },
+  "stress_test_2_latency_and_hardware_timing": {
+    "latency_sweep_closed_loop_success": {
+      "naive_zero_delta_1step_no_reflex": {
+        "delta_0ms_success": 0.5,
+        "delta_40ms_success": 0.5,
+        "delta_80ms_success": 0.0,
+        "delta_160ms_success": 0.0,
+        "delta_240ms_success": 0.0
+      },
+      "chunking_only_zero_delta_no_reflex": {
+        "delta_0ms_success": 1.0,
+        "delta_40ms_success": 1.0,
+        "delta_80ms_success": 0.0,
+        "delta_160ms_success": 0.0,
+        "delta_240ms_success": 0.0
+      },
+      "latency_masked_trunk_no_reflex": {
+        "delta_0ms_success": 0.5,
+        "delta_40ms_success": 0.4,
+        "delta_80ms_success": 0.0,
+        "delta_160ms_success": 0.0,
+        "delta_240ms_success": 0.0
+      },
+      "full_opengen_latency_mask_chunk_reflex": {
+        "delta_0ms_success": 0.5,
+        "delta_40ms_success": 0.4,
+        "delta_80ms_success": 0.0,
+        "delta_160ms_success": 0.0,
+        "delta_240ms_success": 0.0
+      }
+    },
+    "measured_vm_timing_profile": {
+      "hardware": "2x Intel Xeon CPU @ 2.30 GHz (0 GPU)",
+      "trunk_plus_flow_expert_update_p50_ms": 18.275,
+      "trunk_max_sustainable_update_hz_on_2cpu": 54.7,
+      "reflex_head_only_update_p50_ms": 0.345,
+      "reflex_head_max_sustainable_hz_on_2cpu": 2898.4,
+      "sensor_to_actuator_e2e_p50_ms": 18.611,
+      "sensor_to_actuator_e2e_p95_ms": 21.002,
+      "chunk_horizon_steps": 4,
+      "emitted_action_substep_interval_at_10hz_trunk_ms": 25.0
+    }
+  },
+  "stress_test_3_cross_gripper_and_few_step_adaptation": {
+    "unseen_skewed_32deg_soft": {
+      "0_steps_uncalibrated_no_handcard": {
+        "success_rate": 0.0,
+        "demos_used": 0,
+        "wall_ms": 0.0,
+        "relative_weight_l2_pct": 0.0
+      },
+      "0_steps_zero_shot_handcard": {
+        "success_rate": 0.0,
+        "demos_used": 0,
+        "wall_ms": 0.0,
+        "relative_weight_l2_pct": 0.0
+      },
+      "1_steps": {
+        "success_rate": 0.0,
+        "demos_used": 8,
+        "data_duration_seconds": 6.4,
+        "wall_ms": 106.23,
+        "relative_weight_l2_pct": 1.3001
+      },
+      "5_steps": {
+        "success_rate": 0.0,
+        "demos_used": 8,
+        "data_duration_seconds": 6.4,
+        "wall_ms": 423.51,
+        "relative_weight_l2_pct": 2.7144
+      },
+      "10_steps": {
+        "success_rate": 0.0,
+        "demos_used": 8,
+        "data_duration_seconds": 6.4,
+        "wall_ms": 849.05,
+        "relative_weight_l2_pct": 4.359
+      }
+    },
+    "unseen_extreme_inv_rot65deg": {
+      "0_steps_uncalibrated_no_handcard": {
+        "success_rate": 0.0,
+        "demos_used": 0,
+        "wall_ms": 0.0,
+        "relative_weight_l2_pct": 0.0
+      },
+      "0_steps_zero_shot_handcard": {
+        "success_rate": 0.0,
+        "demos_used": 0,
+        "wall_ms": 0.0,
+        "relative_weight_l2_pct": 0.0
+      },
+      "1_steps": {
+        "success_rate": 0.0,
+        "demos_used": 8,
+        "data_duration_seconds": 6.4,
+        "wall_ms": 87.27,
+        "relative_weight_l2_pct": 1.3089
+      },
+      "5_steps": {
+        "success_rate": 0.0,
+        "demos_used": 8,
+        "data_duration_seconds": 6.4,
+        "wall_ms": 421.45,
+        "relative_weight_l2_pct": 2.8419
+      },
+      "10_steps": {
+        "success_rate": 0.0,
+        "demos_used": 8,
+        "data_duration_seconds": 6.4,
+        "wall_ms": 825.12,
+        "relative_weight_l2_pct": 4.1677
+      }
+    }
+  }
+}

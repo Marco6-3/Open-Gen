@@ -1,0 +1,2649 @@
+{
+  "experiment_id": "exp_002_task01_neural_vs_opengen",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "train_samples_balanced": 1600,
+  "train_samples_confounded": 800,
+  "dev_samples": 192,
+  "opengen_small_parameters": {
+    "sensing": 508192,
+    "reasoning": 152288,
+    "actuation": 166744,
+    "auxiliary": 8320,
+    "total": 835544,
+    "sensing_pct": 60.82169221489233,
+    "reasoning_pct": 18.226209511408136,
+    "actuation_pct": 19.95633982172094
+  },
+  "lightweight_demo_parameters": 12578,
+  "no_demo_mlp_parameters": 8450,
+  "mechanistic_ablation_and_oracle_diagnosis": {
+    "oracle_target_feature_executor_only_for_diagnosis": {
+      "oracle_dev_same_layout_acc": 0.9271,
+      "oracle_dev_swapped_layout_acc": 0.9271,
+      "oracle_dev_overall_acc": 0.9271
+    },
+    "initial_flat_single_token_plateau_finding": {
+      "flat_1token_per_step_balanced_same_acc": 0.5,
+      "flat_1token_per_step_balanced_swapped_acc": 0.5,
+      "root_cause_1_representation": "Packing two objects + EE position into one flat 32-D vector turns target matching y = sign(d * <u_R - u_L, v_R - v_L>) into a degree-3 cubic parity monomial with zero first- and second-order correlations on an exact 8-cell balanced grid.",
+      "root_cause_2_flow_head_jacobian": "Upstream ActionExpert stacks 6 zero/small-init layers (cond_proj -> adaLN-Zero modulation -> MLP -> LayerNorm -> zero out_proj), attenuating initial trunk conditioning gradients to ~1e-5, combined with non-residual GELU in ProprioTokenizer.",
+      "root_cause_3_induction_lr_threshold": "With qk_norm=True in HarmonicTrunk, lr >= 2e-3 overshoots the 2-layer induction-head saddle point, whereas warmup + lr=8.5e-4 with spatial entity patch tokens and LinearDriftFlowExpert converges cleanly to ~1.00."
+    }
+  },
+  "wall_seconds": 447.18,
+  "aggregated_across_seeds": {
+    "no_demo_mlp": {
+      "n_independent_seeds": 5,
+      "same_layout_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "swapped_layout_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "overall_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "same_scene_swap_demo_both_correct_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "same_demo_swap_layout_both_correct_rate": {
+        "mean": 0.075,
+        "std": 0.1455,
+        "min": 0.0,
+        "max": 0.3333,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0417,
+          0.0,
+          0.3333
+        ]
+      },
+      "novel_combination_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "novel_objects_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "lightweight_demo_policy_confounded": {
+      "n_independent_seeds": 5,
+      "same_layout_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "swapped_layout_acc": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "overall_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "same_scene_swap_demo_both_correct_rate": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "same_demo_swap_layout_both_correct_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "novel_combination_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "novel_objects_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "lightweight_demo_policy_balanced": {
+      "n_independent_seeds": 5,
+      "same_layout_acc": {
+        "mean": 0.9854,
+        "std": 0.0326,
+        "min": 0.9271,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.9271
+        ]
+      },
+      "swapped_layout_acc": {
+        "mean": 0.9854,
+        "std": 0.0326,
+        "min": 0.9271,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.9271
+        ]
+      },
+      "overall_acc": {
+        "mean": 0.9854,
+        "std": 0.0326,
+        "min": 0.9271,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.9271
+        ]
+      },
+      "same_scene_swap_demo_both_correct_rate": {
+        "mean": 0.9708,
+        "std": 0.0652,
+        "min": 0.8542,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.8542
+        ]
+      },
+      "same_demo_swap_layout_both_correct_rate": {
+        "mean": 0.9708,
+        "std": 0.0652,
+        "min": 0.8542,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.8542
+        ]
+      },
+      "novel_combination_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "novel_objects_acc": {
+        "mean": 0.9708,
+        "std": 0.0652,
+        "min": 0.8542,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.8542
+        ]
+      }
+    },
+    "opengen_small_confounded": {
+      "n_independent_seeds": 5,
+      "same_layout_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "swapped_layout_acc": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "overall_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "same_scene_swap_demo_both_correct_rate": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "same_demo_swap_layout_both_correct_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "novel_combination_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "novel_objects_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "opengen_small_balanced": {
+      "n_independent_seeds": 5,
+      "same_layout_acc": {
+        "mean": 0.7,
+        "std": 0.2739,
+        "min": 0.5,
+        "max": 1.0,
+        "per_seed": [
+          0.5,
+          0.5,
+          1.0,
+          1.0,
+          0.5
+        ]
+      },
+      "swapped_layout_acc": {
+        "mean": 0.6854,
+        "std": 0.2552,
+        "min": 0.5,
+        "max": 1.0,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.9271,
+          1.0,
+          0.5
+        ]
+      },
+      "overall_acc": {
+        "mean": 0.6927,
+        "std": 0.2642,
+        "min": 0.5,
+        "max": 1.0,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.9635,
+          1.0,
+          0.5
+        ]
+      },
+      "same_scene_swap_demo_both_correct_rate": {
+        "mean": 0.3854,
+        "std": 0.5284,
+        "min": 0.0,
+        "max": 1.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.9271,
+          1.0,
+          0.0
+        ]
+      },
+      "same_demo_swap_layout_both_correct_rate": {
+        "mean": 0.3854,
+        "std": 0.5284,
+        "min": 0.0,
+        "max": 1.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.9271,
+          1.0,
+          0.0
+        ]
+      },
+      "novel_combination_acc": {
+        "mean": 0.6937,
+        "std": 0.2655,
+        "min": 0.5,
+        "max": 1.0,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.9688,
+          1.0,
+          0.5
+        ]
+      },
+      "novel_objects_acc": {
+        "mean": 0.6917,
+        "std": 0.2629,
+        "min": 0.5,
+        "max": 1.0,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.9583,
+          1.0,
+          0.5
+        ]
+      }
+    }
+  },
+  "per_seed_raw": {
+    "no_demo_mlp": [
+      {
+        "policy_name": "no_demo_mlp",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "swapped_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 0,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.0,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "no_demo_mlp",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "swapped_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 0,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.0,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          }
+        }
+      },
+      {
+        "policy_name": "no_demo_mlp",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "swapped_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 0,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.0,
+          "same_demo_swap_layout_both_correct": 4,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.041667
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 23,
+            "total": 24,
+            "accuracy": 0.958333
+          },
+          "TA_DAB_CBA": {
+            "hits": 1,
+            "total": 24,
+            "accuracy": 0.041667
+          },
+          "TA_DBA_CAB": {
+            "hits": 23,
+            "total": 24,
+            "accuracy": 0.958333
+          },
+          "TA_DBA_CBA": {
+            "hits": 1,
+            "total": 24,
+            "accuracy": 0.041667
+          },
+          "TB_DAB_CAB": {
+            "hits": 1,
+            "total": 24,
+            "accuracy": 0.041667
+          },
+          "TB_DAB_CBA": {
+            "hits": 23,
+            "total": 24,
+            "accuracy": 0.958333
+          },
+          "TB_DBA_CAB": {
+            "hits": 1,
+            "total": 24,
+            "accuracy": 0.041667
+          },
+          "TB_DBA_CBA": {
+            "hits": 23,
+            "total": 24,
+            "accuracy": 0.958333
+          }
+        }
+      },
+      {
+        "policy_name": "no_demo_mlp",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "swapped_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 0,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.0,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          }
+        }
+      },
+      {
+        "policy_name": "no_demo_mlp",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "swapped_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 0,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.0,
+          "same_demo_swap_layout_both_correct": 32,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.333333
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 17,
+            "total": 24,
+            "accuracy": 0.708333
+          },
+          "TA_DAB_CBA": {
+            "hits": 9,
+            "total": 24,
+            "accuracy": 0.375
+          },
+          "TA_DBA_CAB": {
+            "hits": 17,
+            "total": 24,
+            "accuracy": 0.708333
+          },
+          "TA_DBA_CBA": {
+            "hits": 9,
+            "total": 24,
+            "accuracy": 0.375
+          },
+          "TB_DAB_CAB": {
+            "hits": 7,
+            "total": 24,
+            "accuracy": 0.291667
+          },
+          "TB_DAB_CBA": {
+            "hits": 15,
+            "total": 24,
+            "accuracy": 0.625
+          },
+          "TB_DBA_CAB": {
+            "hits": 7,
+            "total": 24,
+            "accuracy": 0.291667
+          },
+          "TB_DBA_CBA": {
+            "hits": 15,
+            "total": 24,
+            "accuracy": 0.625
+          }
+        }
+      }
+    ],
+    "lightweight_demo_policy_confounded": [
+      {
+        "policy_name": "lightweight_demo_policy_confounded",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 0,
+          "total": 96,
+          "accuracy": 0.0,
+          "normalized_of_4": 0.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 48,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.5,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "lightweight_demo_policy_confounded",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 0,
+          "total": 96,
+          "accuracy": 0.0,
+          "normalized_of_4": 0.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 48,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.5,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "lightweight_demo_policy_confounded",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 0,
+          "total": 96,
+          "accuracy": 0.0,
+          "normalized_of_4": 0.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 48,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.5,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "lightweight_demo_policy_confounded",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 0,
+          "total": 96,
+          "accuracy": 0.0,
+          "normalized_of_4": 0.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 48,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.5,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "lightweight_demo_policy_confounded",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 0,
+          "total": 96,
+          "accuracy": 0.0,
+          "normalized_of_4": 0.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 48,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.5,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      }
+    ],
+    "lightweight_demo_policy_balanced": [
+      {
+        "policy_name": "lightweight_demo_policy_balanced",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "overall": {
+          "hits": 192,
+          "total": 192,
+          "accuracy": 1.0,
+          "normalized_of_8": 8.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 96,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 1.0,
+          "same_demo_swap_layout_both_correct": 96,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 1.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 96,
+            "total": 96,
+            "accuracy": 1.0
+          },
+          "novel_objects": {
+            "hits": 96,
+            "total": 96,
+            "accuracy": 1.0
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "lightweight_demo_policy_balanced",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "overall": {
+          "hits": 192,
+          "total": 192,
+          "accuracy": 1.0,
+          "normalized_of_8": 8.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 96,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 1.0,
+          "same_demo_swap_layout_both_correct": 96,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 1.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 96,
+            "total": 96,
+            "accuracy": 1.0
+          },
+          "novel_objects": {
+            "hits": 96,
+            "total": 96,
+            "accuracy": 1.0
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "lightweight_demo_policy_balanced",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "overall": {
+          "hits": 192,
+          "total": 192,
+          "accuracy": 1.0,
+          "normalized_of_8": 8.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 96,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 1.0,
+          "same_demo_swap_layout_both_correct": 96,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 1.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 96,
+            "total": 96,
+            "accuracy": 1.0
+          },
+          "novel_objects": {
+            "hits": 96,
+            "total": 96,
+            "accuracy": 1.0
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "lightweight_demo_policy_balanced",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "overall": {
+          "hits": 192,
+          "total": 192,
+          "accuracy": 1.0,
+          "normalized_of_8": 8.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 96,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 1.0,
+          "same_demo_swap_layout_both_correct": 96,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 1.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 96,
+            "total": 96,
+            "accuracy": 1.0
+          },
+          "novel_objects": {
+            "hits": 96,
+            "total": 96,
+            "accuracy": 1.0
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "lightweight_demo_policy_balanced",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 89,
+          "total": 96,
+          "accuracy": 0.927083,
+          "normalized_of_4": 3.7083
+        },
+        "swapped_layout": {
+          "hits": 89,
+          "total": 96,
+          "accuracy": 0.927083,
+          "normalized_of_4": 3.7083
+        },
+        "overall": {
+          "hits": 178,
+          "total": 192,
+          "accuracy": 0.927083,
+          "normalized_of_8": 7.4167
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 82,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.854167,
+          "same_demo_swap_layout_both_correct": 82,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.854167
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 96,
+            "total": 96,
+            "accuracy": 1.0
+          },
+          "novel_objects": {
+            "hits": 82,
+            "total": 96,
+            "accuracy": 0.854167
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 20,
+            "total": 24,
+            "accuracy": 0.833333
+          },
+          "TA_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 20,
+            "total": 24,
+            "accuracy": 0.833333
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 21,
+            "total": 24,
+            "accuracy": 0.875
+          },
+          "TB_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 21,
+            "total": 24,
+            "accuracy": 0.875
+          }
+        }
+      }
+    ],
+    "opengen_small_confounded": [
+      {
+        "policy_name": "opengen_small",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 0,
+          "total": 96,
+          "accuracy": 0.0,
+          "normalized_of_4": 0.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 48,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.5,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "opengen_small",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 0,
+          "total": 96,
+          "accuracy": 0.0,
+          "normalized_of_4": 0.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 48,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.5,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "opengen_small",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 0,
+          "total": 96,
+          "accuracy": 0.0,
+          "normalized_of_4": 0.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 48,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.5,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "opengen_small",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 0,
+          "total": 96,
+          "accuracy": 0.0,
+          "normalized_of_4": 0.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 48,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.5,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "opengen_small",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 0,
+          "total": 96,
+          "accuracy": 0.0,
+          "normalized_of_4": 0.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 48,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.5,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      }
+    ],
+    "opengen_small_balanced": [
+      {
+        "policy_name": "opengen_small",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "swapped_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 0,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.0,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "opengen_small",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "swapped_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 0,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.0,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          }
+        }
+      },
+      {
+        "policy_name": "opengen_small",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 89,
+          "total": 96,
+          "accuracy": 0.927083,
+          "normalized_of_4": 3.7083
+        },
+        "overall": {
+          "hits": 185,
+          "total": 192,
+          "accuracy": 0.963542,
+          "normalized_of_8": 7.7083
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 89,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.927083,
+          "same_demo_swap_layout_both_correct": 89,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.927083
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 93,
+            "total": 96,
+            "accuracy": 0.96875
+          },
+          "novel_objects": {
+            "hits": 92,
+            "total": 96,
+            "accuracy": 0.958333
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 21,
+            "total": 24,
+            "accuracy": 0.875
+          },
+          "TA_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 20,
+            "total": 24,
+            "accuracy": 0.833333
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "opengen_small",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "swapped_layout": {
+          "hits": 96,
+          "total": 96,
+          "accuracy": 1.0,
+          "normalized_of_4": 4.0
+        },
+        "overall": {
+          "hits": 192,
+          "total": 192,
+          "accuracy": 1.0,
+          "normalized_of_8": 8.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 96,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 1.0,
+          "same_demo_swap_layout_both_correct": 96,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 1.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 96,
+            "total": 96,
+            "accuracy": 1.0
+          },
+          "novel_objects": {
+            "hits": 96,
+            "total": 96,
+            "accuracy": 1.0
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          }
+        }
+      },
+      {
+        "policy_name": "opengen_small",
+        "split": "dev",
+        "n_blocks": 24,
+        "same_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "swapped_layout": {
+          "hits": 48,
+          "total": 96,
+          "accuracy": 0.5,
+          "normalized_of_4": 2.0
+        },
+        "overall": {
+          "hits": 96,
+          "total": 192,
+          "accuracy": 0.5,
+          "normalized_of_8": 4.0
+        },
+        "paired_counterfactuals": {
+          "same_scene_swap_demo_both_correct": 0,
+          "same_scene_swap_demo_pairs": 96,
+          "same_scene_swap_demo_rate": 0.0,
+          "same_demo_swap_layout_both_correct": 0,
+          "same_demo_swap_layout_pairs": 96,
+          "same_demo_swap_layout_rate": 0.0
+        },
+        "by_novelty": {
+          "novel_combination": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          },
+          "novel_objects": {
+            "hits": 48,
+            "total": 96,
+            "accuracy": 0.5
+          }
+        },
+        "per_cell_hits": {
+          "TA_DAB_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DAB_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TA_DBA_CAB": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TA_DBA_CBA": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DAB_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "TB_DBA_CAB": {
+            "hits": 24,
+            "total": 24,
+            "accuracy": 1.0
+          },
+          "TB_DBA_CBA": {
+            "hits": 0,
+            "total": 24,
+            "accuracy": 0.0
+          }
+        }
+      }
+    ]
+  }
+}

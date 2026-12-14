@@ -1,0 +1,39 @@
+{
+  "audited_project": "Behavior Prompting Policy (BPP) — What Enables In-Context Behavior Prompting for Manipulation?",
+  "authors": "Austin Patel, Ben Pekarek, Joel Enrique Castro Hernandez, Shuran Song (Stanford / UC Berkeley, 2026)",
+  "paper_arxiv": "https://arxiv.org/abs/2606.30457",
+  "project_site": "https://behavior-prompting.github.io/",
+  "github_repository": "https://github.com/real-stanford/behavior_prompting",
+  "audited_commit_hash": "58125e6 (main branch)",
+  "code_and_data_license": "MIT License",
+  "datasets_and_checkpoints_availability": {
+    "drawanything_sim_hf_dataset": "austinpatel/drawanything_sim (procedural_2000_10.zarr.zip, procedural_1000_25.zarr.zip, parts1to3, parts4to6, eval_handmade.zarr.zip with 50 human-drawn unseen tasks x 5 demos)",
+    "libero_gen_hf_datasets": [
+      "austinpatel/libero_gen_spatial_combination_hdf5 (164 train tasks, 10 unseen combinations)",
+      "austinpatel/libero_gen_goal_chain_hdf5 (311 train tasks, 10 unseen two-step chains)",
+      "256x256 LeRobot conversions for openpi pi0.5 evaluation"
+    ],
+    "released_checkpoints": [
+      "draw_policy_dunetp (BPP Diffusion UNet), draw_policy_dunet_goal_image, draw_policy_icrt",
+      "liberogen_goal_chain_behavior_prompting.ckpt, liberogen_goal_chain_goal_image.ckpt, liberogen_goal_chain_language.ckpt",
+      "pi05_libero_regenerated_lora (Orbax LoRA checkpoint for openpi)"
+    ],
+    "unreleased_upstream_components": [
+      "Real-time wireless iPhUMI-to-policy live streaming pipeline (currently manual export)",
+      "Real-robot procedural trajectory replay collection script and real-world automated Chamfer evaluator (per docs/drawanything_real.md)"
+    ]
+  },
+  "actual_resource_requirements_vs_local_vm": {
+    "upstream_bpp_training_vram": "46 GB CUDA GPU VRAM for draw_policy_dunetp / libero_policy_dunetp; 24 GB VRAM for goal-image / language / ICRT baselines",
+    "upstream_simulation_stack": "MuJoCo + robosuite + LIBERO BDDL + CUDA/EGL rendering + multi-GB Zarr/HDF5 storage",
+    "current_vm_resources": "2x Intel Xeon CPU @ 2.30 GHz, 7.8 GiB RAM, 0 GPU (no CUDA)",
+    "checkpoint_direct_eval_status": "Not executed locally due to 0-GPU / 7.8 GiB RAM constraint vs CUDA Diffusion-UNet + MuJoCo dependency stack."
+  },
+  "documented_differences_in_local_controlled_suite": [
+    "Local Draw2D-Rotated uses 2D continuous sensorimotor states + 8x8 top-down camera renders with explicit rotated board fiducials rather than 128x128/224x224 pixel-only Diffusion-UNet.",
+    "Adds the mission-mandated Reversed Stroke Order diagnostic (identical final ink image, opposite temporal drawing direction) which upstream DrawAnything-Sim does not isolate as a paired counterfactual.",
+    "Local PickPlace2D-Compositional tests 4x4 (12 seen, 4 unseen) object-to-receptacle combinations in a 2-object 2-pad 2D closed-loop gripper simulator rather than 3D Franka Panda MuJoCo LIBERO-Spatial.",
+    "Adds an entirely held-out task family (HeldOutFamily-ObstacleDetourPush: non-prehensile pushing around an obstacle pillar, zero training episodes) alongside Task 01 regression testing.",
+    "All local results are strictly named under OpenGen-Lab 2D suites and NEVER claimed as reproductions of BPP paper numbers."
+  ]
+}

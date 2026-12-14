@@ -1,0 +1,862 @@
+{
+  "experiment_id": "exp_004_task03_training_experiences",
+  "seeds": [
+    301,
+    302,
+    303
+  ],
+  "wall_seconds": 1701.998,
+  "wall_seconds_by_stage": {
+    "abcd_ab": 345.893,
+    "abcd_cd": 351.351,
+    "diversity": 405.609,
+    "scale_ts": 270.307,
+    "scale_large": 297.164,
+    "scale_gru": 31.674
+  },
+  "generative_source_note": "Simulated continuous multi-tray conveyor streams (8 consecutive trays per recording with continuous ambient lighting and smooth drift of home staging pose, sliced into 4-tray windows at random phase offsets without task labels or prompt tags). Not independent episodes pasted together, and not real-world human wearable video; conclusions apply to controlled continuous multi-tray sensorimotor streams.",
+  "abcd_window_and_boundary_diagnostics": {
+    "n_windows_per_group": 1408,
+    "window_length_trays": 4,
+    "breakpoint_tray_idx": 2,
+    "recent_ee_norm_mean_shared_BCD": 0.0519,
+    "boundary_jump_l2_mean": {
+      "B_continuous_window": 1.0121,
+      "C_broken_early_corr": 1.4521,
+      "D_spliced_same_task": 1.3211
+    }
+  },
+  "abcd_comparison": {
+    "A_explicit_paired": {
+      "same_layout_acc": {
+        "mean": 0.8333,
+        "std": 0.2621,
+        "per_seed": [
+          1.0,
+          0.9688,
+          0.5312
+        ]
+      },
+      "swapped_layout_acc": {
+        "mean": 0.8073,
+        "std": 0.269,
+        "per_seed": [
+          1.0,
+          0.9219,
+          0.5
+        ]
+      },
+      "overall_8cell_acc": {
+        "mean": 0.8203,
+        "std": 0.2653,
+        "per_seed": [
+          1.0,
+          0.9453,
+          0.5156
+        ]
+      },
+      "same_scene_counter_demo_both_correct": {
+        "mean": 0.6458,
+        "std": 0.5343,
+        "per_seed": [
+          1.0,
+          0.9062,
+          0.0312
+        ]
+      },
+      "no_demo_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "contiguous_clock_overall_acc": {
+        "mean": 0.7318,
+        "std": 0.2246,
+        "per_seed": [
+          0.9375,
+          0.7656,
+          0.4922
+        ]
+      }
+    },
+    "B_continuous_window": {
+      "same_layout_acc": {
+        "mean": 0.8333,
+        "std": 0.2753,
+        "per_seed": [
+          0.9844,
+          1.0,
+          0.5156
+        ]
+      },
+      "swapped_layout_acc": {
+        "mean": 0.8281,
+        "std": 0.2977,
+        "per_seed": [
+          1.0,
+          1.0,
+          0.4844
+        ]
+      },
+      "overall_8cell_acc": {
+        "mean": 0.8307,
+        "std": 0.2865,
+        "per_seed": [
+          0.9922,
+          1.0,
+          0.5
+        ]
+      },
+      "same_scene_counter_demo_both_correct": {
+        "mean": 0.6667,
+        "std": 0.5639,
+        "per_seed": [
+          0.9844,
+          1.0,
+          0.0156
+        ]
+      },
+      "no_demo_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "contiguous_clock_overall_acc": {
+        "mean": 0.8307,
+        "std": 0.2865,
+        "per_seed": [
+          0.9922,
+          1.0,
+          0.5
+        ]
+      }
+    },
+    "C_broken_early_corr": {
+      "same_layout_acc": {
+        "mean": 0.6667,
+        "std": 0.2887,
+        "per_seed": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      "swapped_layout_acc": {
+        "mean": 0.6667,
+        "std": 0.2887,
+        "per_seed": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      "overall_8cell_acc": {
+        "mean": 0.6667,
+        "std": 0.2887,
+        "per_seed": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      "same_scene_counter_demo_both_correct": {
+        "mean": 0.3333,
+        "std": 0.5774,
+        "per_seed": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "no_demo_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "contiguous_clock_overall_acc": {
+        "mean": 0.6667,
+        "std": 0.2887,
+        "per_seed": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      }
+    },
+    "D_spliced_same_task": {
+      "same_layout_acc": {
+        "mean": 0.9896,
+        "std": 0.018,
+        "per_seed": [
+          1.0,
+          0.9688,
+          1.0
+        ]
+      },
+      "swapped_layout_acc": {
+        "mean": 0.9896,
+        "std": 0.018,
+        "per_seed": [
+          1.0,
+          1.0,
+          0.9688
+        ]
+      },
+      "overall_8cell_acc": {
+        "mean": 0.9896,
+        "std": 0.009,
+        "per_seed": [
+          1.0,
+          0.9844,
+          0.9844
+        ]
+      },
+      "same_scene_counter_demo_both_correct": {
+        "mean": 0.9792,
+        "std": 0.018,
+        "per_seed": [
+          1.0,
+          0.9688,
+          0.9688
+        ]
+      },
+      "no_demo_acc": {
+        "mean": 0.5,
+        "std": 0.0,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "contiguous_clock_overall_acc": {
+        "mean": 0.9896,
+        "std": 0.009,
+        "per_seed": [
+          1.0,
+          0.9844,
+          0.9844
+        ]
+      }
+    }
+  },
+  "abcd_training_loss_curves": {
+    "A_explicit_paired": [
+      [
+        1.28779,
+        0.14613,
+        0.10044,
+        0.07902,
+        0.08173,
+        0.07271,
+        0.01239,
+        0.00366,
+        0.00154
+      ],
+      [
+        1.0946,
+        0.12292,
+        0.08149,
+        0.10038,
+        0.09931,
+        0.04582,
+        0.0657,
+        0.06465,
+        0.03927
+      ],
+      [
+        0.53003,
+        0.15297,
+        0.10299,
+        0.08485,
+        0.07365,
+        0.05067,
+        0.06519,
+        0.06706,
+        0.05364
+      ]
+    ],
+    "B_continuous_window": [
+      [
+        1.2897,
+        0.11624,
+        0.09636,
+        0.10035,
+        0.07948,
+        0.08433,
+        0.02823,
+        0.02632,
+        0.00847
+      ],
+      [
+        1.03608,
+        0.10118,
+        0.1052,
+        0.057,
+        0.03177,
+        0.03563,
+        0.01902,
+        0.02833,
+        0.01222
+      ],
+      [
+        0.56216,
+        0.0912,
+        0.08853,
+        0.08329,
+        0.06843,
+        0.06413,
+        0.07235,
+        0.04766,
+        0.07744
+      ]
+    ],
+    "C_broken_early_corr": [
+      [
+        1.26705,
+        0.11109,
+        0.08705,
+        0.08911,
+        0.08545,
+        0.07652,
+        0.06885,
+        0.0699,
+        0.07205
+      ],
+      [
+        1.0132,
+        0.1152,
+        0.09971,
+        0.09372,
+        0.08804,
+        0.07653,
+        0.0697,
+        0.03974,
+        0.02323
+      ],
+      [
+        0.59506,
+        0.08528,
+        0.0803,
+        0.09179,
+        0.06111,
+        0.06255,
+        0.0718,
+        0.05793,
+        0.08109
+      ]
+    ],
+    "D_spliced_same_task": [
+      [
+        1.28218,
+        0.1255,
+        0.0837,
+        0.09579,
+        0.08953,
+        0.0363,
+        0.01694,
+        0.02694,
+        0.00999
+      ],
+      [
+        1.03668,
+        0.10475,
+        0.09497,
+        0.09207,
+        0.07965,
+        0.07125,
+        0.04502,
+        0.03179,
+        0.01155
+      ],
+      [
+        0.64327,
+        0.09026,
+        0.08693,
+        0.07751,
+        0.0599,
+        0.07648,
+        0.05201,
+        0.01826,
+        0.02128
+      ]
+    ]
+  },
+  "fixed_budget_diversity_vs_repetition_on_group_B": {
+    "low_div_4tasks_x_300": {
+      "n_tasks": 4,
+      "windows_per_task": 300,
+      "total_windows": 1200,
+      "metrics": {
+        "same_layout_acc": {
+          "mean": 0.8802,
+          "std": 0.0238,
+          "per_seed": [
+            0.9062,
+            0.875,
+            0.8594
+          ]
+        },
+        "swapped_layout_acc": {
+          "mean": 0.8906,
+          "std": 0.0563,
+          "per_seed": [
+            0.9375,
+            0.9062,
+            0.8281
+          ]
+        },
+        "overall_8cell_acc": {
+          "mean": 0.8854,
+          "std": 0.0393,
+          "per_seed": [
+            0.9219,
+            0.8906,
+            0.8438
+          ]
+        },
+        "same_scene_counter_demo_both_correct": {
+          "mean": 0.7865,
+          "std": 0.0704,
+          "per_seed": [
+            0.8594,
+            0.7812,
+            0.7188
+          ]
+        },
+        "no_demo_acc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    "mid_div_16tasks_x_75": {
+      "n_tasks": 16,
+      "windows_per_task": 75,
+      "total_windows": 1200,
+      "metrics": {
+        "same_layout_acc": {
+          "mean": 0.9479,
+          "std": 0.0181,
+          "per_seed": [
+            0.9375,
+            0.9688,
+            0.9375
+          ]
+        },
+        "swapped_layout_acc": {
+          "mean": 0.9167,
+          "std": 0.0451,
+          "per_seed": [
+            0.8906,
+            0.9688,
+            0.8906
+          ]
+        },
+        "overall_8cell_acc": {
+          "mean": 0.9323,
+          "std": 0.0316,
+          "per_seed": [
+            0.9141,
+            0.9688,
+            0.9141
+          ]
+        },
+        "same_scene_counter_demo_both_correct": {
+          "mean": 0.8646,
+          "std": 0.0632,
+          "per_seed": [
+            0.8281,
+            0.9375,
+            0.8281
+          ]
+        },
+        "no_demo_acc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    "high_div_48tasks_x_25": {
+      "n_tasks": 48,
+      "windows_per_task": 25,
+      "total_windows": 1200,
+      "metrics": {
+        "same_layout_acc": {
+          "mean": 0.8177,
+          "std": 0.2635,
+          "per_seed": [
+            1.0,
+            0.9375,
+            0.5156
+          ]
+        },
+        "swapped_layout_acc": {
+          "mean": 0.8386,
+          "std": 0.2133,
+          "per_seed": [
+            0.9844,
+            0.9375,
+            0.5938
+          ]
+        },
+        "overall_8cell_acc": {
+          "mean": 0.8281,
+          "std": 0.2384,
+          "per_seed": [
+            0.9922,
+            0.9375,
+            0.5547
+          ]
+        },
+        "same_scene_counter_demo_both_correct": {
+          "mean": 0.6667,
+          "std": 0.4589,
+          "per_seed": [
+            0.9844,
+            0.875,
+            0.1406
+          ]
+        },
+        "no_demo_acc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  "scale_and_second_architecture_on_group_B": {
+    "opengen_tiny": {
+      "total_parameters": 747624,
+      "task01_8cell_heldout": {
+        "same_layout_acc": {
+          "mean": 0.4427,
+          "std": 0.009,
+          "per_seed": [
+            0.4375,
+            0.4531,
+            0.4375
+          ]
+        },
+        "swapped_layout_acc": {
+          "mean": 0.5312,
+          "std": 0.0157,
+          "per_seed": [
+            0.5156,
+            0.5469,
+            0.5312
+          ]
+        },
+        "overall_8cell_acc": {
+          "mean": 0.487,
+          "std": 0.0119,
+          "per_seed": [
+            0.4766,
+            0.5,
+            0.4844
+          ]
+        },
+        "same_scene_counter_demo_both_correct": {
+          "mean": 0.0364,
+          "std": 0.0091,
+          "per_seed": [
+            0.0312,
+            0.0469,
+            0.0312
+          ]
+        },
+        "no_demo_acc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "second_family_continuous_arc": {
+        "swapped_continuous_arc_follow_rate": {
+          "mean": 0.6736,
+          "std": 0.1735,
+          "per_seed": [
+            0.7292,
+            0.4792,
+            0.8125
+          ]
+        }
+      }
+    },
+    "opengen_small": {
+      "total_parameters": 1165736,
+      "task01_8cell_heldout": {
+        "same_layout_acc": {
+          "mean": 0.8333,
+          "std": 0.2887,
+          "per_seed": [
+            1.0,
+            1.0,
+            0.5
+          ]
+        },
+        "swapped_layout_acc": {
+          "mean": 0.8333,
+          "std": 0.2887,
+          "per_seed": [
+            1.0,
+            1.0,
+            0.5
+          ]
+        },
+        "overall_8cell_acc": {
+          "mean": 0.8333,
+          "std": 0.2887,
+          "per_seed": [
+            1.0,
+            1.0,
+            0.5
+          ]
+        },
+        "same_scene_counter_demo_both_correct": {
+          "mean": 0.6667,
+          "std": 0.5774,
+          "per_seed": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "no_demo_acc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "second_family_continuous_arc": {
+        "swapped_continuous_arc_follow_rate": {
+          "mean": 0.8542,
+          "std": 0.2526,
+          "per_seed": [
+            1.0,
+            1.0,
+            0.5625
+          ]
+        }
+      }
+    },
+    "opengen_large": {
+      "total_parameters": 3469224,
+      "task01_8cell_heldout": {
+        "same_layout_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "swapped_layout_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "overall_8cell_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "same_scene_counter_demo_both_correct": {
+          "mean": 1.0,
+          "std": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "no_demo_acc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "second_family_continuous_arc": {
+        "swapped_continuous_arc_follow_rate": {
+          "mean": 1.0,
+          "std": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "second_arch_causal_gru_group_B": {
+      "total_parameters": 132232,
+      "task01_8cell_heldout": {
+        "same_layout_acc": {
+          "mean": 0.5781,
+          "std": 0.3654,
+          "per_seed": [
+            1.0,
+            0.375,
+            0.3594
+          ]
+        },
+        "swapped_layout_acc": {
+          "mean": 0.776,
+          "std": 0.1941,
+          "per_seed": [
+            1.0,
+            0.6562,
+            0.6719
+          ]
+        },
+        "overall_8cell_acc": {
+          "mean": 0.6771,
+          "std": 0.2797,
+          "per_seed": [
+            1.0,
+            0.5156,
+            0.5156
+          ]
+        },
+        "same_scene_counter_demo_both_correct": {
+          "mean": 0.4479,
+          "std": 0.4781,
+          "per_seed": [
+            1.0,
+            0.1719,
+            0.1719
+          ]
+        },
+        "no_demo_acc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "second_family_continuous_arc": {
+        "swapped_continuous_arc_follow_rate": {
+          "mean": 0.8264,
+          "std": 0.1507,
+          "per_seed": [
+            1.0,
+            0.75,
+            0.7292
+          ]
+        }
+      }
+    },
+    "second_arch_causal_gru_group_C": {
+      "total_parameters": 132232,
+      "task01_8cell_heldout": {
+        "same_layout_acc": {
+          "mean": 0.4062,
+          "std": 0.0313,
+          "per_seed": [
+            0.4062,
+            0.375,
+            0.4375
+          ]
+        },
+        "swapped_layout_acc": {
+          "mean": 0.5833,
+          "std": 0.0361,
+          "per_seed": [
+            0.5625,
+            0.625,
+            0.5625
+          ]
+        },
+        "overall_8cell_acc": {
+          "mean": 0.4948,
+          "std": 0.009,
+          "per_seed": [
+            0.4844,
+            0.5,
+            0.5
+          ]
+        },
+        "same_scene_counter_demo_both_correct": {
+          "mean": 0.0885,
+          "std": 0.0325,
+          "per_seed": [
+            0.0625,
+            0.125,
+            0.0781
+          ]
+        },
+        "no_demo_acc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "second_family_continuous_arc": {
+        "swapped_continuous_arc_follow_rate": {
+          "mean": 0.8194,
+          "std": 0.0434,
+          "per_seed": [
+            0.7708,
+            0.8333,
+            0.8542
+          ]
+        }
+      }
+    }
+  }
+}
