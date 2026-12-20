@@ -1,0 +1,60 @@
+{
+  "continuous_target": {
+    "66001": {
+      "swapped_continuous_arc_follow_rate": 0.5,
+      "first_step_direction_rate": 0.5,
+      "counter_demo_pair_switch_rate": 0.0,
+      "full_trajectory_reach_rate": null,
+      "n_pairs": 24,
+      "n_trials": 48
+    },
+    "66002": {
+      "swapped_continuous_arc_follow_rate": 0.5,
+      "first_step_direction_rate": 0.5,
+      "counter_demo_pair_switch_rate": 0.0,
+      "full_trajectory_reach_rate": null,
+      "n_pairs": 24,
+      "n_trials": 48
+    },
+    "66003": {
+      "swapped_continuous_arc_follow_rate": 0.5,
+      "first_step_direction_rate": 0.5,
+      "counter_demo_pair_switch_rate": 0.0,
+      "full_trajectory_reach_rate": null,
+      "n_pairs": 24,
+      "n_trials": 48
+    },
+    "66101": {
+      "swapped_continuous_arc_follow_rate": 0.5,
+      "first_step_direction_rate": 0.5,
+      "counter_demo_pair_switch_rate": 0.0,
+      "full_trajectory_reach_rate": null,
+      "n_pairs": 24,
+      "n_trials": 48
+    },
+    "66102": {
+      "swapped_continuous_arc_follow_rate": 0.5,
+      "first_step_direction_rate": 0.5,
+      "counter_demo_pair_switch_rate": 0.0,
+      "full_trajectory_reach_rate": null,
+      "n_pairs": 24,
+      "n_trials": 48
+    },
+    "66103": {
+      "swapped_continuous_arc_follow_rate": 0.5,
+      "first_step_direction_rate": 0.5,
+      "counter_demo_pair_switch_rate": 0.0,
+      "full_trajectory_reach_rate": null,
+      "n_pairs": 24,
+      "n_trials": 48
+    }
+  },
+  "pick_place_always_closed": {
+    "77111": 0,
+    "77222": 0
+  },
+  "wipe_jump": {
+    "314159": 0,
+    "314260": 0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "hardware": "NVIDIA L4",
+  "shape": "Standard",
+  "vram_total_mib": 23034,
+  "vcpus": 12,
+  "cuda_version": "13.0",
+  "torch_version": "2.14.1+cu130",
+  "gpu_selection_notes": "Attempted H100 and A100 first; Colab returned HTTP 503 capacity shortage. Selected fastest available L4 (2.73 CU/hr). Did not connect to A6000. Did not purchase/upgrade quota.",
+  "start_utc": "2026-12-20T06:06:23Z",
+  "stop_utc": "2026-12-20T13:30:01Z",
+  "cu_consumed_total": 19.18,
+  "usage_rate_final_per_hr": 0.0,
+  "active_assignments_final": 0,
+  "sessions_check_final": "No active sessions found on server.",
+  "total_gpu_training_steps_completed": 390100,
+  "breakdown_gpu_steps": {
+    "exp_007b_fp32_initial_20_plus_10_plus_10": 40,
+    "exp_007b_bf16_20": 20,
+    "exp_007b_fp32_v31_refresh_20_plus_10_plus_10": 40,
+    "exp_007_timing_21_runs": 390000
+  },
+  "released_and_verified": true
+}

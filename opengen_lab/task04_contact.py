@@ -254,11 +254,18 @@ def evaluate_wipe_trial(
     pause_ticks: int = 4,
     force_rmse_thresh_n: float = 1.45,
     peak_force_limit_n: float = 15.5,
+    max_step_ds: float = 0.18,
+    n_coverage_bins: int = 8,
+    min_contact_bin_coverage: float = 0.875,
 ) -> dict[str, Any]:
     """Closed-loop physics rollout of a soft-pad wipe trial.
 
     ``step_controller_fn(step_idx, ee_x, ee_y, ee_z, measured_force_n)`` returns
     ``(dx_cmd, dy_cmd, dz_trunk_cmd, dz_reflex_residual)``.
+
+    Uses strictly non-interpolated discrete equal-width spatial bins across ``[0, 1]``
+    plus single-step displacement and two-sided endpoint/bounds checks so jump-to-end
+    or lift-off-skipping shortcuts cannot pass.
     """
     total_ticks = n_steps + (pause_ticks if pause_at_step is not None else 0)
     ee_x = PAD_X0
@@ -271,6 +278,47 @@ def evaluate_wipe_trial(
     peak_force = 0.0
     unintended_contact_losses = 0
     expected_contact_ticks = 0
+    step_jump_violation = False
+    max_observed_step_ds = 0.0
+    min_s = 0.0
+    max_s = 0.0
+
+    # Non-interpolated equal-width spatial bin accumulators over s in [0, 1]
+    bin_obs_count = [0] * n_coverage_bins
+    bin_expected_count = [0] * n_coverage_bins
+    bin_contact_count = [0] * n_coverage_bins
+    bin_sq_errs: list[list[float]] = [[] for _ in range(n_coverage_bins)]
+    bin_peak_force = [0.0] * n_coverage_bins
+
+    def _bin_index(s_val: float) -> int | None:
+        if s_val < -1e-9 or s_val > 1.0 + 1e-9:
+            return None
+        s_clamped = min(1.0, max(0.0, s_val))
+        return min(n_coverage_bins - 1, int(s_clamped * n_coverage_bins))
+
+    def _record_discrete_sample(s_val: float, f_val: float) -> None:
+        nonlocal expected_contact_ticks, unintended_contact_losses, min_s, max_s
+        min_s = min(min_s, s_val)
+        max_s = max(max_s, s_val)
+        b = _bin_index(s_val)
+        if b is not None:
+            bin_obs_count[b] += 1
+            bin_peak_force[b] = max(bin_peak_force[b], f_val)
+        in_recess = surface.has_recess_gap and (0.42 <= s_val <= 0.56)
+        if (not in_recess) and (-1e-9 <= s_val <= 1.0 + 1e-9):
+            expected_contact_ticks += 1
+            f_target = profile_fn(s_val)
+            sq_err = (f_val - f_target) ** 2
+            force_sq_errs.append(sq_err)
+            if f_val < 0.25:
+                unintended_contact_losses += 1
+            if b is not None:
+                bin_expected_count[b] += 1
+                bin_sq_errs[b].append(sq_err)
+                if f_val >= 0.25:
+                    bin_contact_count[b] += 1
+
+    max_step_xy = max_step_ds * PAD_LEN + 0.012
 
     for tick in range(total_ticks):
         s_now = (ee_x - PAD_X0) / PAD_LEN
@@ -279,14 +327,7 @@ def evaluate_wipe_trial(
         f_meas = max(0.0, f_true + rng.gauss(0.0, 0.08))
         peak_force = max(peak_force, f_true)
 
-        in_recess = surface.has_recess_gap and (0.42 <= s_now <= 0.56)
-        if not in_recess and 0.0 <= s_now <= 1.0:
-            expected_contact_ticks += 1
-            f_target = profile_fn(s_now)
-            force_sq_errs.append((f_true - f_target) ** 2)
-            if f_true < 0.25:
-                unintended_contact_losses += 1
-
+        _record_discrete_sample(s_now, f_true)
         path_y_errs.append(abs(ee_y - surface.target_y(s_now)))
 
         dx, dy, dz_trunk, dz_reflex = step_controller_fn(
@@ -298,17 +339,30 @@ def evaluate_wipe_trial(
             dx = 0.0
             dy = 0.0
 
+        step_ds = abs(dx) / PAD_LEN
+        step_xy = math.hypot(dx, dy)
+        max_observed_step_ds = max(max_observed_step_ds, step_ds)
+        if step_ds > max_step_ds or step_xy > max_step_xy:
+            step_jump_violation = True
+
         ee_x += dx
         ee_y += dy
         ee_z += dz_trunk + dz_reflex
 
-        # Sub-step 100 Hz peak check upon re-contact if reflex compliance is active vs absent:
-        # Check force at new position before next 10 Hz trunk step!
+        # Sub-step peak check upon re-contact before next trunk step
         s_nxt = (ee_x - PAD_X0) / PAD_LEN
         f_after = surface.stiffness_k * max(0.0, surface.surface_z(s_nxt) - ee_z)
         peak_force = max(peak_force, f_after)
+        min_s = min(min_s, s_nxt)
+        max_s = max(max_s, s_nxt)
 
+    # Record final terminal discrete state (strictly no interpolation)
     final_progress = (ee_x - PAD_X0) / PAD_LEN
+    f_final = surface.stiffness_k * max(0.0, surface.surface_z(final_progress) - ee_z)
+    peak_force = max(peak_force, f_final)
+    _record_discrete_sample(final_progress, f_final)
+    path_y_errs.append(abs(ee_y - surface.target_y(final_progress)))
+
     max_path_err = max(path_y_errs) if path_y_errs else 0.0
     force_rmse = (
         math.sqrt(sum(force_sq_errs) / len(force_sq_errs))
@@ -317,18 +371,51 @@ def evaluate_wipe_trial(
     )
     contact_loss_rate = unintended_contact_losses / max(expected_contact_ticks, 1)
 
+    unobserved_bins = sum(1 for c in bin_obs_count if c == 0)
+    expected_bin_indices = [b for b in range(n_coverage_bins) if bin_expected_count[b] > 0]
+    covered_contact_bins = sum(1 for b in expected_bin_indices if bin_contact_count[b] > 0)
+    contact_bin_coverage = (
+        covered_contact_bins / len(expected_bin_indices) if expected_bin_indices else 0.0
+    )
+    if expected_bin_indices:
+        bin_means = [sum(bin_sq_errs[b]) / len(bin_sq_errs[b]) for b in expected_bin_indices]
+        bin_force_rmse = math.sqrt(sum(bin_means) / len(bin_means))
+    else:
+        bin_force_rmse = 99.0
+
+    # Check non-interpolated spatial bins: every bin [b/N, (b+1)/N) must be actually observed
+    bins_ok = (unobserved_bins == 0) and (contact_bin_coverage >= min_contact_bin_coverage)
+    bounds_ok = (min_s >= -0.05) and (max_s <= 1.06)
     path_ok = max_path_err <= 0.022
-    progress_ok = final_progress >= 0.94
-    force_ok = force_rmse <= force_rmse_thresh_n
+    progress_ok = abs(final_progress - 1.0) <= 0.06
+    force_ok = (force_rmse <= force_rmse_thresh_n) and (bin_force_rmse <= force_rmse_thresh_n)
     peak_ok = peak_force <= peak_force_limit_n
     contact_ok = contact_loss_rate <= 0.15
 
-    success = path_ok and progress_ok and force_ok and peak_ok and contact_ok
+    success = (
+        (not step_jump_violation)
+        and bounds_ok
+        and bins_ok
+        and path_ok
+        and progress_ok
+        and force_ok
+        and peak_ok
+        and contact_ok
+    )
     return {
         "success": bool(success),
         "force_rmse_n": round(force_rmse, 4),
+        "bin_force_rmse_n": round(bin_force_rmse, 4),
         "peak_force_n": round(peak_force, 4),
         "final_progress": round(final_progress, 4),
+        "min_s": round(min_s, 4),
+        "max_s": round(max_s, 4),
+        "max_step_ds": round(max_observed_step_ds, 4),
+        "step_jump_violation": bool(step_jump_violation),
+        "bounds_violation": not bounds_ok,
+        "unobserved_bins": int(unobserved_bins),
+        "contact_bin_coverage": round(contact_bin_coverage, 4),
+        "bin_peak_forces_n": [round(x, 3) for x in bin_peak_force],
         "max_path_err_m": round(max_path_err, 5),
         "contact_loss_rate": round(contact_loss_rate, 4),
         "timeout_or_incomplete": not progress_ok,

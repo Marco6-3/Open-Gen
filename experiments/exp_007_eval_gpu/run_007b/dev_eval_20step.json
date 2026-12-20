@@ -1,0 +1,15 @@
+{
+  "device": "cuda:0",
+  "disclaimer": "20-step dev eval verifies closed-loop evaluation pipeline only; not a learning claim.",
+  "task01_dev_hits": "5/8",
+  "task02_draw_hits": "0/4",
+  "task02_draw_note": "rolled out on cpu helper",
+  "task02_pp_hits": "0/8",
+  "task04_wipe_hits": "0/4",
+  "task04_wipe_force_rmse_n": [
+    1.033,
+    4.0199,
+    1.0322,
+    4.0217
+  ]
+}

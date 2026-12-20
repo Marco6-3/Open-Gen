@@ -430,70 +430,26 @@ def evaluate_two_prompt_composition_and_memory(
         flip_obj: bool,
         flip_pad: bool,
     ) -> tuple[bool, tuple[float, float]]:
-        ee = init_ee
-        cur_pick = init_obj_xy
-        grasped = False
-        placed_on_target = False
-        touched_wrong_obj = False
-        all_pt = torch.tensor([[-1.0, -0.99, -0.5, -0.49, 0.0, 0.01]], dtype=torch.float32)
-        all_qt = torch.tensor([[-0.94, -0.44, 0.07]], dtype=torch.float32)
-        dummy_tgt = torch.zeros(1, 3, h_cfg, ACT_DIM)
-        for _ in range(PP_STEPS):
-            gr_now = 1.0 if grasped else 0.0
-            o0_id, o0_xy = (dist_o_id, dist_obj_xy) if flip_obj else (o_id, cur_pick)
-            o1_id, o1_xy = (o_id, cur_pick) if flip_obj else (dist_o_id, dist_obj_xy)
-            p0_id, p0_xy = (dist_p_id, dpad_xy) if flip_pad else (p_id, tpad_xy)
-            p1_id, p1_xy = (p_id, tpad_xy) if flip_pad else (dist_p_id, dpad_xy)
-            c_toks = _encode_pp_curr_2tok(
-                o0_id, o0_xy, o1_id, o1_xy, p0_id, p0_xy, p1_id, p1_xy, ee, gr_now
-            )
-            all_obs = torch.tensor([d_toks + c_toks], dtype=torch.float32)
-            all_pref = torch.tensor(
-                [
-                    [
-                        [[d_acts[0][0] * 4.0, d_acts[0][1] * 4.0, 0.0, d_acts[0][2], 0.0, 0.0, 0.0, 0.0]],
-                        [[d_acts[1][0] * 4.0, d_acts[1][1] * 4.0, 0.0, d_acts[1][2], 0.0, 0.0, 0.0, 0.0]],
-                        [[0.0, 0.0, 0.0, gr_now, 0.0, 0.0, 0.0, 0.0]],
-                    ]
-                ],
-                dtype=torch.float32,
-            )
-            all_qobs = torch.stack([all_obs[:, 1], all_obs[:, 3], all_obs[:, 5]], dim=1)
-            batch = pack_sensorimotor_batch(
-                model.cfg,
-                proprio_seq=all_obs,
-                proprio_times=all_pt,
-                query_times=all_qt,
-                action_prefixes=all_pref,
-                action_targets=dummy_tgt,
-                proprio_At_queries=all_qobs,
-            )
-            chunks, _ = predict_opengen_chunks(
-                model, batch, delta_s=0.02, flow_steps=4, noise_scale=0.0
-            )
-            dx = float(chunks[0, -1, 0, 0].item()) / 4.0
-            dy = float(chunks[0, -1, 0, 1].item()) / 4.0
-            g_cmd = 1.0 if float(chunks[0, -1, 0, 3].item()) >= 0.5 else 0.0
-            ee = (ee[0] + dx, ee[1] + dy)
-            if not grasped and g_cmd >= 0.5:
-                if math.hypot(ee[0] - cur_pick[0], ee[1] - cur_pick[1]) <= 0.065:
-                    grasped = True
-                    cur_pick = ee
-                elif math.hypot(ee[0] - dist_obj_xy[0], ee[1] - dist_obj_xy[1]) <= 0.065:
-                    touched_wrong_obj = True
-            elif grasped:
-                if g_cmd >= 0.5:
-                    cur_pick = ee
-                else:
-                    grasped = False
-                    if math.hypot(cur_pick[0] - tpad_xy[0], cur_pick[1] - tpad_xy[1]) <= 0.070:
-                        placed_on_target = True
-                        break
-        ok = (not touched_wrong_obj) and (
-            placed_on_target
-            or (grasped and math.hypot(cur_pick[0] - tpad_xy[0], cur_pick[1] - tpad_xy[1]) <= 0.065)
+        from .task02_trajectories import run_pick_place_rollout
+
+        res = run_pick_place_rollout(
+            model,
+            d_toks,
+            d_acts,
+            o_id,
+            init_obj_xy,
+            dist_o_id,
+            dist_obj_xy,
+            p_id,
+            tpad_xy,
+            dist_p_id,
+            dpad_xy,
+            init_ee,
+            flip_obj,
+            flip_pad,
+            predict_fn=predict_opengen_chunks,
         )
-        return ok, cur_pick
+        return bool(res["success"]), tuple(res["obj_xy"])
 
     stage1_ok = 0
     chain_both_ok = 0

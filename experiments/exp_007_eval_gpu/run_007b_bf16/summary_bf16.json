@@ -1,0 +1,59 @@
+{
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA L4",
+  "torch_version": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "precision": "bf16_autocast",
+  "scale": "medium",
+  "parameters": 2077960,
+  "horizon": 4,
+  "seed": 501,
+  "batch_size": 4,
+  "grad_accum_steps": 1,
+  "start_step": 0,
+  "steps_run": 20,
+  "end_step": 20,
+  "total_schedule_steps": 20,
+  "per_task_updates": {
+    "task01": 4,
+    "task02_draw": 4,
+    "task02_pp": 8,
+    "task04_wipe": 4
+  },
+  "param_delta_l2": 4.669282,
+  "final_loss": 0.168711,
+  "final_grad_norm": 2.89459,
+  "all_losses_finite": true,
+  "all_grads_finite": true,
+  "peak_allocated_mib": 111.921,
+  "peak_reserved_mib": 128.0,
+  "mean_step_seconds_post_warmup": 0.07369,
+  "throughput_steps_per_sec": 13.57,
+  "throughput_samples_per_sec": 54.282,
+  "total_wall_seconds": 2.735,
+  "log_path": "experiments/exp_007_eval_gpu/run_007b_bf16/steps_bf16.jsonl",
+  "ckpt_path": null,
+  "ckpt_sha256": null,
+  "disclaimer": "Short multi-task training run verifies training/resume/device pipeline only; do not interpret 20-step dev eval scores as learning efficacy.",
+  "dev_eval": {
+    "device": "cuda:0",
+    "disclaimer": "20-step dev eval verifies closed-loop evaluation pipeline only; not a learning claim.",
+    "task01_dev_hits": "5/8",
+    "task02_draw_hits": "0/4",
+    "task02_draw_note": "rolled out on cpu helper",
+    "task02_draw_errors": [
+      "figure_eight: list indices must be integers or slices, not str",
+      "inward_spiral: list indices must be integers or slices, not str",
+      "w_crown: list indices must be integers or slices, not str",
+      "z_glyph: list indices must be integers or slices, not str"
+    ],
+    "task02_pp_hits": "0/8",
+    "task04_wipe_hits": "0/4",
+    "task04_wipe_force_rmse_n": [
+      1.0688,
+      3.9092,
+      1.0679,
+      3.911
+    ]
+  }
+}

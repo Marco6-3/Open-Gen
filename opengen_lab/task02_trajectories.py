@@ -576,6 +576,9 @@ def _rollout_opengen_curve(
 # =============================================================================
 
 PP_STEPS: int = 6
+POST_RELEASE_OBSERVE_STEPS: int = 2
+PP_GRASP_RADIUS_M: float = 0.065
+PP_RELEASE_RADIUS_M: float = 0.070
 
 PP_OBJECTS: tuple[tuple[float, float, float, float, float, float], ...] = (
     (0.92, 0.15, 0.15, 0.5, 0.9, 0.3),  # P0 red cube
@@ -723,13 +726,23 @@ def _build_pp_pair_tensors(
     pk, do, tp, dp, fo, fp = _sample_pp_layout(rng)
     gr_now = 0.0 if rng.random() < 0.5 else 1.0
     if gr_now < 0.5:
-        if rng.random() < 0.5:
-            ee_now = (rng.uniform(-0.25, 0.25), rng.uniform(0.04, 0.25))
+        if rng.random() < 0.15:
+            # Post-release stable dwell state: object rests on target pad, gripper stays open
+            cpk_now = (tp[0] + rng.uniform(-0.025, 0.025), tp[1] + rng.uniform(-0.025, 0.025))
+            ee_now = (
+                cpk_now[0] + rng.uniform(-0.02, 0.02),
+                cpk_now[1] + rng.uniform(-0.02, 0.02),
+            )
+            dx, dy = 0.0, 0.0
+            gc = 0.0
         else:
-            ee_now = (0.0 + rng.uniform(-0.04, 0.04), 0.06 + rng.uniform(-0.02, 0.02))
-        cpk_now = pk
-        dx, dy = _clamp_pp_step(pk[0] - ee_now[0], pk[1] - ee_now[1])
-        gc = 1.0
+            if rng.random() < 0.5:
+                ee_now = (rng.uniform(-0.25, 0.25), rng.uniform(0.04, 0.25))
+            else:
+                ee_now = (0.0 + rng.uniform(-0.04, 0.04), 0.06 + rng.uniform(-0.02, 0.02))
+            cpk_now = pk
+            dx, dy = _clamp_pp_step(pk[0] - ee_now[0], pk[1] - ee_now[1])
+            gc = 1.0
     else:
         if rng.random() < 0.35:
             ee_now = (tp[0] + rng.uniform(-0.03, 0.03), tp[1] + rng.uniform(-0.03, 0.03))
@@ -1372,6 +1385,155 @@ def _mean_std_dict_list(dicts: list[dict[str, float]]) -> dict[str, Any]:
 
 
 @torch.no_grad()
+def run_pick_place_rollout(
+    model: GenModel,
+    d_toks: list[list[float]],
+    d_acts: list[tuple[float, float, float]],
+    o_id: int,
+    init_obj_xy: tuple[float, float],
+    dist_o_id: int,
+    dist_obj_xy: tuple[float, float],
+    p_id: int,
+    tpad_xy: tuple[float, float],
+    dist_p_id: int,
+    dpad_xy: tuple[float, float],
+    init_ee: tuple[float, float],
+    flip_obj: bool,
+    flip_pad: bool,
+    *,
+    action_steps: int = PP_STEPS,
+    min_dwell_steps: int = POST_RELEASE_OBSERVE_STEPS,
+    grasp_radius_m: float = PP_GRASP_RADIUS_M,
+    release_radius_m: float = PP_RELEASE_RADIUS_M,
+    predict_fn=None,
+) -> dict[str, Any]:
+    """Shared strict PickPlace2D rollout and success predicate used across Task 02 & Task 05.
+
+    Requires:
+    1. Correct grasp of target object without touching/grasping distractor.
+    2. No early drop outside the target pad.
+    3. Explicit release command (g_cmd < 0.5) inside the target pad radius.
+    4. At least ``min_dwell_steps`` observed post-release steps remaining undisturbed
+       inside the target pad with gripper open (no early break on release!).
+    """
+    h_cfg = model.cfg.action_space.horizon
+    max_steps = action_steps + min_dwell_steps
+    ee = init_ee
+    cur_pick = init_obj_xy
+    grasped = False
+    correct_grasp = False
+    touched_wrong_obj = False
+    early_drop = False
+    released_in_target = False
+    disturbed_after_release = False
+    release_step: int | None = None
+    post_release_dwell_steps = 0
+
+    all_pt = torch.tensor([[-1.0, -0.99, -0.5, -0.49, 0.0, 0.01]], dtype=torch.float32)
+    all_qt = torch.tensor([[-0.94, -0.44, 0.07]], dtype=torch.float32)
+    dummy_tgt = torch.zeros(1, 3, h_cfg, ACT_DIM)
+    p_fn = predict_fn if predict_fn is not None else predict_opengen_chunks
+
+    for step_idx in range(max_steps):
+        gr_now = 1.0 if grasped else 0.0
+        o0_id, o0_xy = (dist_o_id, dist_obj_xy) if flip_obj else (o_id, cur_pick)
+        o1_id, o1_xy = (o_id, cur_pick) if flip_obj else (dist_o_id, dist_obj_xy)
+        p0_id, p0_xy = (dist_p_id, dpad_xy) if flip_pad else (p_id, tpad_xy)
+        p1_id, p1_xy = (p_id, tpad_xy) if flip_pad else (dist_p_id, dpad_xy)
+        c_toks = _encode_pp_curr_2tok(
+            o0_id, o0_xy, o1_id, o1_xy, p0_id, p0_xy, p1_id, p1_xy, ee, gr_now
+        )
+        all_obs = torch.tensor([d_toks + c_toks], dtype=torch.float32)
+        all_pref = torch.tensor(
+            [
+                [
+                    [[d_acts[0][0] * 4.0, d_acts[0][1] * 4.0, 0.0, d_acts[0][2], 0.0, 0.0, 0.0, 0.0]],
+                    [[d_acts[1][0] * 4.0, d_acts[1][1] * 4.0, 0.0, d_acts[1][2], 0.0, 0.0, 0.0, 0.0]],
+                    [[0.0, 0.0, 0.0, gr_now, 0.0, 0.0, 0.0, 0.0]],
+                ]
+            ],
+            dtype=torch.float32,
+        )
+        all_qobs = torch.stack([all_obs[:, 1], all_obs[:, 3], all_obs[:, 5]], dim=1)
+        batch = pack_sensorimotor_batch(
+            model.cfg,
+            proprio_seq=all_obs,
+            proprio_times=all_pt,
+            query_times=all_qt,
+            action_prefixes=all_pref,
+            action_targets=dummy_tgt,
+            proprio_At_queries=all_qobs,
+        )
+        # Keep inference tensors on the model's device when model is an nn.Module on GPU
+        dev = next(model.parameters()).device if hasattr(model, "parameters") else torch.device("cpu")
+        if dev.type != "cpu":
+            batch = batch.to(dev)
+        chunks, _ = p_fn(model, batch, delta_s=0.02, flow_steps=4, noise_scale=0.0)
+        dx = float(chunks[0, -1, 0, 0].item()) / 4.0
+        dy = float(chunks[0, -1, 0, 1].item()) / 4.0
+        g_cmd = 1.0 if float(chunks[0, -1, 0, 3].item()) >= 0.5 else 0.0
+
+        ee = (ee[0] + dx, ee[1] + dy)
+        if not grasped:
+            if g_cmd >= 0.5:
+                if math.hypot(ee[0] - cur_pick[0], ee[1] - cur_pick[1]) <= grasp_radius_m:
+                    grasped = True
+                    cur_pick = ee
+                    if released_in_target:
+                        disturbed_after_release = True
+                    else:
+                        correct_grasp = True
+                elif math.hypot(ee[0] - dist_obj_xy[0], ee[1] - dist_obj_xy[1]) <= grasp_radius_m:
+                    touched_wrong_obj = True
+                    if released_in_target:
+                        disturbed_after_release = True
+            elif (
+                released_in_target
+                and release_step is not None
+                and step_idx > release_step
+                and (not disturbed_after_release)
+                and math.hypot(cur_pick[0] - tpad_xy[0], cur_pick[1] - tpad_xy[1]) <= release_radius_m
+            ):
+                post_release_dwell_steps += 1
+        else:
+            if g_cmd >= 0.5:
+                cur_pick = ee
+            else:
+                grasped = False
+                if math.hypot(cur_pick[0] - tpad_xy[0], cur_pick[1] - tpad_xy[1]) <= release_radius_m:
+                    if (not touched_wrong_obj) and (not early_drop) and (not released_in_target):
+                        released_in_target = True
+                        release_step = step_idx
+                else:
+                    early_drop = True
+
+    final_on_pad = math.hypot(cur_pick[0] - tpad_xy[0], cur_pick[1] - tpad_xy[1]) <= release_radius_m
+    success = (
+        correct_grasp
+        and (not touched_wrong_obj)
+        and (not early_drop)
+        and released_in_target
+        and (not disturbed_after_release)
+        and (not grasped)
+        and (post_release_dwell_steps >= min_dwell_steps)
+        and final_on_pad
+    )
+    return {
+        "success": bool(success),
+        "obj_xy": cur_pick,
+        "ee_xy": ee,
+        "correct_grasp": bool(correct_grasp),
+        "touched_wrong_obj": bool(touched_wrong_obj),
+        "early_drop": bool(early_drop),
+        "released_in_target": bool(released_in_target),
+        "disturbed_after_release": bool(disturbed_after_release),
+        "still_grasped_at_end": bool(grasped),
+        "post_release_dwell_steps": int(post_release_dwell_steps),
+        "final_on_pad": bool(final_on_pad),
+    }
+
+
+@torch.no_grad()
 def _eval_pick_place_combos(
     model: GenModel,
     combos: list[tuple[int, int]],
@@ -1379,9 +1541,8 @@ def _eval_pick_place_combos(
     episodes_per_combo: int,
     mask_demo: bool,
 ) -> float:
-    """Closed-loop 6-step PickPlace2D evaluation using 6-token phase-focused entity encoding."""
+    """Closed-loop PickPlace2D evaluation using shared strict release+dwell rollout."""
     model.eval()
-    h_cfg = model.cfg.action_space.horizon
     successes = 0
     total = 0
 
@@ -1410,78 +1571,24 @@ def _eval_pick_place_combos(
             )
 
             pick_xy, dist_obj_xy, tpad_xy, dpad_xy, flip_obj, flip_pad = _sample_pp_layout(rng)
-
-            ee = (0.0, 0.06)
-            cur_pick = pick_xy
-            grasped = False
-            placed_on_target = False
-            touched_wrong_obj = False
-
-            for _ in range(PP_STEPS):
-                gr_now = 1.0 if grasped else 0.0
-                o0_id, o0_xy = (c_o_dist, dist_obj_xy) if flip_obj else (o_id, cur_pick)
-                o1_id, o1_xy = (o_id, cur_pick) if flip_obj else (c_o_dist, dist_obj_xy)
-                p0_id, p0_xy = (c_p_dist, dpad_xy) if flip_pad else (p_id, tpad_xy)
-                p1_id, p1_xy = (p_id, tpad_xy) if flip_pad else (c_p_dist, dpad_xy)
-                c_toks = _encode_pp_curr_2tok(
-                    o0_id, o0_xy, o1_id, o1_xy, p0_id, p0_xy, p1_id, p1_xy, ee, gr_now
-                )
-
-                all_obs = torch.tensor([d_toks + c_toks], dtype=torch.float32)
-                all_pt = torch.tensor([[-1.0, -0.99, -0.5, -0.49, 0.0, 0.01]], dtype=torch.float32)
-                all_qt = torch.tensor([[-0.94, -0.44, 0.07]], dtype=torch.float32)
-                all_pref = torch.tensor(
-                    [
-                        [
-                            [[d_acts[0][0] * 4.0, d_acts[0][1] * 4.0, 0.0, d_acts[0][2], 0.0, 0.0, 0.0, 0.0]],
-                            [[d_acts[1][0] * 4.0, d_acts[1][1] * 4.0, 0.0, d_acts[1][2], 0.0, 0.0, 0.0, 0.0]],
-                            [[0.0, 0.0, 0.0, gr_now, 0.0, 0.0, 0.0, 0.0]],
-                        ]
-                    ],
-                    dtype=torch.float32,
-                )
-                all_qobs = torch.stack([all_obs[:, 1], all_obs[:, 3], all_obs[:, 5]], dim=1)
-                dummy_tgt = torch.zeros(1, 3, h_cfg, ACT_DIM)
-
-                batch = pack_sensorimotor_batch(
-                    model.cfg,
-                    proprio_seq=all_obs,
-                    proprio_times=all_pt,
-                    query_times=all_qt,
-                    action_prefixes=all_pref,
-                    action_targets=dummy_tgt,
-                    proprio_At_queries=all_qobs,
-                )
-                chunks, _ = predict_opengen_chunks(
-                    model, batch, delta_s=0.02, flow_steps=4, noise_scale=0.0
-                )
-                dx = float(chunks[0, -1, 0, 0].item()) / 4.0
-                dy = float(chunks[0, -1, 0, 1].item()) / 4.0
-                g_cmd = 1.0 if float(chunks[0, -1, 0, 3].item()) >= 0.5 else 0.0
-
-                ee = (ee[0] + dx, ee[1] + dy)
-                if not grasped and g_cmd >= 0.5:
-                    if math.hypot(ee[0] - cur_pick[0], ee[1] - cur_pick[1]) <= 0.065:
-                        grasped = True
-                        cur_pick = ee
-                    elif math.hypot(ee[0] - dist_obj_xy[0], ee[1] - dist_obj_xy[1]) <= 0.065:
-                        touched_wrong_obj = True
-                elif grasped:
-                    if g_cmd >= 0.5:
-                        cur_pick = ee
-                    else:
-                        grasped = False
-                        if math.hypot(cur_pick[0] - tpad_xy[0], cur_pick[1] - tpad_xy[1]) <= 0.070:
-                            placed_on_target = True
-                            break
-
-            if (
-                not touched_wrong_obj
-                and (
-                    placed_on_target
-                    or (grasped and math.hypot(cur_pick[0] - tpad_xy[0], cur_pick[1] - tpad_xy[1]) <= 0.065)
-                )
-            ):
+            res = run_pick_place_rollout(
+                model,
+                d_toks,
+                d_acts,
+                o_id,
+                pick_xy,
+                c_o_dist,
+                dist_obj_xy,
+                p_id,
+                tpad_xy,
+                c_p_dist,
+                dpad_xy,
+                (0.0, 0.06),
+                flip_obj,
+                flip_pad,
+                predict_fn=predict_opengen_chunks,
+            )
+            if res["success"]:
                 successes += 1
 
     return successes / max(total, 1)

@@ -486,44 +486,115 @@ def evaluate_second_task_family_continuous_target(
     seed: int = 66001,
     n_trials: int = 48,
     use_discontinuous_time_jump: bool = False,
-) -> dict[str, float]:
-    """Second evaluation family: continuous workspace angle selection with balanced same/opposite side."""
+    predict_xy_fn=None,
+) -> dict[str, Any]:
+    """Second evaluation family: continuous workspace target selection with exact
+    counter-demo pairs on identical current scenes.
+
+    Constructs ``n_trials // 2`` pairs (``n_trials`` must be even). Each pair shares
+    the exact same current observation ``c_arr`` with two objects drawn symmetrically
+    from ``|x| ~ Uniform(0.12, 0.35)``, paired with two opposing demonstrations that
+    target object A vs object B respectively. Any demo-blind rule scores exactly 0.5.
+    """
+    if n_trials % 2 != 0:
+        raise ValueError(f"n_trials must be even for counter-demo pairs, got {n_trials}")
     rng = random.Random(seed)
     zero_pair = ([0.0] * OBS_DIM, [0.0] * OBS_DIM)
-    aligned = 0
-    for i in range(n_trials):
-        fa = holdout_arch[i % len(holdout_arch)]
-        fb = holdout_arch[(i + 3) % len(holdout_arch)]
-        xd = rng.choice([-1.0, 1.0]) * rng.uniform(0.14, 0.34)
-        yd = rng.uniform(0.22, 0.38)
-        xb = -xd * rng.uniform(0.7, 1.1)
-        yb = rng.uniform(0.22, 0.38)
+    ee = (0.0, 0.05)
 
-        ee = (0.0, 0.05)
-        dx_d, dy_d = xd - ee[0], yd - ee[1]
-        d_arr = _encode_bench_tick_entities(fa, (xd, yd), fb, (xb, yb), ee, (0.0, 0.0), 0.0, (0.4, 0.4))
-        d_fbk = _encode_bench_tick_entities(fa, (xd, yd), fb, (xb, yb), (xd, yd), (dx_d, dy_d), 1.0, (0.4, 0.4))
+    n_pairs = n_trials // 2
+    first_step_hits = 0
+    pair_both_hits = 0
+    full_traj_hits = 0
 
-        sign_c = -1.0 if (i % 2 == 0) else 1.0
-        xc = math.copysign(rng.uniform(0.12, 0.35), xd) * sign_c
-        yc = rng.uniform(0.20, 0.40)
-        xbc = -xc * rng.uniform(0.6, 1.0)
-        ybc = rng.uniform(0.20, 0.40)
+    for p_i in range(n_pairs):
+        fa = holdout_arch[p_i % len(holdout_arch)]
+        fb = holdout_arch[(p_i + 3) % len(holdout_arch)]
+
+        # Identical current scene with unbiased left/right magnitudes and randomized slot order
+        left_mag = rng.uniform(0.12, 0.35)
+        right_mag = rng.uniform(0.12, 0.35)
+        y_left = rng.uniform(0.20, 0.40)
+        y_right = rng.uniform(0.20, 0.40)
+        fa_on_left = rng.random() < 0.5
+        pos_a = (-left_mag, y_left) if fa_on_left else (right_mag, y_right)
+        pos_b = (right_mag, y_right) if fa_on_left else (-left_mag, y_left)
+
+        flip_curr = rng.random() < 0.5
+        cf0, cp0 = (fb, pos_b) if flip_curr else (fa, pos_a)
+        cf1, cp1 = (fa, pos_a) if flip_curr else (fb, pos_b)
         c_arr = _encode_bench_tick_entities(
-            fb, (xbc, ybc), fa, (xc, yc), ee, (0.0, 0.0), 0.0, (0.7, 0.2)
+            cf0, cp0, cf1, cp1, ee, (0.0, 0.0), 0.0, (0.7, 0.2)
         )
 
-        t_pack = _window_to_tensors(
-            [(d_arr, d_fbk), (c_arr, zero_pair)],
-            [(dx_d, dy_d, 1.0), (0.0, 0.0, 0.0)],
-            supervise_from=1,
-            time_jump_at=1 if use_discontinuous_time_jump else None,
-        )
-        pred_dx = predict_first_dx_fn(t_pack, has_demo=True)
-        if pred_dx * xc > 0.0:
-            aligned += 1
+        # Two opposing demonstrations targeting fa vs fb in independent layouts
+        pair_ok = True
+        for tgt_feat, dist_feat, tgt_pos_curr in ((fa, fb, pos_a), (fb, fa, pos_b)):
+            d_side = rng.choice([-1.0, 1.0])
+            xd = d_side * rng.uniform(0.14, 0.34)
+            yd = rng.uniform(0.22, 0.38)
+            xb = -d_side * rng.uniform(0.14, 0.34)
+            yb = rng.uniform(0.22, 0.38)
+            dx_d, dy_d = xd - ee[0], yd - ee[1]
+            flip_demo = rng.random() < 0.5
+            df0, dp0 = (dist_feat, (xb, yb)) if flip_demo else (tgt_feat, (xd, yd))
+            df1, dp1 = (tgt_feat, (xd, yd)) if flip_demo else (dist_feat, (xb, yb))
+            d_arr = _encode_bench_tick_entities(
+                df0, dp0, df1, dp1, ee, (0.0, 0.0), 0.0, (0.4, 0.4)
+            )
+            d_fbk = _encode_bench_tick_entities(
+                df0, dp0, df1, dp1, (xd, yd), (dx_d, dy_d), 1.0, (0.4, 0.4)
+            )
 
-    return {"swapped_continuous_arc_follow_rate": round(aligned / n_trials, 4)}
+            t_pack = _window_to_tensors(
+                [(d_arr, d_fbk), (c_arr, zero_pair)],
+                [(dx_d, dy_d, 1.0), (0.0, 0.0, 0.0)],
+                supervise_from=1,
+                time_jump_at=1 if use_discontinuous_time_jump else None,
+            )
+            pred_dx = float(predict_first_dx_fn(t_pack, has_demo=True))
+            # Match sign of predicted horizontal step against target object side
+            pred_sign = 1.0 if pred_dx >= 0.0 else -1.0
+            dir_ok = pred_sign * tgt_pos_curr[0] > 0.0
+            first_step_hits += int(dir_ok)
+            pair_ok = pair_ok and dir_ok
+
+            if predict_xy_fn is not None:
+                # 4-step bounded rollout from initial ee using predicted (dx, dy)
+                cur_ee = ee
+                for _ in range(4):
+                    c_step = _encode_bench_tick_entities(
+                        cf0, cp0, cf1, cp1, cur_ee, (0.0, 0.0), 0.0, (0.7, 0.2)
+                    )
+                    step_pack = _window_to_tensors(
+                        [(d_arr, d_fbk), (c_step, zero_pair)],
+                        [(dx_d, dy_d, 1.0), (0.0, 0.0, 0.0)],
+                        supervise_from=1,
+                        time_jump_at=1 if use_discontinuous_time_jump else None,
+                    )
+                    sdx, sdy = predict_xy_fn(step_pack, has_demo=True)
+                    step_len = math.hypot(sdx, sdy)
+                    if step_len > 0.25:
+                        scale = 0.25 / step_len
+                        sdx, sdy = sdx * scale, sdy * scale
+                    cur_ee = (cur_ee[0] + sdx, cur_ee[1] + sdy)
+                    if math.hypot(cur_ee[0] - tgt_pos_curr[0], cur_ee[1] - tgt_pos_curr[1]) <= 0.06:
+                        full_traj_hits += 1
+                        break
+
+        pair_both_hits += int(pair_ok)
+
+    first_rate = round(first_step_hits / n_trials, 4)
+    return {
+        "swapped_continuous_arc_follow_rate": first_rate,
+        "first_step_direction_rate": first_rate,
+        "counter_demo_pair_switch_rate": round(pair_both_hits / n_pairs, 4),
+        "full_trajectory_reach_rate": (
+            round(full_traj_hits / n_trials, 4) if predict_xy_fn is not None else None
+        ),
+        "n_pairs": n_pairs,
+        "n_trials": n_trials,
+    }
 
 
 def _train_opengen_on_windows(

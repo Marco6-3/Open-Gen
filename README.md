@@ -1,6 +1,12 @@
-> **OpenGen-Lab 研究分支**　[从这里接手下一轮实验](NEXT.md) · [实验归档与审阅](experiments/README.md)
->
-> 下方为上游架构介绍。本分支的实验使用二维合成仿真。继续研究请先看当前任务和 GPU 验收步骤。
+# OpenGen-Lab · Exp007 研究快照
+
+[中文报告](REPORT.md) · [逐条件统计](experiments/exp_007_timing/paired_10seeds.csv) · [复算与归档](experiments/exp_007_timing/ARCHIVE.md) · [交接](NEXT.md) · **[下一轮 96 小时计划](PLAN_96H.md)**
+
+二维合成接触实验，力觉 100 Hz、本体 50 Hz、位置 20 Hz。10 个配对种子下，原生时间戳方案在主表 15 个条件中的 14 个取得比 A、B、D 更低的平均力 RMSE。35 ms 抖动和 35% 丢包时，相比保留顺序的等间隔输入降低 0.487 N。240 ms 延迟时反而升高 0.793 N。尚未验证真实视觉、三维操作或真机迁移。
+
+下方为上游架构介绍。有关工业模型的推测不属于本分支实验结论。
+
+---
 
 <img src="./images/open-gen.svg" width="620px"></img>
 

@@ -1,0 +1,49 @@
+{
+  "exp004_x_only": {
+    "arc_hits_out_of_48_by_seed": {
+      "66001": 48,
+      "66002": 48,
+      "66003": 48
+    },
+    "balanced_8cell_accuracy": 0.5
+  },
+  "exp006_always_closed": {
+    "hits_out_of_32": 32,
+    "release_commands": 0
+  },
+  "exp005_jump": {
+    "cond1_hits_out_of_32": 32,
+    "first_trial": {
+      "success": true,
+      "force_rmse_n": 1.2,
+      "peak_force_n": 5.2,
+      "final_progress": 1.01,
+      "max_path_err_m": 0.0,
+      "contact_loss_rate": 0.0,
+      "timeout_or_incomplete": false,
+      "peak_violation": false
+    }
+  },
+  "sampling": {
+    "push_tokens_equal_after_98mm_goal_shift": true,
+    "compound_swapped_out_of_first_32": 9
+  },
+  "adapter_gradients": {
+    "as_initialized": {
+      "to_down": 0.0,
+      "to_up": 0.0,
+      "bias": 3.652996301651001
+    },
+    "only_down_random": {
+      "to_down": 0.0,
+      "to_up": 0.8214437365531921,
+      "bias": 3.652996301651001
+    },
+    "max_roundtrip_error_six_grippers": 1.1920928955078125e-07
+  },
+  "counterexamples": [
+    "只看横坐标的策略没有在每个种子上恰好命中 24/48",
+    "全程不松爪仍被判放置成功",
+    "跳过擦拭中段仍被判成功"
+  ]
+}

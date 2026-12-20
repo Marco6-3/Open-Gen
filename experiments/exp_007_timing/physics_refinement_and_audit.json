@@ -1,0 +1,57 @@
+{
+  "physics_refinement_100hz_vs_200hz": {
+    "dt_100hz_ms": 10.0,
+    "dt_200hz_ms": 5.0,
+    "r100": {
+      "force_rmse_n": 0.0178,
+      "peak_force_n": 10.0,
+      "peak_violation": false,
+      "final_progress": 1.0,
+      "contact_bin_coverage": 1.0,
+      "unobserved_bins": 0,
+      "max_path_err_m": 0.0,
+      "response_detected": false,
+      "response_latency_ms": null,
+      "unresponsive": false,
+      "mean_tokens_per_decision": 0.0,
+      "age_force_decide_mean_ms": 0.0,
+      "age_proprio_decide_mean_ms": 5.0,
+      "age_pos_decide_mean_ms": 0.0,
+      "age_force_exec_mean_ms": 0.0
+    },
+    "r200": {
+      "force_rmse_n": 0.0363,
+      "peak_force_n": 10.0,
+      "peak_violation": false,
+      "final_progress": 1.0,
+      "contact_bin_coverage": 1.0,
+      "unobserved_bins": 0,
+      "max_path_err_m": 0.0,
+      "response_detected": false,
+      "response_latency_ms": null,
+      "unresponsive": false,
+      "mean_tokens_per_decision": 0.0,
+      "age_force_decide_mean_ms": 0.0,
+      "age_proprio_decide_mean_ms": 5.0,
+      "age_pos_decide_mean_ms": 0.0,
+      "age_force_exec_mean_ms": 2.5
+    },
+    "abs_diff_final_progress": 0.0,
+    "abs_diff_force_rmse_n": 0.0185,
+    "abs_diff_peak_force_n": 0.0
+  },
+  "delay_mapping_10ms": {
+    "0": 0,
+    "40": 4,
+    "80": 8,
+    "160": 16,
+    "240": 24
+  },
+  "old_bug_round_d_over_80": {
+    "0": 0,
+    "40": 0,
+    "80": 1,
+    "160": 2,
+    "240": 3
+  }
+}
