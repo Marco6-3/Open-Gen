@@ -1,0 +1,19 @@
+{
+  "gpu": "NVIDIA L4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "model": "og-lab-medium",
+  "parameters": 2077960,
+  "task": "PickPlace2D",
+  "batch_size": 4,
+  "loss": 0.9579850435256958,
+  "grad_norm": 14.027528762817383,
+  "action_shape": [
+    4,
+    3,
+    4,
+    8
+  ],
+  "peak_allocated_mib": 35.49072265625,
+  "optimizer_steps": 0
+}

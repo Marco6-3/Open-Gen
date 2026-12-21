@@ -1,0 +1,62 @@
+{
+  "stage": "l4",
+  "exec_idle_timeout_s": 600,
+  "completed_stages": [
+    "1_env_and_smoke",
+    "2_resume_proof",
+    "3_008a",
+    "4_mujoco3d_dev_501_505_501",
+    "4_mujoco3d_dev_501_505_502",
+    "4_mujoco3d_dev_501_505_503",
+    "4_mujoco3d_dev_501_505_504",
+    "4_mujoco3d_dev_501_505_505",
+    "4_mujoco3d_confirm_601_605_sealed_601",
+    "4_mujoco3d_confirm_601_605_sealed_602",
+    "4_mujoco3d_confirm_601_605_sealed_603",
+    "4_mujoco3d_confirm_601_605_sealed_604",
+    "4_mujoco3d_confirm_601_605_sealed_605",
+    "5_finalize"
+  ],
+  "completed_seeds": [
+    "dev_501_505_501",
+    "dev_501_505_502",
+    "dev_501_505_503",
+    "dev_501_505_504",
+    "dev_501_505_505",
+    "confirm_601_605_sealed_601",
+    "confirm_601_605_sealed_602",
+    "confirm_601_605_sealed_603",
+    "confirm_601_605_sealed_604",
+    "confirm_601_605_sealed_605"
+  ],
+  "measured_gpu_steps": 35400,
+  "pulled_files": [
+    "l4_gpu_env.json",
+    "l4_cuda_smoke.json",
+    "resume_20_vs_10plus10_gpu.json",
+    "l4_008a_grad_audit.json",
+    "exp008a_draw2d_48.json",
+    "exp008a_draw2d_48.csv",
+    "shards/seed_dev_501_505_501.json",
+    "shards/seed_dev_501_505_502.json",
+    "shards/seed_dev_501_505_503.json",
+    "shards/seed_dev_501_505_504.json",
+    "shards/seed_dev_501_505_505.json",
+    "shards/seed_confirm_601_605_sealed_601.json",
+    "shards/seed_confirm_601_605_sealed_602.json",
+    "shards/seed_confirm_601_605_sealed_603.json",
+    "shards/seed_confirm_601_605_sealed_604.json",
+    "shards/seed_confirm_601_605_sealed_605.json",
+    "exp008_mujoco3d_summary.json",
+    "exp008_mujoco3d_trials.csv",
+    "SHA256SUMS.txt"
+  ],
+  "pulled_checkpoints": [
+    "l4_real_ckpt_008a_todown_seed501_v1.pt",
+    "l4_real_ckpt_mujoco3d_C_seed501_step0175_v1.pt",
+    "l4_real_ckpt_mujoco3d_C_seed501_step0350_v1.pt"
+  ],
+  "failed_stage": null,
+  "error": null,
+  "updated_utc": "2026-12-21T03:30:08.784728+00:00"
+}

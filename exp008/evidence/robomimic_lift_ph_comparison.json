@@ -1,0 +1,61 @@
+{
+  "robomimic_meta": {
+    "dataset": "robomimic/robomimic_datasets v1.5/lift/ph/low_dim_v15.hdf5",
+    "license": "MIT",
+    "path": "/home/antigravity/exp008_cache/robomimic/lift_ph_low_dim_v15.hdf5",
+    "sha256": "2067777cb8b532e9263dd09fd6448c41cc31224bb27be4a3b734010ae13eb540",
+    "bytes": 21084088,
+    "control_hz": 20.0,
+    "total_demos": 200,
+    "total_transitions": 9666,
+    "loaded_train_demos": 160,
+    "loaded_valid_demos": 20,
+    "force_valid": false,
+    "native_clock_present": false,
+    "missing_fields": [
+      "force_100hz",
+      "force_200hz",
+      "wrist_ft_6d",
+      "pad_contact_force_lr",
+      "t_sample_ns",
+      "t_arrive_ns",
+      "t_exposure_ns",
+      "t_execute_ns"
+    ],
+    "note": "Used strictly as external low-dim interface / offline BC sanity reference; missing force and native timestamps remain masked."
+  },
+  "schema_comparison": {
+    "robomimic_lift_ph_low_dim": {
+      "control_hz": 20.0,
+      "force_100hz": false,
+      "force_200hz": false,
+      "native_t_sample_ns": false,
+      "native_t_arrive_ns": false,
+      "action_dim_raw": 7,
+      "has_object_state_in_obs": true,
+      "license": "MIT"
+    },
+    "exp008_mujoco_s1_s2": {
+      "physics_hz": 1000.0,
+      "force_100hz": true,
+      "force_200hz_separate": true,
+      "proprio_50hz": true,
+      "pos_20hz": true,
+      "action_20hz": true,
+      "native_t_sample_ns": true,
+      "native_t_arrive_ns": true,
+      "action_dim": 8,
+      "has_privileged_object_in_proprio": false,
+      "license": "Apache-2.0 (Menagerie Panda base)"
+    }
+  },
+  "offline_bc_sanity": {
+    "model_scale": "tiny",
+    "parameters": 753144,
+    "train_steps": 120,
+    "loss_first15_mean": 0.13934223651885985,
+    "loss_last15_mean": 0.013389745354652404,
+    "valid_action_rmse_7d": 0.3900318319598834,
+    "valid_action_cosine_sim": 0.3244488077859084
+  }
+}

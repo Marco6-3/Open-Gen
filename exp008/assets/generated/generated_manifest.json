@@ -1,0 +1,118 @@
+{
+  "menagerie_commit": "c78175e250ba36b0c131b8886bdce64eb77bb22a",
+  "menagerie_panda_xml_sha256": "c047a49f3c770ff2393e2a74f7e0fbd9d99080a305407254f8ff53ac053cde3b",
+  "disclaimer": "Parameterized fingertip pad MJCF variants (8/14/17/25 mm) are synthetic geometric sensitivity benchmarks and do not claim to replicate commercial hardware.",
+  "timestep_s": 0.001,
+  "torque_reference_frame": "ft_site (0, 0, 0.025 m in hand frame)",
+  "raw_force_filter_group_delay_ms": 0.0,
+  "s2_pads": {
+    "pad_8mm": {
+      "pad_name": "pad_8mm",
+      "width_mm": 8.0,
+      "split": "seen_train",
+      "inner_face_y_m": 0.0,
+      "finger_mass_kg": 0.0134448,
+      "finger_com_m": [
+        0.0,
+        -0.00046269189575151744,
+        -0.005147447340235632
+      ],
+      "finger_diaginertia_kgm2": [
+        2e-07,
+        2e-07,
+        3.8999999999999997e-07
+      ],
+      "xml_path": "/home/antigravity/Open-Gen/exp008/assets/generated/panda_s2_pad_8mm.xml",
+      "xml_sha256": "8add72f895a4699fe9d5d338aacea6229c40639e435d0d12754e359acb393c82",
+      "timestep_s": 0.001
+    },
+    "pad_14mm_heldout": {
+      "pad_name": "pad_14mm_heldout",
+      "width_mm": 14.0,
+      "split": "heldout_interp",
+      "inner_face_y_m": 0.0,
+      "finger_mass_kg": 0.014481599999999999,
+      "finger_com_m": [
+        0.0,
+        -0.00014318859794497862,
+        -0.0015929731521378866
+      ],
+      "finger_diaginertia_kgm2": [
+        1.2863375050712622e-06,
+        1.266460020947961e-06,
+        7.074102841233013e-07
+      ],
+      "xml_path": "/home/antigravity/Open-Gen/exp008/assets/generated/panda_s2_pad_14mm_heldout.xml",
+      "xml_sha256": "4bfa2926b6bedb2b4de36bf252c8dd873da6898ff5cea5d3099f3f10f61488bd",
+      "timestep_s": 0.001
+    },
+    "pad_17mm_base": {
+      "pad_name": "pad_17mm_base",
+      "width_mm": 17.0,
+      "split": "menagerie_ref",
+      "inner_face_y_m": 0.0,
+      "finger_mass_kg": 0.015,
+      "finger_com_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "finger_diaginertia_kgm2": [
+        2.375e-06,
+        2.375e-06,
+        7.5e-07
+      ],
+      "xml_path": "/home/antigravity/Open-Gen/exp008/assets/generated/panda_s2_pad_17mm_base.xml",
+      "xml_sha256": "bd274342153559f44cb371dc37b68381fe73233ca5336599ee9e86459841ab5b",
+      "timestep_s": 0.001
+    },
+    "pad_25mm": {
+      "pad_name": "pad_25mm",
+      "width_mm": 25.0,
+      "split": "seen_train",
+      "inner_face_y_m": 0.0,
+      "finger_mass_kg": 0.0163824,
+      "finger_com_m": [
+        0.0,
+        0.00033753296220334015,
+        0.003755054204512159
+      ],
+      "finger_diaginertia_kgm2": [
+        4.946448259244066e-06,
+        5.073076281511866e-06,
+        9.318775777322005e-07
+      ],
+      "xml_path": "/home/antigravity/Open-Gen/exp008/assets/generated/panda_s2_pad_25mm.xml",
+      "xml_sha256": "b0497d01793e3fa11c7d22b8c0b77a495a0fd48ce7e5891bfc7e17863f616ccb",
+      "timestep_s": 0.001
+    }
+  },
+  "s1_variants": {
+    "flange_tool": {
+      "variant": "s1_flange_tool",
+      "xml_path": "/home/antigravity/Open-Gen/exp008/assets/generated/panda_s1_flange_tool.xml",
+      "xml_sha256": "bc230f7e73f94c5868ce3e22b5e6ba82a936949b09f2f29747c0a3b4994bc886",
+      "timestep_s": 0.001
+    },
+    "finger_grasped_tool": {
+      "variant": "s1_finger_grasped_tool",
+      "xml_path": "/home/antigravity/Open-Gen/exp008/assets/generated/panda_s1_finger_grasped_tool.xml",
+      "xml_sha256": "0d86f7929075ca7a28b91e07907e9ae5b59f8ac41fef6e6d2bee4e825cd65036",
+      "timestep_s": 0.001
+    }
+  },
+  "calibration": {
+    "zero_load": {
+      "variant": "force_calibration",
+      "mass_kg": 1e-09,
+      "xml_path": "/home/antigravity/Open-Gen/exp008/assets/generated/panda_calib_zero.xml",
+      "xml_sha256": "6d7493953230fea69c02cea9edf3356fa52a5e1794c990dd3363e7a14aab8a50"
+    },
+    "weight_0p5kg": {
+      "variant": "force_calibration",
+      "mass_kg": 0.5,
+      "xml_path": "/home/antigravity/Open-Gen/exp008/assets/generated/panda_calib_0p5kg.xml",
+      "xml_sha256": "5662b55d1a11d8340337bb2f15ab5f8e2f38d53d4bb3a96ab57ca091f2df8459"
+    }
+  }
+}

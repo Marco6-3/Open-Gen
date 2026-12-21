@@ -1,0 +1,18 @@
+{
+  "python": "3.12.16 (main, Nov 17 2026, 23:02:19) [GCC 13.3.0]",
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "packages": {
+    "torch": "2.16.0+cpu",
+    "open-moonvit": "0.2.0",
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pillow": "13.0.0",
+    "imageio": "2.38.2",
+    "pytest": "9.2.0",
+    "ruff": "0.17.8"
+  },
+  "mujoco_gl_verified": "egl"
+}

@@ -1,0 +1,247 @@
+[
+  {
+    "scene": {
+      "scene_id": "s2_dev_06",
+      "split": "dev_seen",
+      "seed": 2006,
+      "pad_name": "pad_8mm",
+      "obj_start_xy": [
+        0.4855457148815047,
+        -0.07748834757631304
+      ],
+      "obj_yaw_rad": -0.2935836025792932,
+      "obj_half_size": [
+        0.021833409538654897,
+        0.022399734813309778,
+        0.024294103589066387
+      ],
+      "obj_mass_kg": 0.21999622478888817,
+      "obj_com_offset_x_m": 0.005579855011891512,
+      "obj_friction": 0.8152731594703869,
+      "target_xy": [
+        0.48342406317043213,
+        0.17812581477568656
+      ],
+      "lift_height_m": 0.09559736495061188,
+      "grip_target_force_n": 16.690161326312012,
+      "disturb_t_s": 1.6470438843669557,
+      "disturb_force_n": 1.1217828739577609,
+      "duration_s": 3.4
+    },
+    "result": {
+      "scene_id": "s2_dev_06",
+      "split": "dev_seen",
+      "pad_name": "pad_8mm",
+      "pad_width_mm": 8.0,
+      "success": false,
+      "supervision_eligible": false,
+      "lift_gain_m": 0.07678410316596075,
+      "place_error_m": 0.1254347418367383,
+      "max_slip_mm": 151.44084831626282,
+      "integrated_slip_mm_s": 73.87121312420413,
+      "peak_grip_force_n": 2.8824825161705805,
+      "force_rmse_n": 15.641206258781601,
+      "overload_rate": 0.0,
+      "released": true,
+      "dwell_stable": true,
+      "post_release_max_speed_mps": 1.158430602140268e-09,
+      "duration_s": 3.4
+    }
+  },
+  {
+    "scene": {
+      "scene_id": "s2_dev_16",
+      "split": "dev_seen",
+      "seed": 2016,
+      "pad_name": "pad_8mm",
+      "obj_start_xy": [
+        0.49583297799974374,
+        -0.09960355409843032
+      ],
+      "obj_yaw_rad": 0.22980445687511025,
+      "obj_half_size": [
+        0.020065982440698786,
+        0.020211700672728136,
+        0.024746382179634308
+      ],
+      "obj_mass_kg": 0.2358430347454443,
+      "obj_com_offset_x_m": 0.0034856422153361367,
+      "obj_friction": 0.8583312978267006,
+      "target_xy": [
+        0.5395726696080728,
+        0.1796464109245261
+      ],
+      "lift_height_m": 0.11304171234201804,
+      "grip_target_force_n": 16.06588270809133,
+      "disturb_t_s": 1.631797101459049,
+      "disturb_force_n": 0.7163019125530987,
+      "duration_s": 3.4
+    },
+    "result": {
+      "scene_id": "s2_dev_16",
+      "split": "dev_seen",
+      "pad_name": "pad_8mm",
+      "pad_width_mm": 8.0,
+      "success": false,
+      "supervision_eligible": false,
+      "lift_gain_m": 0.09272639591033427,
+      "place_error_m": 0.03835826198258538,
+      "max_slip_mm": 113.63979585842341,
+      "integrated_slip_mm_s": 45.363124544580224,
+      "peak_grip_force_n": 102.80476779217075,
+      "force_rmse_n": 14.65220975993704,
+      "overload_rate": 0.0,
+      "released": false,
+      "dwell_stable": false,
+      "post_release_max_speed_mps": 4.362664508364748,
+      "duration_s": 3.4
+    }
+  },
+  {
+    "scene": {
+      "scene_id": "s2_dev_22",
+      "split": "dev_seen",
+      "seed": 2022,
+      "pad_name": "pad_8mm",
+      "obj_start_xy": [
+        0.4529347643284341,
+        -0.06306745276550803
+      ],
+      "obj_yaw_rad": 0.22461459905323955,
+      "obj_half_size": [
+        0.021739230219433435,
+        0.019996701477469295,
+        0.024672505260676613
+      ],
+      "obj_mass_kg": 0.23719745050835778,
+      "obj_com_offset_x_m": 0.0005786526371416309,
+      "obj_friction": 0.6618919864148355,
+      "target_xy": [
+        0.47502212923607884,
+        0.1656222078349104
+      ],
+      "lift_height_m": 0.11454511729841813,
+      "grip_target_force_n": 17.935291322903176,
+      "disturb_t_s": 1.797574980604153,
+      "disturb_force_n": 1.0919078956942505,
+      "duration_s": 3.4
+    },
+    "result": {
+      "scene_id": "s2_dev_22",
+      "split": "dev_seen",
+      "pad_name": "pad_8mm",
+      "pad_width_mm": 8.0,
+      "success": false,
+      "supervision_eligible": false,
+      "lift_gain_m": 0.09323784314922925,
+      "place_error_m": 0.007339470869729215,
+      "max_slip_mm": 117.140094789191,
+      "integrated_slip_mm_s": 49.94126173430983,
+      "peak_grip_force_n": 148.15507275962483,
+      "force_rmse_n": 16.591557280378577,
+      "overload_rate": 0.0,
+      "released": false,
+      "dwell_stable": false,
+      "post_release_max_speed_mps": 1.0969297297430838,
+      "duration_s": 3.4
+    }
+  },
+  {
+    "scene": {
+      "scene_id": "s2_dev_41",
+      "split": "dev_seen",
+      "seed": 2041,
+      "pad_name": "pad_25mm",
+      "obj_start_xy": [
+        0.4628951310730372,
+        -0.09853041793737113
+      ],
+      "obj_yaw_rad": 0.3125686096973514,
+      "obj_half_size": [
+        0.0225349707222052,
+        0.020855592211343435,
+        0.02708332926624627
+      ],
+      "obj_mass_kg": 0.2394484353673712,
+      "obj_com_offset_x_m": 0.001096986104529833,
+      "obj_friction": 0.8014903138885772,
+      "target_xy": [
+        0.5329443402216079,
+        0.15920263267463686
+      ],
+      "lift_height_m": 0.11074375197706576,
+      "grip_target_force_n": 19.92889225490265,
+      "disturb_t_s": 1.7558081403670451,
+      "disturb_force_n": 1.1212734251785577,
+      "duration_s": 3.4
+    },
+    "result": {
+      "scene_id": "s2_dev_41",
+      "split": "dev_seen",
+      "pad_name": "pad_25mm",
+      "pad_width_mm": 25.0,
+      "success": false,
+      "supervision_eligible": false,
+      "lift_gain_m": 0.0937245335978624,
+      "place_error_m": 0.11615970460826784,
+      "max_slip_mm": 40.95891505365705,
+      "integrated_slip_mm_s": 26.311574160542694,
+      "peak_grip_force_n": 5.912393998190423,
+      "force_rmse_n": 17.970621549881418,
+      "overload_rate": 0.0,
+      "released": true,
+      "dwell_stable": false,
+      "post_release_max_speed_mps": 3.381703280283977,
+      "duration_s": 3.4
+    }
+  },
+  {
+    "scene": {
+      "scene_id": "s2_dev_44",
+      "split": "dev_seen",
+      "seed": 2044,
+      "pad_name": "pad_8mm",
+      "obj_start_xy": [
+        0.4983187237808664,
+        -0.10224184831465949
+      ],
+      "obj_yaw_rad": -0.05148879800813712,
+      "obj_half_size": [
+        0.020831240847633534,
+        0.019680287681791205,
+        0.02713791173849397
+      ],
+      "obj_mass_kg": 0.21894861724349682,
+      "obj_com_offset_x_m": -0.0017889154054180172,
+      "obj_friction": 0.8843752915930106,
+      "target_xy": [
+        0.4774253474737113,
+        0.17895796327971125
+      ],
+      "lift_height_m": 0.10609097773737197,
+      "grip_target_force_n": 19.765042754730178,
+      "disturb_t_s": 1.6933066684454907,
+      "disturb_force_n": 0.9528000268683556,
+      "duration_s": 3.4
+    },
+    "result": {
+      "scene_id": "s2_dev_44",
+      "split": "dev_seen",
+      "pad_name": "pad_8mm",
+      "pad_width_mm": 8.0,
+      "success": false,
+      "supervision_eligible": false,
+      "lift_gain_m": 0.09002959569259056,
+      "place_error_m": 0.043599734270327505,
+      "max_slip_mm": 115.99535615452828,
+      "integrated_slip_mm_s": 49.16845292157203,
+      "peak_grip_force_n": 94.5900165554186,
+      "force_rmse_n": 18.43943584986761,
+      "overload_rate": 0.0,
+      "released": true,
+      "dwell_stable": false,
+      "post_release_max_speed_mps": 3.3616436418445743,
+      "duration_s": 3.4
+    }
+  }
+]

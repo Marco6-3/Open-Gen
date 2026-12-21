@@ -1,5 +1,15 @@
 # OpenGen-Lab 研究交接
 
+## 2026-12-21 · Exp008 云端归档
+
+[完整报告](exp008/REPORT_EXP008.md) · [Colab 与 Tailscale A6000 执行方案](exp008/COMPUTE.md) · [逐种子汇总](exp008/evidence/l4_results/exp008_mujoco3d_trials.csv)
+
+云端已停。L4 第五次申请后完成 Draw2D 14,400 步、三维仿真 21,000 步，共 35,400 步，另有恢复测试。三维闭环 10,920 试次。五个确认种子上原生异步 C 的四组均值均排学习策略第一，但相对 B、D 的主要比较未通过 Holm 校正，PI 仍更好。不可推断已解决真机迁移。大卡四次 503，预训练尚未开展。
+
+先执行 `python exp008/scripts/verify_release.py`。历史执行命令见 [RUNLOG](exp008/RUNLOG.md)，原始提交中 97 项 SHA-256 已核对。公开版移除私有 Drive ID，新增恢复凭证 v2、跨平台路径和离线检查；云端快照不能直接当活跃队列。下一步在获准空闲的 RTX A6000 或单个 Colab 大卡上，准备数据并执行 `EXP008_BIG_STAGE=1_bench200 python -u -m exp008.scripts.big_gpu_job`。未运行新 GPU 作业。
+
+## 以下为 007 历史交接
+
 > 下轮按 [PLAN_96H.md](PLAN_96H.md) 分阶段推进，最多 96 小时。007 已归档，008 尚未启动。本地提交号对应归档源版本。
 
 **2026-12-20 · 分支 `research/exp007-colab-results` · `007A`、`007B`、`exp_007_timing` 已完成验收，下一步 `exp_008` 待实施**

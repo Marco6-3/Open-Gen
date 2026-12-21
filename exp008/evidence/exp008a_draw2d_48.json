@@ -1,0 +1,144 @@
+{
+  "scale": "small",
+  "seeds": [
+    501,
+    502,
+    503
+  ],
+  "unified_steps": 40,
+  "draw_steps": 20,
+  "batch_size": 8,
+  "n_dev_samples": 48,
+  "aggregate": {
+    "specialist_default": {
+      "default__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0347,
+        "mean_path_rmse_m": 0.23963
+      },
+      "default__analytic_inverse": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0347,
+        "mean_path_rmse_m": 0.2356
+      },
+      "unseen_skew32__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0278,
+        "mean_path_rmse_m": 0.21687
+      },
+      "unseen_skew32__analytic_inverse": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0347,
+        "mean_path_rmse_m": 0.23578
+      },
+      "unseen_ext_inv65__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0347,
+        "mean_path_rmse_m": 0.23557
+      },
+      "unseen_ext_inv65__analytic_inverse": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0347,
+        "mean_path_rmse_m": 0.23359
+      }
+    },
+    "unified_default_only": {
+      "default__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0208,
+        "mean_path_rmse_m": 0.24879
+      },
+      "default__analytic_inverse": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0278,
+        "mean_path_rmse_m": 0.2432
+      },
+      "unseen_skew32__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0139,
+        "mean_path_rmse_m": 0.22375
+      },
+      "unseen_skew32__analytic_inverse": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0208,
+        "mean_path_rmse_m": 0.24329
+      },
+      "unseen_ext_inv65__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0347,
+        "mean_path_rmse_m": 0.24047
+      },
+      "unseen_ext_inv65__analytic_inverse": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0278,
+        "mean_path_rmse_m": 0.24577
+      }
+    },
+    "unified_double_zero": {
+      "default__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0208,
+        "mean_path_rmse_m": 0.28798
+      },
+      "default__analytic_inverse": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0208,
+        "mean_path_rmse_m": 0.27608
+      },
+      "unseen_skew32__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0208,
+        "mean_path_rmse_m": 0.24735
+      },
+      "unseen_skew32__analytic_inverse": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0278,
+        "mean_path_rmse_m": 0.27655
+      },
+      "unseen_ext_inv65__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0278,
+        "mean_path_rmse_m": 0.24949
+      },
+      "unseen_ext_inv65__analytic_inverse": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0208,
+        "mean_path_rmse_m": 0.27676
+      }
+    },
+    "unified_to_down_rand": {
+      "default__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0,
+        "mean_path_rmse_m": 0.22688
+      },
+      "default__analytic_inverse": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0069,
+        "mean_path_rmse_m": 0.25284
+      },
+      "unseen_skew32__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0,
+        "mean_path_rmse_m": 0.21009
+      },
+      "unseen_skew32__analytic_inverse": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0069,
+        "mean_path_rmse_m": 0.25321
+      },
+      "unseen_ext_inv65__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0069,
+        "mean_path_rmse_m": 0.23308
+      },
+      "unseen_ext_inv65__analytic_inverse": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0069,
+        "mean_path_rmse_m": 0.25457
+      }
+    }
+  },
+  "csv_path": "/home/antigravity/Open-Gen/exp008/evidence/exp008a_draw2d_48.csv",
+  "note": "CPU parallel sharded (OMP_NUM_THREADS=1) lightweight screening run; full 2.08M 3000/600 step run queued for L4 in l4_master_job.py."
+}

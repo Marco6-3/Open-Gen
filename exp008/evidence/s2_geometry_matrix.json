@@ -1,0 +1,62 @@
+{
+  "seen_pad_8mm": {
+    "pad_name": "pad_8mm",
+    "split": "dev_seen",
+    "n_trials": 12,
+    "success_rate": 0.8333,
+    "mean_lift_gain_m": 0.0884,
+    "mean_place_error_m": 0.0206,
+    "mean_max_slip_mm": 31.072,
+    "mean_peak_grip_force_n": 22.831,
+    "release_rate": 0.8333,
+    "dwell_stable_rate": 0.8333
+  },
+  "seen_pad_25mm": {
+    "pad_name": "pad_25mm",
+    "split": "dev_seen",
+    "n_trials": 12,
+    "success_rate": 0.9167,
+    "mean_lift_gain_m": 0.0895,
+    "mean_place_error_m": 0.0136,
+    "mean_max_slip_mm": 19.706,
+    "mean_peak_grip_force_n": 13.422,
+    "release_rate": 0.9167,
+    "dwell_stable_rate": 0.9167
+  },
+  "heldout_interp_14mm": {
+    "pad_name": "pad_14mm_heldout",
+    "split": "heldout_interp_14mm",
+    "n_trials": 12,
+    "success_rate": 1.0,
+    "mean_lift_gain_m": 0.0902,
+    "mean_place_error_m": 0.017,
+    "mean_max_slip_mm": 21.599,
+    "mean_peak_grip_force_n": 3.389,
+    "release_rate": 1.0,
+    "dwell_stable_rate": 1.0
+  },
+  "heldout_extrap_lowfric_yaw_8mm": {
+    "pad_name": "pad_8mm",
+    "split": "heldout_extrap",
+    "n_trials": 12,
+    "success_rate": 0.6667,
+    "mean_lift_gain_m": 0.0879,
+    "mean_place_error_m": 0.0204,
+    "mean_max_slip_mm": 44.771,
+    "mean_peak_grip_force_n": 29.359,
+    "release_rate": 0.75,
+    "dwell_stable_rate": 0.6667
+  },
+  "heldout_extrap_lowfric_yaw_25mm": {
+    "pad_name": "pad_25mm",
+    "split": "heldout_extrap",
+    "n_trials": 12,
+    "success_rate": 1.0,
+    "mean_lift_gain_m": 0.0885,
+    "mean_place_error_m": 0.0157,
+    "mean_max_slip_mm": 24.323,
+    "mean_peak_grip_force_n": 3.582,
+    "release_rate": 1.0,
+    "dwell_stable_rate": 1.0
+  }
+}

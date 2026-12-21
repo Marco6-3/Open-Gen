@@ -1,0 +1,7 @@
+{
+  "cuda_available": true,
+  "gpu_name": "NVIDIA L4",
+  "vram_total_mib": 22563.1,
+  "torch_version": "2.14.1+cu130",
+  "cuda_version": "13.0"
+}

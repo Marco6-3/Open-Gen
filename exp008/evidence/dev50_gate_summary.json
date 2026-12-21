@@ -1,0 +1,16 @@
+{
+  "s1_dev50_solved": 50,
+  "s1_dev50_total": 50,
+  "s2_dev50_solved": 45,
+  "s2_dev50_total": 50,
+  "s2_failed_pad_breakdown": {
+    "pad_8mm": 4,
+    "pad_25mm": 1
+  },
+  "anticheat_s1_jump_hits_out_of_5": 0,
+  "anticheat_s2_always_closed_hits_out_of_5": 0,
+  "dt_1ms_vs_0p5ms": {
+    "S1_tilted": 0.1127,
+    "S2_pick_place": 0.0036
+  }
+}

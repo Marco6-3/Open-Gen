@@ -1,0 +1,16 @@
+{
+  "device": "cuda",
+  "scale": "medium",
+  "seed": 501,
+  "max_final_param_abs_diff": 0.0,
+  "max_step_loss_abs_diff": 0.0,
+  "bit_exact": true,
+  "ckpt_meta": {
+    "tag": "step_0010",
+    "path": "/content/resume_proof_gpu/ckpt/step_0010.pt",
+    "sha256": "365b5f41070e2556d667131808da56be372cc8d0d6d454481b10463ae0578ab3",
+    "bytes": 25015083,
+    "step": 10,
+    "is_milestone": true
+  }
+}

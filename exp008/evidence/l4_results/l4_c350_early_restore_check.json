@@ -1,0 +1,20 @@
+{
+  "restore_verified": true,
+  "checkpoint_kind": "REAL_TRAINING_WEIGHTS",
+  "task": "s1_mujoco3d_C_native_async",
+  "scale": "medium",
+  "horizon": 5,
+  "parameters": 2081656,
+  "restored_step": 350,
+  "resumed_step": 351,
+  "resumed_loss": 0.001498,
+  "param_l2_norm": 74.394028,
+  "param_update_l2": 0.101249,
+  "probe_max_abs_diff": 0.0,
+  "ckpt_path": "/home/antigravity/exp008_cache/checkpoints/drive_dl_c350_verify.pt",
+  "ckpt_name": "drive_dl_c350_verify.pt",
+  "ckpt_sha256": "91ef456142688cbfcb167e627440a6ce716bb6d23573218bf2614d217920ba95",
+  "ckpt_bytes": 25352144,
+  "verified_device": "cpu",
+  "verified_utc": "2026-12-21T02:14:20.708265+00:00"
+}

@@ -1,0 +1,43 @@
+{
+  "stage": "l4",
+  "wall_seconds": 7415.6,
+  "released_verified": true,
+  "active_sessions_after_has_l4": false,
+  "usage_rate_zero": true,
+  "completed_stages": [
+    "1_env_and_smoke",
+    "2_resume_proof",
+    "3_008a",
+    "4_mujoco3d_dev_501_505_501",
+    "4_mujoco3d_dev_501_505_502",
+    "4_mujoco3d_dev_501_505_503",
+    "4_mujoco3d_dev_501_505_504",
+    "4_mujoco3d_dev_501_505_505",
+    "4_mujoco3d_confirm_601_605_sealed_601",
+    "4_mujoco3d_confirm_601_605_sealed_602",
+    "4_mujoco3d_confirm_601_605_sealed_603",
+    "4_mujoco3d_confirm_601_605_sealed_604",
+    "4_mujoco3d_confirm_601_605_sealed_605",
+    "5_finalize"
+  ],
+  "completed_seeds": [
+    "dev_501_505_501",
+    "dev_501_505_502",
+    "dev_501_505_503",
+    "dev_501_505_504",
+    "dev_501_505_505",
+    "confirm_601_605_sealed_601",
+    "confirm_601_605_sealed_602",
+    "confirm_601_605_sealed_603",
+    "confirm_601_605_sealed_604",
+    "confirm_601_605_sealed_605"
+  ],
+  "measured_gpu_steps": 35400,
+  "pulled_checkpoints": [
+    "l4_real_ckpt_008a_todown_seed501_v1.pt",
+    "l4_real_ckpt_mujoco3d_C_seed501_step0175_v1.pt",
+    "l4_real_ckpt_mujoco3d_C_seed501_step0350_v1.pt"
+  ],
+  "failed_stage": null,
+  "error": null
+}

@@ -1,0 +1,60 @@
+{
+  "roundtrip_max_abs_err": {
+    "standard_parallel_jaw": 0.0,
+    "wide_low_gain_claw": 0.0,
+    "angled_pos25_jaw": 2.9802322387695312e-08,
+    "angled_neg25_inv_tongs": 2.9802322387695312e-08,
+    "unseen_skewed_32deg_soft": 5.960464477539063e-08,
+    "unseen_extreme_inv_rot65deg": 1.1920928955078125e-07
+  },
+  "init_modes": {
+    "double_zero": {
+      "parameters": 2077960,
+      "step0_identity_max_abs_err": 0.0,
+      "updates": [
+        {
+          "step": 1,
+          "loss": 0.8590376377105713,
+          "grad_norms": {
+            "to_down": 0.0,
+            "to_up": 0.0,
+            "bias": 2.9865033626556396
+          }
+        },
+        {
+          "step": 2,
+          "loss": 0.27931347489356995,
+          "grad_norms": {
+            "to_down": 0.0,
+            "to_up": 0.0,
+            "bias": 1.0051305294036865
+          }
+        }
+      ]
+    },
+    "to_down_random_0p02": {
+      "parameters": 2077960,
+      "step0_identity_max_abs_err": 0.0,
+      "updates": [
+        {
+          "step": 1,
+          "loss": 0.8590376377105713,
+          "grad_norms": {
+            "to_down": 0.0,
+            "to_up": 1.6326384544372559,
+            "bias": 2.9865033626556396
+          }
+        },
+        {
+          "step": 2,
+          "loss": 0.2793596386909485,
+          "grad_norms": {
+            "to_down": 0.0586293525993824,
+            "to_up": 0.340423047542572,
+            "bias": 0.9946388602256775
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "restore_verified": true,
+  "checkpoint_kind": "REAL_TRAINING_WEIGHTS",
+  "task": "008a_draw2d_cross_gripper",
+  "scale": "medium",
+  "horizon": 4,
+  "parameters": 2077960,
+  "restored_step": 1500,
+  "resumed_step": 1501,
+  "resumed_loss": 0.077871,
+  "param_l2_norm": 77.538017,
+  "param_update_l2": 0.23946,
+  "probe_max_abs_diff": 1e-06,
+  "ckpt_path": "/home/antigravity/exp008_cache/checkpoints/drive_dl_008a_verify.pt",
+  "ckpt_name": "drive_dl_008a_verify.pt",
+  "ckpt_sha256": "cc5826477e7e99f9b60e77d5d42bc8fe5e564e02cf235c4027fa21603bf075e8",
+  "ckpt_bytes": 25163208,
+  "verified_device": "cpu",
+  "verified_utc": "2026-12-21T02:03:15.109387+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "baseline_exp007_sha": "0c4bf2b04b3dbe06163438cbd128b93260e23f0e",
+  "base_exp008_doc_sha": "a60d6750380a94a352be20d500436e8607977d1c",
+  "pytest_007_passed": 28,
+  "pytest_007_wall_s": 102.19,
+  "check_evidence_gate_exit_code": 0,
+  "counterexamples": [],
+  "audit_exp007_csv_note": "Requires extracted private 007 archive trials_raw.csv (not in repo); skipped cleanly under CLOUD_CPU_ONLY (no Drive auth)."
+}

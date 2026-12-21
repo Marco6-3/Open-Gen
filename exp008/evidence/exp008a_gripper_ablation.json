@@ -1,0 +1,95 @@
+{
+  "scale": "medium",
+  "seeds": [
+    501,
+    502,
+    503
+  ],
+  "train_steps": 40,
+  "gradient_audit": {
+    "roundtrip_max_abs_err": {
+      "standard_parallel_jaw": 0.0,
+      "wide_low_gain_claw": 0.0,
+      "angled_pos25_jaw": 2.9802322387695312e-08,
+      "angled_neg25_inv_tongs": 2.9802322387695312e-08,
+      "unseen_skewed_32deg_soft": 5.960464477539063e-08,
+      "unseen_extreme_inv_rot65deg": 1.1920928955078125e-07
+    },
+    "init_modes": {
+      "double_zero": {
+        "parameters": 2077960,
+        "step0_identity_max_abs_err": 0.0,
+        "updates": [
+          {
+            "step": 1,
+            "loss": 0.8590376377105713,
+            "grad_norms": {
+              "to_down": 0.0,
+              "to_up": 0.0,
+              "bias": 2.9865033626556396
+            }
+          },
+          {
+            "step": 2,
+            "loss": 0.27931344509124756,
+            "grad_norms": {
+              "to_down": 0.0,
+              "to_up": 0.0,
+              "bias": 1.0051305294036865
+            }
+          }
+        ]
+      },
+      "to_down_random_0p02": {
+        "parameters": 2077960,
+        "step0_identity_max_abs_err": 0.0,
+        "updates": [
+          {
+            "step": 1,
+            "loss": 0.8590376377105713,
+            "grad_norms": {
+              "to_down": 0.0,
+              "to_up": 1.6326384544372559,
+              "bias": 2.9865033626556396
+            }
+          },
+          {
+            "step": 2,
+            "loss": 0.2793596386909485,
+            "grad_norms": {
+              "to_down": 0.0586293525993824,
+              "to_up": 0.34042292833328247,
+              "bias": 0.9946387410163879
+            }
+          }
+        ]
+      }
+    }
+  },
+  "zero_step_summary": {
+    "double_zero": {
+      "mean_learned_rmse": 0.33529,
+      "mean_analytic_rmse": 0.49997
+    },
+    "to_down_random_0p02": {
+      "mean_learned_rmse": 0.36727,
+      "mean_analytic_rmse": 0.46475
+    }
+  },
+  "s2_jaw_polarity_physical_check": {
+    "polarity_pos1_success": false,
+    "polarity_pos1_released": true,
+    "polarity_neg1_uncompensated_success": false,
+    "polarity_neg1_uncompensated_released": true,
+    "polarity_neg1_uncompensated_lift_gain_m": 0.0041
+  },
+  "csv_path": "/home/antigravity/Open-Gen/exp008/evidence/exp008a_gripper_ablation.csv",
+  "s2_jaw_polarity_physical_check_pad25": {
+    "polarity_pos1_success": true,
+    "polarity_pos1_lift_gain_m": 0.0932,
+    "polarity_pos1_released": true,
+    "polarity_neg1_uncompensated_success": false,
+    "polarity_neg1_uncompensated_lift_gain_m": 0.0027,
+    "polarity_neg1_uncompensated_released": true
+  }
+}

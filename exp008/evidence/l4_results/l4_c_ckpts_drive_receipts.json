@@ -1,0 +1,22 @@
+{
+  "l4_real_ckpt_mujoco3d_C_seed501_step0175_v1.pt": {
+    "verified": true,
+    "deduplicated": false,
+    "file_id": "[private]",
+    "name": "l4_real_ckpt_mujoco3d_C_seed501_step0175_v1.pt",
+    "folder_id": "[private]",
+    "sha256": "66ef5f53c7a5e2bfa34ee11d3b4d769adcf9e2a79660b8bc7a090a8f8ab2cb8a",
+    "bytes": 25352144,
+    "verified_utc": "2026-12-21T02:14:06.287796+00:00"
+  },
+  "l4_real_ckpt_mujoco3d_C_seed501_step0350_v1.pt": {
+    "verified": true,
+    "deduplicated": false,
+    "file_id": "[private]",
+    "name": "l4_real_ckpt_mujoco3d_C_seed501_step0350_v1.pt",
+    "folder_id": "[private]",
+    "sha256": "91ef456142688cbfcb167e627440a6ce716bb6d23573218bf2614d217920ba95",
+    "bytes": 25352144,
+    "verified_utc": "2026-12-21T02:14:14.712750+00:00"
+  }
+}

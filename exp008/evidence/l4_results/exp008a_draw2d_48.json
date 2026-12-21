@@ -1,0 +1,147 @@
+{
+  "scale": "medium",
+  "seeds": [
+    501,
+    502,
+    503
+  ],
+  "unified_steps": 1500,
+  "draw_steps": 300,
+  "batch_size": 32,
+  "n_dev_samples": 48,
+  "measured_train_steps_total": 14400,
+  "saved_checkpoints": [
+    "/content/exp008_out/l4_real_ckpt_008a_todown_seed501_v1.pt"
+  ],
+  "aggregate": {
+    "specialist_default": {
+      "default__learned_adapter": {
+        "completion_rate": 0.5139,
+        "stroke_order_acc": 0.9861,
+        "mean_path_rmse_m": 0.05012
+      },
+      "default__analytic_inverse": {
+        "completion_rate": 0.5208,
+        "stroke_order_acc": 0.9861,
+        "mean_path_rmse_m": 0.04989
+      },
+      "unseen_skew32__learned_adapter": {
+        "completion_rate": 0.0278,
+        "stroke_order_acc": 0.7917,
+        "mean_path_rmse_m": 0.09458
+      },
+      "unseen_skew32__analytic_inverse": {
+        "completion_rate": 0.5208,
+        "stroke_order_acc": 0.9861,
+        "mean_path_rmse_m": 0.04987
+      },
+      "unseen_ext_inv65__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.0694,
+        "mean_path_rmse_m": 0.23699
+      },
+      "unseen_ext_inv65__analytic_inverse": {
+        "completion_rate": 0.5208,
+        "stroke_order_acc": 0.9861,
+        "mean_path_rmse_m": 0.05018
+      }
+    },
+    "unified_default_only": {
+      "default__learned_adapter": {
+        "completion_rate": 0.0486,
+        "stroke_order_acc": 0.5139,
+        "mean_path_rmse_m": 0.1151
+      },
+      "default__analytic_inverse": {
+        "completion_rate": 0.0486,
+        "stroke_order_acc": 0.5139,
+        "mean_path_rmse_m": 0.11356
+      },
+      "unseen_skew32__learned_adapter": {
+        "completion_rate": 0.0139,
+        "stroke_order_acc": 0.3611,
+        "mean_path_rmse_m": 0.13748
+      },
+      "unseen_skew32__analytic_inverse": {
+        "completion_rate": 0.0486,
+        "stroke_order_acc": 0.5139,
+        "mean_path_rmse_m": 0.11394
+      },
+      "unseen_ext_inv65__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.1111,
+        "mean_path_rmse_m": 0.23886
+      },
+      "unseen_ext_inv65__analytic_inverse": {
+        "completion_rate": 0.0486,
+        "stroke_order_acc": 0.5208,
+        "mean_path_rmse_m": 0.11344
+      }
+    },
+    "unified_double_zero": {
+      "default__learned_adapter": {
+        "completion_rate": 0.0139,
+        "stroke_order_acc": 0.5139,
+        "mean_path_rmse_m": 0.1304
+      },
+      "default__analytic_inverse": {
+        "completion_rate": 0.0139,
+        "stroke_order_acc": 0.5139,
+        "mean_path_rmse_m": 0.12617
+      },
+      "unseen_skew32__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.375,
+        "mean_path_rmse_m": 0.1446
+      },
+      "unseen_skew32__analytic_inverse": {
+        "completion_rate": 0.0069,
+        "stroke_order_acc": 0.5,
+        "mean_path_rmse_m": 0.12877
+      },
+      "unseen_ext_inv65__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.1597,
+        "mean_path_rmse_m": 0.19058
+      },
+      "unseen_ext_inv65__analytic_inverse": {
+        "completion_rate": 0.0139,
+        "stroke_order_acc": 0.5972,
+        "mean_path_rmse_m": 0.11976
+      }
+    },
+    "unified_to_down_rand": {
+      "default__learned_adapter": {
+        "completion_rate": 0.0417,
+        "stroke_order_acc": 0.5903,
+        "mean_path_rmse_m": 0.10775
+      },
+      "default__analytic_inverse": {
+        "completion_rate": 0.0417,
+        "stroke_order_acc": 0.5903,
+        "mean_path_rmse_m": 0.10751
+      },
+      "unseen_skew32__learned_adapter": {
+        "completion_rate": 0.0208,
+        "stroke_order_acc": 0.3681,
+        "mean_path_rmse_m": 0.12461
+      },
+      "unseen_skew32__analytic_inverse": {
+        "completion_rate": 0.0208,
+        "stroke_order_acc": 0.5903,
+        "mean_path_rmse_m": 0.10832
+      },
+      "unseen_ext_inv65__learned_adapter": {
+        "completion_rate": 0.0,
+        "stroke_order_acc": 0.375,
+        "mean_path_rmse_m": 0.13225
+      },
+      "unseen_ext_inv65__analytic_inverse": {
+        "completion_rate": 0.0278,
+        "stroke_order_acc": 0.6042,
+        "mean_path_rmse_m": 0.10536
+      }
+    }
+  },
+  "csv_path": "/content/exp008_out/exp008a_draw2d_48.csv"
+}

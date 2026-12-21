@@ -1,0 +1,107 @@
+{
+  "experiment": "Open-Gen Exp008",
+  "mode": "CLOUD_COLAB_READY",
+  "gpu_authorized": true,
+  "drive_authorized": true,
+  "drive_folder_id": "[private]",
+  "auth_note": "Official colab8 wrapper verified (no auth/keyring warnings, balance sufficient for 700 CU cap; A100/H100/G4 approved). Official gdrive CLI verified on OpenGen-Research/Exp008_20261220 ([private]); observed shared-project 403 RATE_LIMIT_EXCEEDED on extra ls, handled via 60/120/240s + off-minute 73s retry in drive_backup.py. Private balance omitted from repo per PLAN_96H.md.",
+  "workspace": "/home/antigravity/Open-Gen",
+  "cache_dir": "/home/antigravity/exp008_cache",
+  "deliverables_dir": "/home/antigravity/exp008_deliverables",
+  "branch": "research/exp008-3d-timing-cpu",
+  "baseline_exp007_sha": "0c4bf2b04b3dbe06163438cbd128b93260e23f0e",
+  "base_exp008_doc_sha": "a60d6750380a94a352be20d500436e8607977d1c",
+  "start_utc": "2026-12-20T13:48:39Z",
+  "deadline_utc": "2026-12-24T13:48:00Z",
+  "deadline_cst": "2026-12-24 21:48:00+08:00",
+  "cutoff_88h_utc": "2026-12-24T05:48:00Z",
+  "budget_cu_cap": 700.0,
+  "budget_cu_used": 5.6833,
+  "budget_cu_used_note": "Recorded by queue_l4.py upon L4 release (attempt 5 wall=7415.6s; no active sessions; Usage rate: 0.00/hr). User raised budget cap 400 -> 700 CU (10% = 70 CU reserve -> 630 CU usable).",
+  "budget_reserve_cu": 70.0,
+  "balance_covers_cap": true,
+  "active_gpu_sessions": 0,
+  "current_phase": "cloud_complete_handed_to_local_desktop",
+  "updated_utc": "2026-12-21T12:05:00Z",
+  "l4_retry_state": {
+    "attempt": 9,
+    "max_attempts": 12,
+    "l4_completed_attempt": 5,
+    "l4_wall_seconds": 7415.6,
+    "l4_measured_train_steps": 35400,
+    "l4_closed_loop_episodes": 10920,
+    "l4_released_verified": true,
+    "last_gpu": "H100",
+    "last_error": "Big-GPU Attempts 6-9 (H100/A100/G4/H100) returned HTTP 503; cloud queue stopped cleanly per user decision to execute Big-GPU via local desktop Colab-GPU.",
+    "big_next_utc": null,
+    "big_gpu_idx": 4,
+    "tmux_socket": "exp008",
+    "tmux_sessions": [],
+    "real_ckpt_restore_verified": true,
+    "drive_verified_artifacts": {
+      "l4_real_ckpt_008a_todown_seed501_v1.pt": {
+        "file_id": "[private]",
+        "sha256": "cc5826477e7e99f9b60e77d5d42bc8fe5e564e02cf235c4027fa21603bf075e8",
+        "bytes": 25163208,
+        "restore_verified": true
+      },
+      "l4_real_ckpt_mujoco3d_C_seed501_step0175_v1.pt": {
+        "file_id": "[private]",
+        "sha256": "66ef5f53c7a5e2bfa34ee11d3b4d769adcf9e2a79660b8bc7a090a8f8ab2cb8a",
+        "bytes": 25352144
+      },
+      "l4_real_ckpt_mujoco3d_C_seed501_step0350_v1.pt": {
+        "file_id": "[private]",
+        "sha256": "91ef456142688cbfcb167e627440a6ce716bb6d23573218bf2614d217920ba95",
+        "bytes": 25352144,
+        "restore_verified": true
+      },
+      "l4_results_report_v1.tar.gz": {
+        "file_id": "[private]",
+        "sha256": "0103c63eb71531dd112d395be515b4a76b76015ae186c714c7fd3d595cad247b",
+        "bytes": 30246
+      },
+      "real_ckpt_drive_restore_proof_v1.json": {
+        "file_id": "[private]",
+        "sha256": "921ac89c6a2dbd2b2677808effec040deec16e730f3c3aa76ae70876f42508f7",
+        "bytes": 747
+      },
+      "exp008_report_l4_verified_v1.md": {
+        "file_id": "[private]",
+        "sha256": "2ed67b67b6881727c7fff82b05348b77e95ab6ae26b7121a0abd0b122223892e",
+        "bytes": 12750
+      }
+    },
+    "trigger_note": "big_watcher stopped cleanly; zero active tmux sessions and zero active Colab sessions."
+  },
+  "completed_steps": [
+    "baseline_007_verified",
+    "menagerie_manifest",
+    "robomimic_download_and_eval",
+    "colab8_auth_verified",
+    "gdrive_folder_allowlist_verified",
+    "mjcf_physics_tests_passed",
+    "s1_dev50_50_of_50",
+    "s2_dev50_45_of_50",
+    "anticheat_and_dt_audit",
+    "flange_vs_grasped_aligned_audit",
+    "s2_geometry_matrix_8_14_25_extrap",
+    "stage1_256_and_stage2_2048_and_hz200_and_rgb",
+    "timing_causality_tests_passed",
+    "orchestrator_7_mock_tests_passed",
+    "drive_backup_and_queue_big_30_tests_passed",
+    "cpu_resume_20_vs_10plus10_bit_exact",
+    "cpu_008a_2p08m_grad_audit_and_s2_polarity",
+    "cpu_full_5plus5_seed_15120_trials_and_mujoco3d_eval",
+    "cpu_008a_draw2d_48_lightweight_screening",
+    "l4_all_14_stages_completed_and_released",
+    "l4_real_pt_ckpts_drive_verified_and_restored",
+    "queue_big_automatic_handoff_attempt6_h100_503_backed_off",
+    "queue_big_attempt7_a100_503_backed_off",
+    "budget_700cu_and_4stage_15m_30m_100m_pipeline_ready",
+    "queue_big_attempt8_g4_503_backed_off",
+    "queue_big_attempt9_h100_503_resolved",
+    "cloud_wrapup_and_local_desktop_handoff_complete"
+  ],
+  "next_command": "EXP008_BIG_STAGE=all python -u /content/open_gen_ws/exp008/scripts/big_gpu_job.py"
+}

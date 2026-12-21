@@ -1,0 +1,16 @@
+{
+  "device": "cpu",
+  "scale": "medium",
+  "seed": 501,
+  "max_final_param_abs_diff": 0.0,
+  "max_step_loss_abs_diff": 0.0,
+  "bit_exact": true,
+  "ckpt_meta": {
+    "tag": "step_0010",
+    "path": "/home/antigravity/exp008_cache/resume_proof/ckpt/step_0010.pt",
+    "sha256": "18adedcfe0340c72242b0caa16641ae866ca79a7cd30cce14cb9efa40de6c9d9",
+    "bytes": 25006651,
+    "step": 10,
+    "is_milestone": true
+  }
+}

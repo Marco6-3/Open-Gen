@@ -1,0 +1,85 @@
+{
+  "stage1_256": {
+    "total_episodes": 256,
+    "unique_scenes": 256,
+    "supervision_eligible": 256,
+    "failed_preserved_for_eval": 0,
+    "effective_duration_s": 742.4,
+    "effective_duration_min": 12.37,
+    "split_counts": {
+      "train_seen": 183,
+      "dev_seen": 28,
+      "heldout_extrap": 29,
+      "heldout_interp_14mm": 16
+    },
+    "window_overlap_ratio_train": 0.0,
+    "causal_spot_checked_files": 24,
+    "issues": [],
+    "passed": true,
+    "success_rate": 1.0,
+    "dir": "/home/antigravity/exp008_cache/datasets/stage1_256"
+  },
+  "stage2_2048": {
+    "total_episodes": 2048,
+    "unique_scenes": 2048,
+    "supervision_eligible": 1976,
+    "failed_preserved_for_eval": 72,
+    "effective_duration_s": 5939.2,
+    "effective_duration_min": 98.99,
+    "split_counts": {
+      "train_seen": 1464,
+      "dev_seen": 230,
+      "heldout_extrap": 231,
+      "heldout_interp_14mm": 123
+    },
+    "window_overlap_ratio_train": 0.0,
+    "causal_spot_checked_files": 24,
+    "issues": [],
+    "passed": true,
+    "success_rate": 0.9648,
+    "success_rate_by_task": {
+      "S1": 1.0,
+      "S2": 0.9297,
+      "S2_pad8": 0.8756,
+      "S2_pad14_heldout": 0.9593,
+      "S2_pad25": 0.9756
+    },
+    "mean_max_slip_mm_by_pad": {
+      "pad_8mm": 23.248,
+      "pad_14mm_heldout": 22.369,
+      "pad_25mm": 13.826
+    },
+    "manifest_sha256": "682d94f5ea5ffcd9f9669796b8d31ffbf334cfe7e04b104c3effcc2426153e81",
+    "dir": "/home/antigravity/exp008_cache/datasets/stage2_2048"
+  },
+  "hz200_separate": {
+    "total_episodes": 32,
+    "unique_scenes": 32,
+    "supervision_eligible": 30,
+    "failed_preserved_for_eval": 2,
+    "effective_duration_s": 92.8,
+    "effective_duration_min": 1.55,
+    "split_counts": {
+      "train_seen": 22,
+      "dev_seen": 4,
+      "heldout_extrap": 4,
+      "heldout_interp_14mm": 2
+    },
+    "window_overlap_ratio_train": 0.0,
+    "causal_spot_checked_files": 24,
+    "issues": [],
+    "passed": true,
+    "dir": "/home/antigravity/exp008_cache/datasets/hz200_eval"
+  },
+  "rgb_stream_separate": {
+    "path": "/home/antigravity/exp008_cache/datasets/rgb_stream_audit/s1_rgb_audit_0.npz",
+    "n_frames": 24,
+    "shape_hwc": [
+      64,
+      64,
+      3
+    ],
+    "exposure_arrive_latency_ms": 55.0,
+    "sha256": "d08bc40daf69125954976ac1b02f3c73fe5121d3e6077e5b1db5470054372530"
+  }
+}

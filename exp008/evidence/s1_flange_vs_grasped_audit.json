@@ -1,0 +1,29 @@
+[
+  {
+    "scene_id": "s1_dev_00",
+    "flange_rmse_n": 0.9378,
+    "flange_peak_n": 9.7419,
+    "flange_success": true,
+    "grasped_rmse_n": 2.2833,
+    "grasped_peak_n": 15.18,
+    "grasped_success": false
+  },
+  {
+    "scene_id": "s1_dev_01",
+    "flange_rmse_n": 1.0883,
+    "flange_peak_n": 10.2649,
+    "flange_success": true,
+    "grasped_rmse_n": 1.9601,
+    "grasped_peak_n": 15.1377,
+    "grasped_success": false
+  },
+  {
+    "scene_id": "s1_dev_02",
+    "flange_rmse_n": 0.7565,
+    "flange_peak_n": 11.0289,
+    "flange_success": true,
+    "grasped_rmse_n": 2.497,
+    "grasped_peak_n": 15.1142,
+    "grasped_success": false
+  }
+]
