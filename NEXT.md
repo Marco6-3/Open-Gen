@@ -1,5 +1,7 @@
 # OpenGen-Lab 研究交接
 
+> **Exp009 评测范围更正**　请先读[复核与下一轮交接](exp009/README.md)。原离线总分只取前 256 个窗口，不能代表完整 512 场景。闭环另用 12 个 S1 场景。原报告与图表按历史记录保留。
+
 ## 2026-12-22 · Exp009 A6000 12h Scaling 归档（分支 `research/exp009-a6000-scaling`）
 
 [完整报告](exp009/REPORT_EXP009.md) · [状态总表](exp009/STATE.json) · [运行日志](exp009/RUNLOG.md) · [逐检查点结果 CSV](exp009/scaling_results.csv) · [性能基准](exp009/benchmark_results.json) · [SHA-256 清单](exp009/SHA256SUMS.txt)
