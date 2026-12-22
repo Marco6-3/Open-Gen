@@ -1,0 +1,27 @@
+{
+  "tier": "add_2048",
+  "seed_base": 300000,
+  "n_new_episodes": 2048,
+  "success_rate": 0.9312,
+  "audit": {
+    "total_episodes": 2048,
+    "unique_scenes": 2048,
+    "supervision_eligible": 1907,
+    "failed_preserved_for_eval": 141,
+    "effective_duration_s": 4403.4,
+    "effective_duration_min": 73.39,
+    "split_counts": {
+      "train_seen": 1608,
+      "dev_seen": 205,
+      "heldout_extrap": 185,
+      "heldout_interp_14mm": 50
+    },
+    "window_overlap_ratio_train": 0.0,
+    "causal_spot_checked_files": 24,
+    "issues": [],
+    "passed": true
+  },
+  "manifest_path": "C:\\opengen_exp009\\datasets_exp009\\add_2048\\manifest.json",
+  "manifest_sha256": "f1528b16d8f7895bab9c60d8fab60ec2ad6f132527d46cc051c65c2875d6cda0",
+  "wall_s": 183.7
+}

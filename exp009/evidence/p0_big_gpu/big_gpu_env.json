@@ -1,0 +1,6 @@
+{
+  "gpu_name": "NVIDIA RTX A6000",
+  "vram_total_mib": 49139.5,
+  "torch": "2.4.1",
+  "cuda": "12.4"
+}

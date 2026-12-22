@@ -1,5 +1,32 @@
 # OpenGen-Lab 研究交接
 
+## 2026-12-22 · Exp009 A6000 12h Scaling 归档（分支 `research/exp009-a6000-scaling`）
+
+[完整报告](exp009/REPORT_EXP009.md) · [状态总表](exp009/STATE.json) · [运行日志](exp009/RUNLOG.md) · [逐检查点结果 CSV](exp009/scaling_results.csv) · [性能基准](exp009/benchmark_results.json) · [SHA-256 清单](exp009/SHA256SUMS.txt)
+
+- **运行状态**: 实验室单卡 `NVIDIA RTX A6000` 全部任务已完成并清零退出（`AFTER_CLEAN_PROCS=0`，显存空闲 `47,100 MiB`，利用率 `2%`）；**本轮未申请任何 Colab GPU**。历史 `exp008/` 与 `experiments/exp_001*..exp_007*` 未修改。
+- **区分设备检查 / 训练 / 任务评测**:
+  - **设备检查**: `exp009/evidence/a6000_env_and_restore_audit.json`、`exp009/benchmark_results.json`（`PrestackedPoolTensorCache` 与 `_collate` `max_abs_diff = 0.0`）、`exp009/evidence/exp009_ckpt_restore_proof.json`（`97.3M` `C` 权重严格加载 `eval_pred_max_abs_diff = 0.0`、BF16 反向有限）、远程 `pytest -q tests -k "not robomimic"`（`28 passed`）、本地 `exp008/scripts/verify_release.py`（`PASS`）。
+  - **训练（共 `161,850` GPU 优化步）**: P0 `big_gpu_job.py`（`17,100` 步，`scale_to_100m_decision` 通过）+ Step 5 四规模 × `B/B_iso/C/D` × 3 模式（`172` 单元 + `14` 预训练，`112,350` 步）+ Step 6A 数据 Scaling（`8,221` 独立 S1 场景 + 等总窗口控制，`23,760` 步）+ Step 6B 100 Hz 反射融合 `F0..F3`（`24` 单元，`8,640` 步）。
+  - **任务评测（共 `23,980` 回合三维 MuJoCo 闭环）**: 含严格事前锁定、单次开封的 `exp009_sealed_test_512`（`manifest_sha256=65eff92c8cc80c28aef4be0999ed96b4fdcd2596bb42917b6b9b88e14c534eb1`，`172` 检查点全量 512 场景离线 + 5 条件闭环 `5,100` 回合，证据见 `exp009/evidence/sealed_512_confirmation.json`）。
+- **核心发现与诚实局限**:
+  - **Q1 (`C` vs `B/D`)**: `Sealed-512` 离线动作误差上，`C` 在 `2.08M`、`17.3M`、`97.3M` 均显著优于 `B` 和 `D`（Holm `p ≤ 0.046`）；闭环 `240ms` 上 `medium C` 大幅击败 `B`（`-1.886 N, p_h=0.0121`）与 `D`（`-1.735 N, p_h=0.0029`），`xxl_100m C` 击败 `B`（`-1.124 N, 3/3`）。**诚实反例**：`xl_30m` `200Hz` 闭环中 `D` 显著优于 `C`（`C-D=+0.606 N, p_h=0.0477`），且 `3×` 步数 `B_iso` 在 `17.3M/32.7M` 离线误差上优于 `1× C`。
+  - **Q2 (因果 SSL)**: `Sealed-512` 全部 `12/12` 单元受益，`xxl_100m C` 最大（`-0.0156, p=0.0226`）。
+  - **Q3/Q5 (追赶 PI 与 100 Hz 反射融合)**: 独立场景多样性优于重复窗口（最高 `-0.98 N`）；纯 20 Hz 外环 `unresponsive_rate` 被锁死在 `0.62–0.74`。接入 100 Hz 创新门控融合（`xl_30m F3`）后过载率降 `7×–40×`，`delay_240ms` 降至 **`3.0655 N`**，正面击败 `PI_20hz`（`3.0796 N`），距 `PI_spinal_10ms`（`1.48–2.00 N`）仍差 `1.2–1.5 N`。
+  - **Q4 (多时间尺度探针)**: 有效秩随规模单调增 `3.8×`（`force_tokens: 31.1 → 118.4`），但短预算下 `32.7M/97.3M` 的 `sensor staleness` 可解码度衰减至 `0.158/0.072`。
+- **实际跑过的核心验证命令**:
+  - `.\.venv\Scripts\python.exe exp008/scripts/verify_release.py`（`PASS`）
+  - `.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp009`（`All checks passed!`）
+  - 远程 `C:\opengen_exp009\venv\python.exe -m pytest -q tests -k "not robomimic"`（`28 passed`）
+- **证据位置**: `exp009/evidence/`（含 `arch_scaling_main_results.json`、`data_scaling_results.json`、`reflex_fusion_results.json`、`sealed_512_confirmation.json`、`drive_backup_manifest.json` 等）、`exp009/figures/fig1..fig6*.png`、Google Drive 20TB `OpenGen-Research/Exp009_A6000/`。
+- **未完成项（留给下一轮 H100/G4 重卡）**: `97.3M+` 充分收敛训练（`bs=64–128, lr=1e-4, 5k–15k` SSL 步 + 闭环早停/EMA）、带包龄/`|dF/dt|` 辅助头的 SSL、`F3` 双任务（S1+S2）DAgger/残差 RL、`32k–100k` 场景扩展、真机验证与可选 14-token 异步 `E` 基线。
+- **下一条可执行命令（接手 H100/G4 或复核本轮归档前运行）**:
+  ```bash
+  python exp008/scripts/verify_release.py && python -m ruff check --select F,I,E9 exp009
+  ```
+
+---
+
 ## 2026-12-21 · Exp008 云端归档
 
 [完整报告](exp008/REPORT_EXP008.md) · [Colab 与 Tailscale A6000 执行方案](exp008/COMPUTE.md) · [逐种子汇总](exp008/evidence/l4_results/exp008_mujoco3d_trials.csv)

@@ -1,0 +1,32 @@
+{
+  "source_drive_folder": "OpenGen-Research/Exp008_20261220",
+  "manifest_ref": "exp008/PRIVATE_SHA256SUMS.txt",
+  "verified_on_a6000_cst": "2026-12-22T09:56:40+08:00",
+  "files": [
+    {
+      "name": "exp008_gpu_payload_v2.tar.gz",
+      "bytes": 38335597,
+      "sha256": "c5b4169fa236e1ec2b88c0a9015ae9bf7c1255abbdb50e9e60d36e7f412dae91",
+      "matches_manifest": true
+    },
+    {
+      "name": "l4_real_ckpt_008a_todown_seed501_v1.pt",
+      "bytes": 25163208,
+      "sha256": "cc5826477e7e99f9b60e77d5d42bc8fe5e564e02cf235c4027fa21603bf075e8",
+      "matches_manifest": true
+    },
+    {
+      "name": "l4_real_ckpt_mujoco3d_C_seed501_step0175_v1.pt",
+      "bytes": 25352144,
+      "sha256": "66ef5f53c7a5e2bfa34ee11d3b4d769adcf9e2a79660b8bc7a090a8f8ab2cb8a",
+      "matches_manifest": true
+    },
+    {
+      "name": "l4_real_ckpt_mujoco3d_C_seed501_step0350_v1.pt",
+      "bytes": 25352144,
+      "sha256": "91ef456142688cbfcb167e627440a6ce716bb6d23573218bf2614d217920ba95",
+      "matches_manifest": true
+    }
+  ],
+  "credentials_copied_to_remote": false
+}

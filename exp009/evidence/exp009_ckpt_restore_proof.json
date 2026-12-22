@@ -1,0 +1,17 @@
+{
+  "checkpoint": "arch_scaling_main_xxl_100m__C__pretrained_finetune__s501.pt",
+  "sha256": "19425ef0dbd91212225ed1d341921946a39ab6f986562545d97b6f71efcb1bbf",
+  "parameters": 97320184,
+  "strict_load_ok": true,
+  "eval_pred_max_abs_diff": 0.0,
+  "bf16_train_step_loss": 1.034773,
+  "bf16_train_step_finite": true,
+  "meta": {
+    "scale": "xxl_100m",
+    "arch": "C",
+    "mode": "pretrained_finetune",
+    "seed": 501,
+    "steps": 350,
+    "rep": "C_native_async_timestamps"
+  }
+}

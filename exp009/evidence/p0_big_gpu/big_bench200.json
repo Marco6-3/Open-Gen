@@ -1,0 +1,99 @@
+{
+  "gpu_name": "NVIDIA RTX A6000",
+  "vram_total_mib": 49139.5,
+  "scale": "xl_15m",
+  "parameters": 17302968,
+  "measured_bench_steps": 300,
+  "bench_200steps_per_sec": 6.91,
+  "peak_vram_mib": 970.2,
+  "final_loss": 0.00954,
+  "train_pool_meta": {
+    "manifest_path": "C:\\opengen_exp009\\cache009\\datasets\\stage2_2048\\manifest.json",
+    "split_name": "train_seen",
+    "n_s1_episodes_used": 768,
+    "n_s2_episodes_used": 658,
+    "total_episodes_used": 1426,
+    "estimated_unique_duration_s": 2961.6,
+    "windows_per_rep": 17112,
+    "strictly_train_seen_eligible_only": true
+  },
+  "dev_pool_meta": {
+    "manifest_path": "C:\\opengen_exp009\\cache009\\datasets\\stage2_2048\\manifest.json",
+    "split_name": "dev_seen",
+    "n_s1_episodes_used": 64,
+    "n_s2_episodes_used": 32,
+    "total_episodes_used": 96,
+    "estimated_unique_duration_s": 192.0,
+    "windows_per_rep": 576,
+    "strictly_train_seen_eligible_only": false
+  },
+  "probes": {
+    "xl_15m": {
+      "ok": true,
+      "scale": "xl_15m",
+      "parameters": 17302968,
+      "batch_size": 32,
+      "measured_steps": 200,
+      "steps_per_sec": 6.91,
+      "peak_vram_mib": 970.2,
+      "final_loss": 0.00954,
+      "latency_bs1_ms": {
+        "p50_ms": 40.565,
+        "p95_ms": 43.577,
+        "seq_len": 114
+      },
+      "macs_114tok": {
+        "seq_len": 114,
+        "trunk_macs_m": 1009.533,
+        "expert_macs_m": 52.429,
+        "total_macs_m": 1061.962
+      },
+      "wall_s": 28.95
+    },
+    "xl_30m": {
+      "ok": true,
+      "scale": "xl_30m",
+      "parameters": 32684856,
+      "batch_size": 32,
+      "measured_steps": 50,
+      "steps_per_sec": 7.03,
+      "peak_vram_mib": 1519.4,
+      "final_loss": 0.0264,
+      "latency_bs1_ms": {
+        "p50_ms": 41.489,
+        "p95_ms": 44.958,
+        "seq_len": 114
+      },
+      "macs_114tok": {
+        "seq_len": 114,
+        "trunk_macs_m": 2231.525,
+        "expert_macs_m": 52.429,
+        "total_macs_m": 2283.954
+      },
+      "wall_s": 7.11
+    },
+    "xxl_100m": {
+      "ok": true,
+      "scale": "xxl_100m",
+      "parameters": 97320184,
+      "batch_size": 16,
+      "measured_steps": 50,
+      "steps_per_sec": 5.5,
+      "peak_vram_mib": 2544.9,
+      "final_loss": 0.01648,
+      "latency_bs1_ms": {
+        "p50_ms": 53.092,
+        "p95_ms": 54.326,
+        "seq_len": 114
+      },
+      "macs_114tok": {
+        "seq_len": 114,
+        "trunk_macs_m": 7441.57,
+        "expert_macs_m": 176.947,
+        "total_macs_m": 7618.517
+      },
+      "wall_s": 9.09
+    }
+  },
+  "wall_s": 56.14
+}

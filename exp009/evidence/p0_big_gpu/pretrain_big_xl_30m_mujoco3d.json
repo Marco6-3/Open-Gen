@@ -1,0 +1,593 @@
+{
+  "scale": "xl_30m",
+  "parameters": 32684856,
+  "batch_size": 32,
+  "pretrain_steps": 1500,
+  "finetune_steps_per_run": 500,
+  "finetune_steps_total": 4500,
+  "measured_train_steps_total": 6000,
+  "closed_loop_episodes": 648,
+  "pretrain_final40_loss": 0.06685,
+  "peak_vram_mib": 1394.5,
+  "heldout_curve": [
+    {
+      "step": 0,
+      "masked_recon_mse": 0.458133,
+      "future_contact_rmse_n": 12.13622
+    },
+    {
+      "step": 300,
+      "masked_recon_mse": 0.015725,
+      "future_contact_rmse_n": 1.32168
+    },
+    {
+      "step": 600,
+      "masked_recon_mse": 0.015294,
+      "future_contact_rmse_n": 0.92001
+    },
+    {
+      "step": 900,
+      "masked_recon_mse": 0.014579,
+      "future_contact_rmse_n": 3.4051
+    },
+    {
+      "step": 1200,
+      "masked_recon_mse": 0.013698,
+      "future_contact_rmse_n": 1.34794
+    },
+    {
+      "step": 1500,
+      "masked_recon_mse": 0.014151,
+      "future_contact_rmse_n": 1.09779
+    }
+  ],
+  "saved_checkpoint": {
+    "path": "C:\\opengen_exp009\\out_p0_big\\big_real_ckpt_xl30m_C_step1500_v1.pt",
+    "name": "big_real_ckpt_xl30m_C_step1500_v1.pt",
+    "sha256": "e834672a3aae9d1b0680d8bf53d7b9a61d715b9f2f6b7904db1cf706de06d52c",
+    "bytes": 288065737,
+    "step": 1500
+  },
+  "comparisons": {
+    "pretrained_finetune": {
+      "offline_action_rmse_mean": 0.07811,
+      "conditions": {
+        "delay_40ms_jitter35ms_drop35pct": {
+          "force_rmse_n_mean": 4.5755,
+          "force_rmse_n_per_seed": [
+            4.065,
+            5.2305,
+            4.4311
+          ],
+          "unresponsive_rate_mean": 0.7231,
+          "overload_rate_mean": 0.1693,
+          "peak_force_n_mean": 17.8503
+        },
+        "delay_240ms": {
+          "force_rmse_n_mean": 5.8269,
+          "force_rmse_n_per_seed": [
+            5.1257,
+            6.9467,
+            5.4083
+          ],
+          "unresponsive_rate_mean": 0.715,
+          "overload_rate_mean": 0.2497,
+          "peak_force_n_mean": 19.6793
+        },
+        "hz200_delay40ms_j25_d25": {
+          "force_rmse_n_mean": 4.3283,
+          "force_rmse_n_per_seed": [
+            3.8021,
+            5.0401,
+            4.1426
+          ],
+          "unresponsive_rate_mean": 0.7141,
+          "overload_rate_mean": 0.1385,
+          "peak_force_n_mean": 17.5344
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 501,
+          "final_ft_loss": 0.00329,
+          "offline_action_rmse": 0.07956,
+          "closed_loop_3d_mujoco": {
+            "delay_40ms_jitter35ms_drop35pct": {
+              "force_rmse_n": 4.065,
+              "peak_force_n": 17.0117,
+              "overload_rate": 0.1176,
+              "contact_coverage": 0.9972,
+              "success_rate": 0.0833,
+              "unresponsive_rate": 0.7076,
+              "resp_p50_ms": 250.0,
+              "resp_p95_ms": 450.0,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "delay_240ms": {
+              "force_rmse_n": 5.1257,
+              "peak_force_n": 18.4768,
+              "overload_rate": 0.2037,
+              "contact_coverage": 0.9986,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.6694,
+              "resp_p50_ms": 325.0,
+              "resp_p95_ms": 500.0,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "hz200_delay40ms_j25_d25": {
+              "force_rmse_n": 3.8021,
+              "peak_force_n": 16.6475,
+              "overload_rate": 0.085,
+              "contact_coverage": 0.9968,
+              "success_rate": 0.125,
+              "unresponsive_rate": 0.6458,
+              "resp_p50_ms": 325.0,
+              "resp_p95_ms": 500.0,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            }
+          }
+        },
+        {
+          "seed": 502,
+          "final_ft_loss": 0.00191,
+          "offline_action_rmse": 0.07592,
+          "closed_loop_3d_mujoco": {
+            "delay_40ms_jitter35ms_drop35pct": {
+              "force_rmse_n": 5.2305,
+              "peak_force_n": 18.5523,
+              "overload_rate": 0.2171,
+              "contact_coverage": 0.9991,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "delay_240ms": {
+              "force_rmse_n": 6.9467,
+              "peak_force_n": 20.9952,
+              "overload_rate": 0.3134,
+              "contact_coverage": 0.9995,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "hz200_delay40ms_j25_d25": {
+              "force_rmse_n": 5.0401,
+              "peak_force_n": 18.351,
+              "overload_rate": 0.1991,
+              "contact_coverage": 0.9984,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.7257,
+              "resp_p50_ms": 175.0,
+              "resp_p95_ms": 420.0,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            }
+          }
+        },
+        {
+          "seed": 503,
+          "final_ft_loss": 0.0021,
+          "offline_action_rmse": 0.07885,
+          "closed_loop_3d_mujoco": {
+            "delay_40ms_jitter35ms_drop35pct": {
+              "force_rmse_n": 4.4311,
+              "peak_force_n": 17.9868,
+              "overload_rate": 0.1731,
+              "contact_coverage": 0.9988,
+              "success_rate": 0.0417,
+              "unresponsive_rate": 0.7118,
+              "resp_p50_ms": 250.0,
+              "resp_p95_ms": 410.0,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "delay_240ms": {
+              "force_rmse_n": 5.4083,
+              "peak_force_n": 19.5659,
+              "overload_rate": 0.2319,
+              "contact_coverage": 0.9991,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.7257,
+              "resp_p50_ms": 425.0,
+              "resp_p95_ms": 500.0,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "hz200_delay40ms_j25_d25": {
+              "force_rmse_n": 4.1426,
+              "peak_force_n": 17.6046,
+              "overload_rate": 0.1315,
+              "contact_coverage": 0.9993,
+              "success_rate": 0.0833,
+              "unresponsive_rate": 0.7708,
+              "resp_p50_ms": 300.0,
+              "resp_p95_ms": 432.5,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            }
+          }
+        }
+      ]
+    },
+    "random_init_finetune": {
+      "offline_action_rmse_mean": 0.09699,
+      "conditions": {
+        "delay_40ms_jitter35ms_drop35pct": {
+          "force_rmse_n_mean": 5.8984,
+          "force_rmse_n_per_seed": [
+            4.4654,
+            6.8346,
+            6.3953
+          ],
+          "unresponsive_rate_mean": 0.7199,
+          "overload_rate_mean": 0.2534,
+          "peak_force_n_mean": 19.3295
+        },
+        "delay_240ms": {
+          "force_rmse_n_mean": 6.3531,
+          "force_rmse_n_per_seed": [
+            5.6838,
+            6.6846,
+            6.6909
+          ],
+          "unresponsive_rate_mean": 0.7352,
+          "overload_rate_mean": 0.2738,
+          "peak_force_n_mean": 20.2431
+        },
+        "hz200_delay40ms_j25_d25": {
+          "force_rmse_n_mean": 6.1905,
+          "force_rmse_n_per_seed": [
+            4.4969,
+            7.4781,
+            6.5966
+          ],
+          "unresponsive_rate_mean": 0.7271,
+          "overload_rate_mean": 0.2967,
+          "peak_force_n_mean": 19.6508
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 501,
+          "final_ft_loss": 0.00434,
+          "offline_action_rmse": 0.09766,
+          "closed_loop_3d_mujoco": {
+            "delay_40ms_jitter35ms_drop35pct": {
+              "force_rmse_n": 4.4654,
+              "peak_force_n": 17.3887,
+              "overload_rate": 0.1491,
+              "contact_coverage": 0.9981,
+              "success_rate": 0.0417,
+              "unresponsive_rate": 0.6597,
+              "resp_p50_ms": 400.0,
+              "resp_p95_ms": 500.0,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "delay_240ms": {
+              "force_rmse_n": 5.6838,
+              "peak_force_n": 19.0925,
+              "overload_rate": 0.2306,
+              "contact_coverage": 0.9991,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.7056,
+              "resp_p50_ms": 350.0,
+              "resp_p95_ms": 500.0,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "hz200_delay40ms_j25_d25": {
+              "force_rmse_n": 4.4969,
+              "peak_force_n": 17.4604,
+              "overload_rate": 0.1544,
+              "contact_coverage": 0.9972,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.6812,
+              "resp_p50_ms": 350.0,
+              "resp_p95_ms": 500.0,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            }
+          }
+        },
+        {
+          "seed": 502,
+          "final_ft_loss": 0.00367,
+          "offline_action_rmse": 0.10252,
+          "closed_loop_3d_mujoco": {
+            "delay_40ms_jitter35ms_drop35pct": {
+              "force_rmse_n": 6.8346,
+              "peak_force_n": 20.2296,
+              "overload_rate": 0.325,
+              "contact_coverage": 0.9995,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "delay_240ms": {
+              "force_rmse_n": 6.6846,
+              "peak_force_n": 20.4527,
+              "overload_rate": 0.2898,
+              "contact_coverage": 1.0,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "hz200_delay40ms_j25_d25": {
+              "force_rmse_n": 7.4781,
+              "peak_force_n": 20.9295,
+              "overload_rate": 0.4181,
+              "contact_coverage": 0.9993,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            }
+          }
+        },
+        {
+          "seed": 503,
+          "final_ft_loss": 0.00376,
+          "offline_action_rmse": 0.09078,
+          "closed_loop_3d_mujoco": {
+            "delay_40ms_jitter35ms_drop35pct": {
+              "force_rmse_n": 6.3953,
+              "peak_force_n": 20.3703,
+              "overload_rate": 0.2861,
+              "contact_coverage": 0.9998,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "delay_240ms": {
+              "force_rmse_n": 6.6909,
+              "peak_force_n": 21.184,
+              "overload_rate": 0.3009,
+              "contact_coverage": 0.9991,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "hz200_delay40ms_j25_d25": {
+              "force_rmse_n": 6.5966,
+              "peak_force_n": 20.5625,
+              "overload_rate": 0.3176,
+              "contact_coverage": 0.9993,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            }
+          }
+        }
+      ]
+    },
+    "pretrained_frozen_trunk": {
+      "offline_action_rmse_mean": 0.09683,
+      "conditions": {
+        "delay_40ms_jitter35ms_drop35pct": {
+          "force_rmse_n_mean": 7.2312,
+          "force_rmse_n_per_seed": [
+            7.0286,
+            6.3994,
+            8.2655
+          ],
+          "unresponsive_rate_mean": 0.7417,
+          "overload_rate_mean": 0.4058,
+          "peak_force_n_mean": 20.9658
+        },
+        "delay_240ms": {
+          "force_rmse_n_mean": 6.4717,
+          "force_rmse_n_per_seed": [
+            6.0697,
+            6.5012,
+            6.8441
+          ],
+          "unresponsive_rate_mean": 0.75,
+          "overload_rate_mean": 0.2892,
+          "peak_force_n_mean": 20.5636
+        },
+        "hz200_delay40ms_j25_d25": {
+          "force_rmse_n_mean": 6.3028,
+          "force_rmse_n_per_seed": [
+            6.3942,
+            5.378,
+            7.1361
+          ],
+          "unresponsive_rate_mean": 0.74,
+          "overload_rate_mean": 0.298,
+          "peak_force_n_mean": 20.1314
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 501,
+          "final_ft_loss": 0.00498,
+          "offline_action_rmse": 0.09646,
+          "closed_loop_3d_mujoco": {
+            "delay_40ms_jitter35ms_drop35pct": {
+              "force_rmse_n": 7.0286,
+              "peak_force_n": 20.7389,
+              "overload_rate": 0.3627,
+              "contact_coverage": 0.9993,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.725,
+              "resp_p50_ms": 300.0,
+              "resp_p95_ms": 435.0,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "delay_240ms": {
+              "force_rmse_n": 6.0697,
+              "peak_force_n": 19.6535,
+              "overload_rate": 0.2595,
+              "contact_coverage": 0.9975,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "hz200_delay40ms_j25_d25": {
+              "force_rmse_n": 6.3942,
+              "peak_force_n": 20.1409,
+              "overload_rate": 0.2859,
+              "contact_coverage": 0.9988,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.7375,
+              "resp_p50_ms": 75.0,
+              "resp_p95_ms": 97.5,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            }
+          }
+        },
+        {
+          "seed": 502,
+          "final_ft_loss": 0.00343,
+          "offline_action_rmse": 0.09208,
+          "closed_loop_3d_mujoco": {
+            "delay_40ms_jitter35ms_drop35pct": {
+              "force_rmse_n": 6.3994,
+              "peak_force_n": 19.8971,
+              "overload_rate": 0.3014,
+              "contact_coverage": 0.9991,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "delay_240ms": {
+              "force_rmse_n": 6.5012,
+              "peak_force_n": 20.5612,
+              "overload_rate": 0.2856,
+              "contact_coverage": 0.9993,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "hz200_delay40ms_j25_d25": {
+              "force_rmse_n": 5.378,
+              "peak_force_n": 18.9447,
+              "overload_rate": 0.2113,
+              "contact_coverage": 0.9993,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.7326,
+              "resp_p50_ms": 250.0,
+              "resp_p95_ms": 425.0,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            }
+          }
+        },
+        {
+          "seed": 503,
+          "final_ft_loss": 0.00522,
+          "offline_action_rmse": 0.10195,
+          "closed_loop_3d_mujoco": {
+            "delay_40ms_jitter35ms_drop35pct": {
+              "force_rmse_n": 8.2655,
+              "peak_force_n": 22.2614,
+              "overload_rate": 0.5532,
+              "contact_coverage": 1.0,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "delay_240ms": {
+              "force_rmse_n": 6.8441,
+              "peak_force_n": 21.4762,
+              "overload_rate": 0.3225,
+              "contact_coverage": 0.9995,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            },
+            "hz200_delay40ms_j25_d25": {
+              "force_rmse_n": 7.1361,
+              "peak_force_n": 21.3087,
+              "overload_rate": 0.3968,
+              "contact_coverage": 0.9995,
+              "success_rate": 0.0,
+              "unresponsive_rate": 0.75,
+              "resp_p50_ms": null,
+              "resp_p95_ms": null,
+              "e_miss_rate_mean": null,
+              "e_worst_gap_ms_mean": null
+            }
+          }
+        }
+      ]
+    }
+  },
+  "wall_s": 1066.5,
+  "gpu_name": "NVIDIA RTX A6000",
+  "vram_total_mib": 49139.5,
+  "train_pool_meta": {
+    "manifest_path": "C:\\opengen_exp009\\cache009\\datasets\\stage2_2048\\manifest.json",
+    "split_name": "train_seen",
+    "n_s1_episodes_used": 768,
+    "n_s2_episodes_used": 658,
+    "total_episodes_used": 1426,
+    "estimated_unique_duration_s": 2961.6,
+    "windows_per_rep": 17112,
+    "strictly_train_seen_eligible_only": true
+  },
+  "dev_pool_meta": {
+    "manifest_path": "C:\\opengen_exp009\\cache009\\datasets\\stage2_2048\\manifest.json",
+    "split_name": "dev_seen",
+    "n_s1_episodes_used": 64,
+    "n_s2_episodes_used": 32,
+    "total_episodes_used": 96,
+    "estimated_unique_duration_s": 192.0,
+    "windows_per_rep": 576,
+    "strictly_train_seen_eligible_only": false
+  },
+  "scale_to_100m_decision": {
+    "approved": true,
+    "vram_ok": true,
+    "throughput_ok": true,
+    "heldout_curve_ok": true,
+    "pretrain_gain_stable": true,
+    "xl30m_primary_pre_minus_rnd_n": -1.3229,
+    "xl30m_primary_wins_vs_rnd": "3/3",
+    "reasons": []
+  }
+}

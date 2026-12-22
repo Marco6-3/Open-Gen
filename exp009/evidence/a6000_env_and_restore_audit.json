@@ -1,0 +1,16 @@
+{
+  "gpu_name": "NVIDIA RTX A6000",
+  "vram_total_mib": 49139.5,
+  "vram_free_mib": 47345.0,
+  "torch_version": "2.4.1",
+  "cuda_version": "12.4",
+  "mujoco_version": "4.0.1",
+  "bf16_supported": true,
+  "ckpt_restored": "l4_real_ckpt_mujoco3d_C_seed501_step0350_v1.pt",
+  "restored_step": 350,
+  "resumed_step": 351,
+  "probe_pred_max_abs_diff": 3e-07,
+  "step_loss_finite": true,
+  "step_loss_value": 0.001413,
+  "timestamp_cst": "2026-12-22T09:56:38+08:00"
+}

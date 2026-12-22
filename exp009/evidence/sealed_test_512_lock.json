@@ -1,0 +1,39 @@
+{
+  "dataset": "exp009_sealed_test_512",
+  "seed_base": 900000,
+  "locked_before_eval": true,
+  "audit": {
+    "total_episodes": 512,
+    "unique_scenes": 512,
+    "supervision_eligible": 492,
+    "failed_preserved_for_eval": 20,
+    "effective_duration_s": 1017.6,
+    "effective_duration_min": 16.96,
+    "split_counts": {
+      "sealed_test": 512
+    },
+    "window_overlap_ratio_train": 0.0,
+    "causal_spot_checked_files": 24,
+    "issues": [],
+    "passed": true
+  },
+  "stratum_counts": {
+    "high_delay_240ms": 80,
+    "s2_pad_geom_extrap": 96,
+    "rate_shift_clock_jitter": 80,
+    "nominal_async": 96,
+    "burst_drop_blackout": 80,
+    "stiff_lowfric_extrap": 80
+  },
+  "success_rate_by_stratum": {
+    "high_delay_240ms": 1.0,
+    "s2_pad_geom_extrap": 0.7917,
+    "rate_shift_clock_jitter": 1.0,
+    "nominal_async": 1.0,
+    "burst_drop_blackout": 1.0,
+    "stiff_lowfric_extrap": 1.0
+  },
+  "npz_sha256_digest": "6354f4d85a071ff422c682cfb3ce0ea72d7f9234ee63a0dd02ebfb5dfc043ffc",
+  "wall_s": 49.9,
+  "manifest_sha256": "65eff92c8cc80c28aef4be0999ed96b4fdcd2596bb42917b6b9b88e14c534eb1"
+}

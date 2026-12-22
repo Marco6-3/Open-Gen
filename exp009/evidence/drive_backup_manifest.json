@@ -1,0 +1,308 @@
+{
+  "logical_root": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/",
+  "file_count": 60,
+  "total_bytes": 5405276678,
+  "total_gib": 5.034,
+  "files": [
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_medium__B__pretrained_finetune__s501.pt",
+      "bytes": 8397434,
+      "sha256": "32685852b7e0400e92410386bc1a92ef99cfcc155c8e7944c1b92c8ab68a6fa4"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_medium__C__pretrained_finetune__s501.pt",
+      "bytes": 8397434,
+      "sha256": "9293b7dc6176c5cc3f67627ea1f96636a6cb16be80f4a4ff4b9bd8662a63f3c4"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_medium__C__pretrained_frozen_trunk__s501.pt",
+      "bytes": 8398234,
+      "sha256": "364075ec72588c00ee97e1946cf814779381c19bdd3082df570b31f7f44ac1bd"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_medium__D__pretrained_finetune__s501.pt",
+      "bytes": 8397434,
+      "sha256": "90546fe7541d4e0667aa5663228d2e36ec96d1c7c208deec710b4724184d4fdb"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_medium__B.pt",
+      "bytes": 8391874,
+      "sha256": "7eb54b6e0adcbe29658e419a4c3ccaa7d912ba585f1ccaef7d6d1853522fbf6d"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_medium__C.pt",
+      "bytes": 8391874,
+      "sha256": "38d8c62b59be3bd97b5e7f0fe3072ba48791cdf3b80d43540cff5188e1f9bbae"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_medium__D.pt",
+      "bytes": 8391874,
+      "sha256": "918f35afa8e41c845b503523d5e5c41062f2ee6597da3d77ca772cad9e45d307"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_xl_15m__B.pt",
+      "bytes": 69299266,
+      "sha256": "b49e7c1fe078e2e85200a75ac7077252cad55c2cbb01bed1bd660dfb69a6e5d7"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_xl_15m__B_iso.pt",
+      "bytes": 69300578,
+      "sha256": "a929427e7a857f1dfbdd8501de5ad70b83b45bab15f8415d0c69034ccadb35e9"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_xl_15m__C.pt",
+      "bytes": 69299266,
+      "sha256": "9eecec8be98cc0cacdd21fcee560e364ed303431adff2370098269e853a42eb9"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_xl_15m__D.pt",
+      "bytes": 69299266,
+      "sha256": "c16f323ea800264e5ef235101a235a2cc19979d3d5a10ad52fe36aeeced1b50e"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_xl_30m__B.pt",
+      "bytes": 130826818,
+      "sha256": "6447e7c7b766bb3b9c68d5d8f6c42602cac008ed9001d1c01f58b0e691e2573f"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_xl_30m__B_iso.pt",
+      "bytes": 130828130,
+      "sha256": "50fba15b2721a9338e9e0c9d5d78194036678a7feda8737505cfdb50f09814a4"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_xl_30m__C.pt",
+      "bytes": 130826818,
+      "sha256": "933bbfde6a83934325932b015c1b343e14b23a3971b6f19e1fd18f5c64273b0d"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_xl_30m__D.pt",
+      "bytes": 130826818,
+      "sha256": "f77b581581e31ba0f1c50fb1bf7e8a64bb3ae689a9ab51c0a296d0a6f2021845"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_xxl_100m__B.pt",
+      "bytes": 389390354,
+      "sha256": "80014bbfffe79b8a09e27bc384c13b7052e3927b1248ba0d94c5516a65efb47a"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_xxl_100m__C.pt",
+      "bytes": 389390354,
+      "sha256": "2f99e83c9ca7dfddabd89eb84423880aacd14b17bcd9ced1d65cbdf115de27f5"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_pre_xxl_100m__D.pt",
+      "bytes": 389390354,
+      "sha256": "2ce89fe498da6ac8875c4adc1b75619395d15821a2afbc73ba29655ef50fb4ed"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xl_15m__B__pretrained_finetune__s501.pt",
+      "bytes": 69305786,
+      "sha256": "4f2f25621cf8fbf46124c26e5f96c42f93218d01c7b00016ba20e7034a4143cf"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xl_15m__B_iso__pretrained_finetune__s501.pt",
+      "bytes": 69306842,
+      "sha256": "274175cf39e7462dee1d99d832a6614da79b77c602785c34c607b5daeb565b93"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xl_15m__C__pretrained_finetune__s501.pt",
+      "bytes": 69305786,
+      "sha256": "8f90301bb513274032ab9b5eab7b8922eeaec15274adb65e7951fef53e81cff2"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xl_15m__C__pretrained_frozen_trunk__s501.pt",
+      "bytes": 69306842,
+      "sha256": "28e811bff4dcb5e8bb88ecdaeb183ea00788e241d953b4825b3807af04c23429"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xl_15m__D__pretrained_finetune__s501.pt",
+      "bytes": 69305786,
+      "sha256": "b964125869702ef83e10f8ad22133927774738f18655036d00407781465a71fc"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xl_30m__B__pretrained_finetune__s501.pt",
+      "bytes": 130833338,
+      "sha256": "6c03b15ec45b4b53bdd93e23d590e05357213fb791a12efde8219d8543159fd7"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xl_30m__B_iso__pretrained_finetune__s501.pt",
+      "bytes": 130834394,
+      "sha256": "847ee354307d5bfa1df36d77fc10690236f7d7ecf0931be42ab00a238c8ff1be"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xl_30m__C__pretrained_finetune__s501.pt",
+      "bytes": 130833338,
+      "sha256": "81f1eea77275a13acdef5827a487471cef24afb0f6face6455d8cb25f2b64711"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xl_30m__C__pretrained_frozen_trunk__s501.pt",
+      "bytes": 130834394,
+      "sha256": "84951a41006d9c377cab55b36958beee0a4abdc9135ac314a2caddbe8a7f0df6"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xl_30m__D__pretrained_finetune__s501.pt",
+      "bytes": 130833338,
+      "sha256": "c3c18dce9c00ed48015bdc3d1ea543c1eb494d549389897e2694098354e05d5a"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xxl_100m__B__pretrained_finetune__s501.pt",
+      "bytes": 389398346,
+      "sha256": "14cf721596b5de26df8f7c69cb23220844ae7b3fd242fbe3e921ba0bd132bd7d"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xxl_100m__C__pretrained_finetune__s501.pt",
+      "bytes": 389398346,
+      "sha256": "19425ef0dbd91212225ed1d341921946a39ab6f986562545d97b6f71efcb1bbf"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xxl_100m__C__pretrained_frozen_trunk__s501.pt",
+      "bytes": 389399658,
+      "sha256": "0f32b78a40050813d198200df370802fcbc76c9af3437818dda634c16f7407bd"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/arch_scaling_main_xxl_100m__D__pretrained_finetune__s501.pt",
+      "bytes": 389398346,
+      "sha256": "9fedaf47bff0db367156edcbdf2d79343d26ca8c268c12f1b59865616e24a67a"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/big_real_ckpt_xl15m_C_step1000_v1.pt",
+      "bytes": 141966025,
+      "sha256": "83452aed3f96603d88af86e5d8faf9686c07f8359696a7723f15c40309dfebf0"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/big_real_ckpt_xl30m_C_step1500_v1.pt",
+      "bytes": 288065737,
+      "sha256": "e834672a3aae9d1b0680d8bf53d7b9a61d715b9f2f6b7904db1cf706de06d52c"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/reflex_xl_15m__F3_innovation_gated_fusion_100hz__s501.pt",
+      "bytes": 69308450,
+      "sha256": "cf520bf344516b2f607bfb1569c832a47439185d9744e64925877338cc7ab2c3"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/checkpoints/reflex_xl_30m__F3_innovation_gated_fusion_100hz__s501.pt",
+      "bytes": 130836514,
+      "sha256": "1ebb5a2178d4231c30fddf77f95dc8ce31bc81805d1c27d0c0f658a415e657b6"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/datasets/exp009_add_2048.tar.gz",
+      "bytes": 26190735,
+      "sha256": "07988ec5b9ce03614e3584b71d31fb3e79f8bf368a907a6dbab73eac4fadc004"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/datasets/exp009_add_4096.tar.gz",
+      "bytes": 51969789,
+      "sha256": "5c46cd112c52668438298a8986ef61051a3cde6172984378dac213e15d451eaa"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/datasets/exp009_add_8192.tar.gz",
+      "bytes": 103781093,
+      "sha256": "b59c8b15fb30831318304638a2c8889916ffd00fb66590f3b8ef44a60cdaa22a"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/datasets/exp009_sealed_test_512.tar.gz",
+      "bytes": 5305096,
+      "sha256": "fcd0c7ccee544bf9f256c63bedcc8a4b1cfa597df0211f27d597245426b5848a"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/arch_scaling_main.done.json",
+      "bytes": 75,
+      "sha256": "30874a08de38e4b6cb6789a17c1cb495758fece3fb4685130f5aac155d3e2ac3"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/arch_scaling_main_results.json",
+      "bytes": 544950,
+      "sha256": "c7e8aef85961eaf76f881767a07fb86107c452175300373288cca9b5df9efd9e"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/benchmark_results.json",
+      "bytes": 40379,
+      "sha256": "883b263ea89d7ff794e0edbf16e651a581de8ad6a48ff5abb18f6d8965628b38"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/data_scaling_results.done.json",
+      "bytes": 267,
+      "sha256": "544f4052d7448bc61e65d0e2f250eed7f6b03f7ce46b42885f54a1bca07c3a44"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/data_scaling_results.json",
+      "bytes": 82535,
+      "sha256": "086f4cfe2581dc5d76865bba38f864cdc4a2d9db0c9559e8d256c26a61820d53"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/dataset_scale.log",
+      "bytes": 22527,
+      "sha256": "e2494b224322de369c011c9624bd199e076d63508ddce15d1fd8dc4dcf80384f"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/exp009_ckpt_restore_proof.json",
+      "bytes": 500,
+      "sha256": "4f7172e418403c5187b483886dadab279d4bd928e96f2ad329a8e32f72bed13b"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/p0_big_stages234.log",
+      "bytes": 10692,
+      "sha256": "8c39457128af75fe5fdb592962485ae85ed2b3cb3e39b436224ef75caade211e"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/reflex_fusion_results.done.json",
+      "bytes": 35,
+      "sha256": "7e0ff34ae1dca3863dd8cede294c5957d94c2972f618ad91ac14f5c30ed83a77"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/reflex_fusion_results.json",
+      "bytes": 26287,
+      "sha256": "be158076e59b9bb6651263b6a1fd183aa0ee9e2582238d46f1349e132fa185fd"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/scaling_results.csv",
+      "bytes": 42228,
+      "sha256": "32ba42885dc7bedfb1757e2951c94543e67566af9551ff0c62b70b26ff98d028"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/sealed_512_confirmation.done.json",
+      "bytes": 37,
+      "sha256": "08cd59020bae0200ff967aad35e3d0197ab858b4c766b22bde39971e50cdd0b2"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/sealed_512_confirmation.json",
+      "bytes": 361552,
+      "sha256": "af615e3c9a20ec6fbb63520eae8abae83cc8d16fda95382c5d799a1853b85038"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/step3_bench.log",
+      "bytes": 5659,
+      "sha256": "5cc89f6a291f1d0111bdd1f1c0270d41d511ffb2c208c953f793869a3a9a820e"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/step5_arch_scaling.log",
+      "bytes": 24430,
+      "sha256": "15d75c5372af77e8de68d101ca63e5a32c8bdcf6ca87559c7512f9b236b126f1"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/step6a_data_scaling.log",
+      "bytes": 6024,
+      "sha256": "f17d458338766fbf7b64e55cd652649579b9b6a2409b5bfc1ac9273f6d4a7436"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/step6b_reflex_fusion.log",
+      "bytes": 3744,
+      "sha256": "128ff828f6f4ee78c717ad90b1514d59d6673fb762e7936bcf0290f4293bf01a"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/step6c_sealed_512.log",
+      "bytes": 23601,
+      "sha256": "3d4de1314855087102fb3eefc6d8318533a23a65f75245d71d0ff462f91cbc99"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/training_dynamics_arch_scaling_main.jsonl",
+      "bytes": 850010,
+      "sha256": "f7a34130507da068500da1ae69be772adc62c35671cc8b797ce1f8d25f5193ac"
+    },
+    {
+      "logical_path": "GoogleDrive20TB/OpenGen-Research/Exp009_A6000/logs/watchdog.log",
+      "bytes": 68987,
+      "sha256": "7f52bfc39a1123fcbbbf1ce7552797708c4031bd8b9e25910a90b1d749431acf"
+    }
+  ]
+}

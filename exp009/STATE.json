@@ -1,0 +1,61 @@
+{
+  "experiment": "Open-Gen Exp009 — 12h A6000 Scaling Research",
+  "branch": "research/exp009-a6000-scaling",
+  "base_commit_sha": "d1a6ffee7d9f409261509f7823f0ec6da1e36504",
+  "compute_target": "NVIDIA RTX A6000 (lab workstation via Tailscale SSH alias a6000)",
+  "colab_forbidden": true,
+  "t0_cst": "2026-12-22T09:20:05+08:00",
+  "completed_cst": "2026-12-22T20:32:00+08:00",
+  "t0_epoch": 1797902405,
+  "deadlines": {
+    "no_new_experiments_cst": "2026-12-22T19:50:05+08:00",
+    "consolidate_start_cst": "2026-12-22T20:20:05+08:00",
+    "primary_wrapup_cst": "2026-12-22T21:05:05+08:00",
+    "hard_12h_cst": "2026-12-22T21:20:05+08:00"
+  },
+  "current_phase": "completed_and_verified",
+  "updated_cst": "2026-12-22T20:32:00+08:00",
+  "totals": {
+    "measured_gpu_train_steps": 161850,
+    "mujoco_3d_closed_loop_episodes": 23980,
+    "audited_unique_scenes": 16384,
+    "sealed_test_scenes_opened_once": 512,
+    "figures_generated": 6
+  },
+  "a6000_teardown": {
+    "remaining_opengen_processes": 0,
+    "vram_used_mib": 1472,
+    "vram_free_mib": 47100,
+    "gpu_util_pct": 2,
+    "remote_pytest": "28 passed in 85.77s (-k not robomimic)",
+    "watchdog_stopped": true
+  },
+  "step_summaries": {
+    "benchmark": "exp009/benchmark_results.json",
+    "p0_big_gpu": "exp009/evidence/p0_big_gpu/big_scaling_summary.json (17,100 steps, 2,016 ep, scale_to_100m_approved=true)",
+    "step4b_data_scaling_audit": "exp009/evidence/dataset_scaling_summary.json (16,384 unique scenes + locked sealed_512)",
+    "step5_arch_scaling": "exp009/evidence/arch_scaling_main_results.json (172/172 units, 14/14 pretrains, rc=0)",
+    "step6a_data_scaling": "exp009/evidence/data_scaling_results.json (54 scaling + 12 matched-window ctrl, rc=0)",
+    "step6b_reflex_fusion": "exp009/evidence/reflex_fusion_results.json (24/24 units, xl_30m F3 d240=3.0655 N beats PI_20hz=3.0796 N, rc=0)",
+    "step6c_sealed_512": "exp009/evidence/sealed_512_confirmation.json (opened_once=true, 172 ckpts, wall=3606.4s, rc=0)",
+    "restore_proof": "exp009/evidence/exp009_ckpt_restore_proof.json (xxl_100m__C s501, eval_pred_max_abs_diff=0.0, bf16_finite=true)"
+  },
+  "completed_steps": [
+    "branch_created_from_exp008_results",
+    "exp008_verify_release_passed",
+    "a6000_offline_venv_and_payload_verified",
+    "step3_4scale_bcd_benchmark_complete",
+    "step4a_p0_big_gpu_stages_2_3_4_complete",
+    "step4b_16384_scenes_and_sealed_512_audited_locked",
+    "step5_paired_4scale_bcd_172_units_complete",
+    "step6a_data_scaling_54_plus_12_complete",
+    "step6b_reflex_fusion_24_units_complete",
+    "step6c_sealed_512_single_open_confirmation_complete",
+    "step7_figures_drive_backup_restore_proof_teardown_report_complete"
+  ],
+  "notes": [
+    "Colab GPU strictly disabled for this run.",
+    "Full results, honest negative findings, and H100/G4 recommendations documented in exp009/REPORT_EXP009.md.",
+    "No private IPs, secrets, or large binaries committed."
+  ]
+}
