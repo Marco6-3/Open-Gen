@@ -1,302 +1,125 @@
-# OpenGen-Lab · Exp007 研究快照
+# OpenGen-Lab · Open-Gen 可证伪具身基础模型架构研究
 
-[中文报告](REPORT.md) · [逐条件统计](experiments/exp_007_timing/paired_10seeds.csv) · [复算与归档](experiments/exp_007_timing/ARCHIVE.md) · [交接](NEXT.md) · **[下一轮 96 小时计划](PLAN_96H.md)**
-
-二维合成接触实验，力觉 100 Hz、本体 50 Hz、位置 20 Hz。10 个配对种子下，原生时间戳方案在主表 15 个条件中的 14 个取得比 A、B、D 更低的平均力 RMSE。35 ms 抖动和 35% 丢包时，相比保留顺序的等间隔输入降低 0.487 N。240 ms 延迟时反而升高 0.793 N。尚未验证真实视觉、三维操作或真机迁移。
-
-下方为上游架构介绍。有关工业模型的推测不属于本分支实验结论。
+[长期研究路线图](docs/OPEN_GEN_RESEARCH_ROADMAP.md) · [Exp010 主方案](docs/EXP010_PHYSICAL_TIME.md) · [假说矩阵 H1–H7](docs/EXP010_HYPOTHESIS_MATRIX.md) · [Benchmark 规格](docs/EXP010_BENCHMARK_SPEC.md) · [Exp009 复核](exp009/README.md) · [Exp008 报告](exp008/REPORT_EXP008.md) · [Exp007 报告](REPORT.md) · [最新交接](NEXT.md)
 
 ---
 
-<img src="./images/open-gen.svg" width="620px"></img>
+## 一、项目定位与认知边界
 
-## Open-Gen
+本仓库基于开源社区的 [`kyegomez/Open-Gen`](https://github.com/kyegomez/Open-Gen)（上游初始提交 `394e12e`，完整保留于本仓库 `main` 分支），面向 Generalist AI 公开的 GEN 系列具身能力边界（GEN-0 / GEN-1 / GEN-1.5），开展**以可证伪对照实验为核心的长期底层架构研究**。
 
-Open source implementation of <a href="https://generalistai.com/blog/gen-1.5">GEN</a>, the embodied foundation model family from Generalist AI, in Pytorch.
+为保证科研严谨性，本项目严格区分四类认知状态（详见 [OPEN_GEN_RESEARCH_ROADMAP.md](docs/OPEN_GEN_RESEARCH_ROADMAP.md)）：
 
-GEN is the first model line for which one-shot and few-shot learning of *physical* skills appears to emerge from pretraining alone. Show it three seconds of a demonstration and it does the task, with no gradient updates. This repository reconstructs the architecture that makes that possible: a decoder-only transformer over **continuous time**, where sensing and acting are asynchronous token streams running at different clock rates rather than two models with a handoff.
+1. **`[官方公开事实]`**：Generalist AI 官方博客公开声明，及同行评议/预印本论文（如 *Chronos Policy*, arXiv:2610.13929v1）中明文给出的方法与数据。
+2. **`[第三方架构推测]`**：上游 [open_gen/gen_model.py](open_gen/gen_model.py) 与 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 属于第三方反推重构，在本项目中明确作为 **`Hypothesis v0`**（待证伪假说集合），**不代表 Generalist AI 官方实现**。
+3. **`[我方已有实测]`**：`Exp001–Exp009` 实际运行并留存原始证据、哈希清单与审计局限的仿真实验结果（含负结果与评测更正）。
+4. **`[待验证假说]`**：在 `Exp010` 及后续子课题中预注册、等待实验证伪的研究假说。
 
-The trick that carries the whole design is one line of masking. An action token at time `t` may only attend to sensor tokens at `t - δ`, where δ is the inference latency, sampled during training. Latency becomes a *modelled* quantity instead of an engineering problem to route around, which is why no System-1/System-2 split and no inference-time guidance are needed to hit 100 Hz from a 7B model.
+> **免责与范围声明**：本项目与 Generalist AI 无任何隶属关系。当前全部闭环结果均来自 2D/3D 仿真环境（含 MuJoCo Franka Emika Panda），**尚未验证真实视觉大规模迁移或物理真机部署**。原始 `open_gen/gen_model.py` 与 `Exp001–Exp009` 历史归档均保持零修改只读保护。
 
-Generalist has published capability results and a few architectural names, but no model card and no code. Everything here follows the evidence, with the reasoning written out claim by claim in <a href="./docs/ARCHITECTURE.md">ARCHITECTURE.md</a>, including <a href="./docs/ARCHITECTURE.md#14-part-x--where-this-reconstruction-is-most-likely-wrong">a ranked list of where the reconstruction is most likely wrong</a>. Not affiliated with Generalist AI.
+---
 
-## Install
+## 二、当前主线 · 子课题 1（Exp010，设计已定稿）
 
-```bash
-$ git clone https://github.com/kyegomez/Open-Gen && cd Open-Gen
-$ pip install -e .
+> **When Does Physical Time Matter? Investigating Temporal Information in Asynchronous Robot Policies**
+> （分支：`research/exp010-physical-time`｜当前状态：完成仓库审计、文献核验与设计文档，尚未启动 GPU 训练）
+
+- **核心问题**：首先严格拆解原生异步多速率输入的收益究竟来自 **① 更多数据包密度**、**② 最新观测包龄（含各模态独立包龄）**、**③ 真实历史采样间隔**，还是 **④ 查询动作执行时间信息**。
+- **关键设计**：
+  - 优先修复 [exp009/README.md](exp009/README.md) 与源码审计查实的 6 项评测与探针缺陷（离线 256 窗口截断、封存到达通道覆写、S1 专家未记录 100 Hz 内环、闭环单标量执行、反事实端点保留与高维探针过拟合）；
+  - 构造**时间必要配对孪生基准**（观测内容、顺序、token 数量完全相同，仅时间戳不同且最优动作必不同；先解析动力学、后 3D MuJoCo）；
+  - 对标 *Chronos Policy*（不预判 `0.1–2.0 s` RoPE 优劣，纳入理论核分析与假说 H4 实证验证），以 **`32.7M` 为主力、`2M` 快速验证、`97.3M` 关键确认**，强制等步数与等 FLOPs 双算力对照；
+  - 将 Exp009 Q4 界定为**待验证的时间信息利用退化现象**（假说 H5），逐一排查探针维度、非线性表征、欠训练与任务捷径等 6 个竞争解释；
+  - 保留高频接触任务与同通道经典控制强基线，严格区分**动作轨迹频率 $f_{\text{traj}}$、策略推理频率 $f_{\text{inf}}$ 与闭环反馈频率 $f_{\text{fb}}$**。
+
+详细方案见 [EXP010_PHYSICAL_TIME.md](docs/EXP010_PHYSICAL_TIME.md)、[EXP010_HYPOTHESIS_MATRIX.md](docs/EXP010_HYPOTHESIS_MATRIX.md) 与 [EXP010_BENCHMARK_SPEC.md](docs/EXP010_BENCHMARK_SPEC.md)。
+
+---
+
+## 三、研究演进归档（Exp001 → Exp010）
+
+| 阶段 | 分支 | 核心实验内容 | 关键实测结论与诚实边界 | 入口文档 |
+| --- | --- | --- | --- | --- |
+| **Exp001–006** | `research/opengen-cpu-baseline` | 2D 符号选物、轨迹复现、连续经历原型、2D 接触力与统一模型基线 + Astra 架构/证据双审阅 | 建立 2D 反捷径基线；暴露评分漏洞、跨夹爪归因不清与统一模型画图掉点问题 | [experiments/README.md](experiments/README.md) · [Astra 审阅](experiments/ASTRA-EVIDENCE-REVIEW.zh.md) |
+| **Exp007** | `research/exp007-colab-results` | `007A` 3 项评分反例修复；`007B` L4 `20 vs 10+10` 比特一致断点恢复；`390,000` 步 2D 多速率接触时序对照 | 10 配对种子下原生时间戳 `C` 在 14/15 条件均值最优（35 ms 抖动 + 35% 丢包 `C-D = -0.487 N`）；**边界**：`240 ms` 延迟反超（`+0.793 N`），接入 0 ms 脊髓反射后 `C` 相对 `A/B` 优势反转 | [REPORT.md](REPORT.md) · [ARCHIVE.md](experiments/exp_007_timing/ARCHIVE.md) |
+| **Exp008** | `research/exp008-results` | `008A` L4 跨夹爪双零梯度诊断；Franka Panda 3D MuJoCo 资产与 `int64 ns` 四时钟数据（2,048 场景）；`10,920` 回合 3D 闭环 | 证实 `HypernetActionAdapter` 双零梯度死锁（未见 `-65°` 旋转完成率仍 `0%`，解析映射 `52.1%`）；3D 封存 5 种子上 `C` 在 4 组条件均排学习策略第一，但相对 `B/D` 未通过 Holm 校正，经典 PI 仍更好 | [exp008/REPORT_EXP008.md](exp008/REPORT_EXP008.md) · [exp008/COMPUTE.md](exp008/COMPUTE.md) |
+| **Exp009** | `research/exp009-a6000-scaling` | 单卡 RTX A6000 12h Scaling（`2.08M / 17.3M / 32.7M / 97.3M`），累计 `161,850` 优化步、`23,980` 3D 闭环回合、`16,384` 独立场景 + 100 Hz 反射融合与 Q4 探针 | `240 ms` 下 `C` 跨四规模优于 `B`；`32.7M` 200 Hz 下 `D` 反超 `C`（`-0.606 N`）；100 Hz 快环显著降过载，但同通道快速 PI（`1.48–2.00 N`）仍领先。**重要更正**：见 [exp009/README.md](exp009/README.md)（原离线总分因 `min(256, cache.n)` 截断仅覆前 64 个常规 S1 场景；闭环另采 12 场景；`97.3M` 单步延迟 `53.42 ms` 超出 20 Hz 周期） | [exp009/README.md](exp009/README.md) · [exp009/REPORT_EXP009.md](exp009/REPORT_EXP009.md) |
+| **Exp010** | `research/exp010-physical-time` *(当前默认)* | 仓库审计、*Chronos Policy* 核验、四因子拆解与时间必要配对基准设计 | 设计文档与 Stage 0 修复清单定稿，待开展 Stage 0 单元测试与零训练 Q4 探针复查 | [EXP010_PHYSICAL_TIME.md](docs/EXP010_PHYSICAL_TIME.md) · [EXP010_HYPOTHESIS_MATRIX.md](docs/EXP010_HYPOTHESIS_MATRIX.md) |
+
+---
+
+## 四、Exp009 阶段性关键图表（含口径注记）
+
+> **口径提示**：以下图表为 Exp009 原始归档产物（按历史记录保留）。其中离线子图受 `min(256, cache.n)` 截断限制，不能外推至全部 512 场景；快环对比存在通道差异。详细复核见 [exp009/README.md](exp009/README.md)。
+
+| 同步 (`B`/`B_iso`) vs 异步 (`C`) vs 抹除间隔 (`D`) | 20 Hz 瓶颈归因与 100 Hz 快环融合 |
+| :---: | :---: |
+| ![Exp009 Figure 3](exp009/figures/fig3_sync_vs_async_architecture.png) | ![Exp009 Figure 6](exp009/figures/fig6_failure_analysis_and_reflex_fusion.png) |
+
+---
+
+## 五、仓库结构与分支说明
+
+```text
+Open-Gen/
+├── open_gen/                  # [只读] 上游 kyegomez/Open-Gen 实现（本项目中视为 Hypothesis v0）
+├── docs/                      # 上游架构分析 + 本项目长期路线图与 Exp010 设计文档
+│   ├── ARCHITECTURE.md        #   上游架构推测与 §14 潜在错误清单
+│   ├── OPEN_GEN_RESEARCH_ROADMAP.md
+│   ├── EXP010_PHYSICAL_TIME.md
+│   ├── EXP010_HYPOTHESIS_MATRIX.md
+│   └── EXP010_BENCHMARK_SPEC.md
+├── opengen_lab/               # Exp001–007 二维物理仿真、桥接层与异步接触仿真
+├── experiments/               # [只读] Exp001–007 实验证据、CSV 与 Astra 审阅
+├── exp008/                    # [只读] Exp008 Franka Panda 3D MuJoCo 资产、L4 证据与门禁脚本
+├── exp009/                    # [只读] Exp009 RTX A6000 Scaling 证据、图表与 README.md 复核
+├── tests/                     # 回归与防作弊单元测试
+└── NEXT.md                    # 按时间顺序维护的跨轮研究交接
 ```
 
-The model itself needs nothing but Pytorch.
+**分支拓扑（严格线性演进，全部历史分支保留）**：
+- `main`：与上游 `kyegomez/Open-Gen` (`394e12e`) 保持完全一致，不改写；
+- `research/opengen-cpu-baseline` → `research/exp007-colab-results` → `research/exp008-3d-timing` → `research/exp008-results` → `research/exp009-a6000-scaling` → `research/exp010-physical-time`（当前默认展示与活跃分支）。
 
-## Usage
+---
+
+## 六、离线复核与回归测试（无需 GPU）
+
+```bash
+# 1. 核验 Exp008 公开交付与 SHA-256 清单（97 项哈希 + 确认集聚合断言）
+python exp008/scripts/verify_release.py
+
+# 2. 核验 Exp009 本地归档 SHA-256（44 项）
+python -c "import hashlib, pathlib; bad=[n for l in pathlib.Path('exp009/SHA256SUMS.txt').read_text().splitlines() if l.strip() for s,n in [l.split(maxsplit=1)] if hashlib.sha256(pathlib.Path(n).read_bytes()).hexdigest()!=s]; assert not bad, bad; print('PASS: 44/44 Exp009 SHA-256 verified')"
+
+# 3. 运行 Exp007 防作弊门禁与单元测试（需 PyTorch >= 2.1, pytest >= 8.0）
+python -m pytest -q
+python -B -X utf8 scripts/check_evidence.py --gate
+```
+
+---
+
+## 七、上游基准说明（Upstream `kyegomez/Open-Gen` · `Hypothesis v0`）
+
+原始 `open_gen` 包来自 [`kyegomez/Open-Gen`](https://github.com/kyegomez/Open-Gen)（Apache-2.0），仅依赖 PyTorch，可用于快速构造对比基准：
 
 ```python
 import torch
 from open_gen.gen_model import GenConfig, GenModel, make_dummy_batch
 
-model = GenModel(GenConfig.og_7b())
-
-batch = make_dummy_batch(model.cfg, batch_size=2)   # swap in your own loader
-
+model = GenModel(GenConfig.debug())
+batch = make_dummy_batch(model.cfg, batch_size=2)
 out = model(batch)
 losses = model.compute_loss(batch, out)
 losses.total.backward()
-
-chunks = model.sample_actions(batch)                # (2, queries, 50, 92)
 ```
 
-That's it. Everything below is detail.
+完整上游设计推理与参考文献列表请见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 与 `main` 分支原始 `README.md`。
 
-## Architecture
+### 核心参考文献
 
-```mermaid
-flowchart LR
-    subgraph SENSE["① sensing"]
-        direction TB
-        HD["hand card · pinned"]
-        LG["language · event"]
-        HC["head cams · 5 Hz"]
-        WC["wrist cams · 10 Hz"]
-        PR["proprio + force · 20 Hz"]
-    end
-
-    SENSE --> IL["interleave by timestamp<br/>continuous-time RoPE"]
-
-    subgraph TRUNK["② harmonic reasoning · 10 Hz"]
-        direction TB
-        TR["decoder trunk<br/>time-causal mask, latency δ"]
-        RG["latent registers · 2 Hz<br/>non-blocking"]
-        TR <--> RG
-    end
-
-    IL --> TR
-
-    subgraph ACT["③ actuation"]
-        direction TB
-        AE["flow-matching expert<br/>500 ms chunk @ 10 Hz"]
-        RX["reflex head · 100 Hz<br/>proprio only, no GPU"]
-    end
-
-    TR --> AE
-    AE --> OUT["100 Hz trajectory"]
-    RX --> OUT
-    PR -.-> RX
-```
-
-Three subsystems, matching the decomposition Generalist uses when reporting per-group fine-tuning weight deltas. Every stream emits on an integer divisor of the 100 Hz action rate (the *harmonic ladder*), so token slots land on a shared grid and the KV cache layout stays static enough to page:
-
-```
-            0     10    20    30    40    50    60    70    80    90    100   ms
-            │     │     │     │     │     │     │     │     │     │     │
-reflex      ●─────●─────●─────●─────●─────●─────●─────●─────●─────●─────●   100 Hz  ÷1
-proprio     ●─────────────────────────────●─────────────────────────────●    20 Hz  ÷5
-wrist       ●───────────────────────────────────────────────────────────●    10 Hz  ÷10
-action      ◆═══════════════════════════════════════════════════════════◆    10 Hz  ÷10
-head        ●────────────────────────────────────────────────────────────     5 Hz  ÷20
-register    ○────────────────────────────────────────────────────────────     2 Hz  ÷50
-
-            ├── δ ──┤
-            an action token at t attends only to sensors at t − δ
-            ◆ emits 500 ms of actions; the first 100 ms is committed
-```
-
-Nothing waits on anything slower than itself. The trunk thinks at 10 Hz, registers at 2 Hz, and the reflex loop closes on force and proprioception at the full control rate. One model, temporally separated, rather than two models in a hierarchy.
-
-## Physical prompting
-
-A physical prompt is a 3–12 second sensorimotor demonstration spliced into the context. It is deliberately *not* a special input type: no prompt-role embedding, no separator token. The moment the model can tell "prompt" from "history", emergent in-context learning becomes engineered in-context learning.
-
-```python
-from open_gen.gen_model import GenRuntime, PhysicalPrompt
-
-demo = make_dummy_batch(model.cfg, batch_size=1)        # a recorded demonstration
-prompt = PhysicalPrompt.encode(model, demo, end_time=-13.0)
-
-runtime = GenRuntime(
-    model,
-    embodiment_features = batch.embodiment_features[:1],
-    channel_valid       = batch.channel_valid[:1],
-    action_valid        = batch.action_valid[:1],
-    delta_s             = 0.08,
-)
-runtime.reset()
-runtime.prime(prompt)                                    # KV pages, pinned
-```
-
-Because prompts are encoded once and their pages pinned, swapping one is a page-table edit rather than a forward pass through a 10B encoder. Composition is free: two prompts are simply two spans, and the model invents the bridging motions itself.
-
-## Real-time rollout
-
-Three free-running loops against one paged cache.
-
-```python
-for step in range(100):
-    t = step * 0.1
-
-    runtime.observe_vision(frames, timestamps, camera_ids, is_wrist, extrinsics)
-    runtime.observe_proprio(proprio_features, proprio_timestamps)
-    runtime.think(t)                                     # registers, if due
-
-    chunk    = runtime.act(t, proprio_now)               # (1, 50, 92)
-    executed = runtime.reflex(chunk, proprio_fast)       # 100 Hz correction
-    runtime.commit(executed[:, :10])                     # 100 ms to the robot
-
-    runtime.maintain(t)                                  # evict + decay pages
-```
-
-`maintain` evicts unpinned pages older than the 30 s window and mean-pools ageing ones in place. Decay is a cache operation, never a re-encode.
-
-## Cross-embodiment
-
-One model, any robot, ~9,000 end effectors. The embodiment is described *in-band* as a hand card, so an unseen gripper is an unseen input vector rather than an unseen parameter set.
-
-```python
-from open_gen.gen_model import EmbodimentSpec
-
-spec = EmbodimentSpec.dummy(cfg.proprio, cfg.vision, cfg.action_space, dof=7)
-features = spec.feature_vector()
-```
-
-Actions live in a universal space (bimanual SE(3) twist, finger DoF, and a padded joint channel with a validity mask), and a hypernetwork generates the low-rank output adapter from the hand card. A 6-DoF arm and a 16-DoF humanoid write into the same tensor.
-
-## Scale
-
-Presets follow the published ossification phase transition: 1B ossifies under load, 7B internalises. Build any of them under `torch.device("meta")` to count parameters without allocating weights.
-
-```python
-import torch
-from open_gen.gen_model import count_parameters
-
-with torch.device("meta"):
-    model = GenModel(GenConfig.og_7b())
-
-print(count_parameters(model))
-```
-
-| preset | params | d_model | layers | heads (kv) | sensing / trunk / actuation |
-| ------ | ------ | ------- | ------ | ---------- | --------------------------- |
-| `og_0p3b` | 0.38B | 1024 | 16 | 16 (4) | 44 / 46 / 9% |
-| `og_1b` | 1.08B | 2048 | 18 | 16 (4) | 19 / 74 / 5% |
-| `og_6b` | 6.01B | 4096 | 29 | 32 (8) | 10 / 86 / 4% |
-| `og_7b` | 7.25B | 4096 | 36 | 32 (8) | 8 / 88 / 3% |
-| `og_11b` | 11.02B | 5120 | 36 | 40 (8) | 6 / 90 / 3% |
-
-Reproducing the 1B-ossifies / 7B-doesn't crossover is the single best correctness check on this implementation. It is the one *falsifiable* published result, unlike the demo videos.
-
-## Evaluation
-
-GEN-0 scores policies with a reverse KL estimated by Monte Carlo over policy samples, which is mode-seeking and therefore punishes the mode-averaging an L2-trained policy exhibits. That protocol is why the action head must be a sampler at all, and it ships here:
-
-```python
-kl  = model.reverse_kl(batch, n_samples=16)
-mse = model.compute_loss(batch, model(batch)).next_action_mse
-```
-
-## Latency sweep
-
-The Harmonic Reasoning test. Success should be roughly flat in δ across the deployment range. If it isn't, the curriculum didn't take.
-
-```python
-for delta_ms in (0, 40, 80, 160, 250):
-    delta = torch.full((batch.batch_size,), delta_ms / 1000)
-    out   = model(batch, delta=delta)
-    print(delta_ms, model.compute_loss(batch, out).next_action_mse.item())
-```
-
-## Todo
-
-- [x] continuous-time RoPE, time-causal masking with latency offset
-- [x] flow-matching action expert with committed-prefix conditioning
-- [x] paged KV cache with pinned prompts and in-place temporal decay
-- [x] hypernetwork cross-embodiment adapters
-- [ ] fused paged-attention kernel (currently a gather + SDPA)
-- [ ] μP hyperparameter sweep at 0.3B, transfer to 7B
-- [ ] reproduce the ossification crossover on open data
-- [ ] RL from experience + multimodal human guidance post-training
-- [ ] real dataloader over seekable, time-indexed video shards
-
-## Citations
-
-```bibtex
-@article{generalist2026gen15,
-    author  = {Generalist Team},
-    title   = {GEN-1.5: Embodied Foundation Models are One-Shot Learners},
-    journal = {Generalist AI Blog},
-    year    = {2026},
-    note    = {https://generalistai.com/blog/gen-1.5}
-}
-```
-
-```bibtex
-@article{generalist2026gen1,
-    author  = {Generalist Team},
-    title   = {GEN-1: Scaling Embodied Foundation Models to Mastery},
-    journal = {Generalist AI Blog},
-    year    = {2026},
-    note    = {https://generalistai.com/blog/gen-1}
-}
-```
-
-```bibtex
-@article{generalist2025gen0,
-    author  = {Generalist Team},
-    title   = {GEN-0: Embodied Foundation Models That Scale with Physical Interaction},
-    journal = {Generalist AI Blog},
-    year    = {2025},
-    note    = {https://generalistai.com/blog/gen-0}
-}
-```
-
-```bibtex
-@article{Lipman2022FlowMF,
-    title   = {Flow Matching for Generative Modeling},
-    author  = {Yaron Lipman and Ricky T. Q. Chen and Heli Ben-Hamu and Maximilian Nickel and Matthew Le},
-    journal = {ArXiv},
-    year    = {2022},
-    volume  = {abs/2210.02747}
-}
-```
-
-```bibtex
-@article{Su2021RoFormerET,
-    title   = {RoFormer: Enhanced Transformer with Rotary Position Embedding},
-    author  = {Jianlin Su and Yu Lu and Shengfeng Pan and Bo Wen and Yunfeng Liu},
-    journal = {ArXiv},
-    year    = {2021},
-    volume  = {abs/2104.09864}
-}
-```
-
-```bibtex
-@article{Chan2022DataDP,
-    title   = {Data Distributional Properties Drive Emergent In-Context Learning in Transformers},
-    author  = {Stephanie C. Y. Chan and Adam Santoro and Andrew Kyle Lampinen and Jane X. Wang and Aaditya K Singh and Pierre H. Richemond and Jay McClelland and Felix Hill},
-    journal = {ArXiv},
-    year    = {2022},
-    volume  = {abs/2205.05055}
-}
-```
-
-```bibtex
-@inproceedings{Kwon2023EfficientMM,
-    title     = {Efficient Memory Management for Large Language Model Serving with PagedAttention},
-    author    = {Woosuk Kwon and Zhuohan Li and Siyuan Zhuang and Ying Sheng and Lianmin Zheng and Cody Hao Yu and Joseph E. Gonzalez and Hao Zhang and Ion Stoica},
-    booktitle = {SOSP},
-    year      = {2023}
-}
-```
-
-```bibtex
-@article{Black2025RealTimeEO,
-    title   = {Real-Time Execution of Action Chunking Flow Policies},
-    author  = {Kevin Black and Manuel Y. Galliker and Sergey Levine},
-    journal = {ArXiv},
-    year    = {2025},
-    volume  = {abs/2506.07339}
-}
-```
-
-*For machines, we believe it is only through experiencing the physical world, that all the knowledge on Wikipedia can finally make sense.*
-
-Generalist Team, GEN-1
+- Generalist Team. *GEN-0 / GEN-1 / GEN-1.5 / Towards Machines with a Thousand Hands*. Generalist AI Blog, 2025–2026.
+- Changhao Wang, Jaden Clark, Shuran Song. *Chronos Policy: Learning Robot Policies on Physical Time*. arXiv:2610.13929, 2026.
+- Kevin Black, Manuel Y. Galliker, Sergey Levine. *Real-Time Execution of Action Chunking Flow Policies (RTC)*. NeurIPS 2026 / arXiv:2506.07339.
+- Yaron Lipman et al. *Flow Matching for Generative Modeling*. ICLR 2023.
+- Jianlin Su et al. *RoFormer: Enhanced Transformer with Rotary Position Embedding*. Neurocomputing, 2024.

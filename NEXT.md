@@ -1,5 +1,34 @@
 # OpenGen-Lab 研究交接
 
+## 2026-12-23 · Exp010 研究设计、仓库审计与 GitHub 门面整理（分支 `research/exp010-physical-time`）
+
+[长期路线图](docs/OPEN_GEN_RESEARCH_ROADMAP.md) · [Exp010 主方案](docs/EXP010_PHYSICAL_TIME.md) · [可证伪假说矩阵 H1–H7](docs/EXP010_HYPOTHESIS_MATRIX.md) · [Benchmark 与探针规格](docs/EXP010_BENCHMARK_SPEC.md) · [仓库总览 README](README.md)
+
+- **阶段状态**: 已基于远端已核验的 Exp009 归档 `4ac29ea`（含 `exp009/README.md` 与 `exp009/.gitattributes`）建立研究分支 `research/exp010-physical-time`，完成仓库源码审计、*Chronos Policy*（arXiv:2610.13929v1）文献与 RoPE 相位核验、4 份设计文档、根目录 `README.md` 总览重写，并同步至 GitHub 设为默认分支（`main` 原样保留与上游 `kyegomez/Open-Gen` `394e12e` 对齐）。**未修改 `open_gen/gen_model.py` 与 `experiments/exp_001*..exp_007*`、`exp008/`、`exp009/` 历史归档，未启动任何 GPU 训练或大规模代码重构。**
+- **区分设备检查 / 训练 / 任务评测**:
+  - **设备检查与离线校验**: 本轮仅执行本地仓库只读审计、Python 纯数值相位核验、`exp008/scripts/verify_release.py`（`PASS`）与 `exp009/SHA256SUMS.txt` 全量核验（`44/44` 零偏差）；**未申请或占用任何 GPU（本地 A6000 / 云端 Colab 均 0 消耗）**。
+  - **训练**: **0 步**（仅完成审计、设计与仓库整理）。
+  - **任务评测**: **0 回合新闭环评测**；仅对 Exp009 既有产物与代码执行审计复核。
+- **本轮核心审计发现（驱动 Exp010 Stage 0 前置修复）**:
+  1. **`exp009/README.md` 与源码联合确认的封存评测缺陷**: `_eval_action_val` 截断为 `min(256, cache.n)` 致原离线总分仅覆盖前 64 个常规 S1 场景；`build_paired_pools` 用默认 `40ms/35ms/35%` 覆写各分层到达通道且硬编码 `delta_s=0.04`；离线仅评第 2 维动作并混用 S1/S2 归一化量纲；闭环另采 12 个固定 `900 N/m` 刚度 S1 场景，无变刚度与 S2 闭环；S1 专家数据采集含未写入 `ac_cmd` 的 100 Hz 隐藏内环，闭环仅执行单标量 `dz`。
+  2. **`probe_timescales.py` 反事实与探针混杂**: `timestamp_erased_uniform_D` 与 `timestamp_scrambled_dt` 均保留首尾两端点（与 Exp008 `D` 不一致）、硬编码 `delta_s=0.04`；`_extract_timescale_targets` 用输入 `cache.times_s` 算 `med_staleness_ms` 致 `D` 组 $R^2$ 全面高于 `C`；固定 `alpha=10.0` 且 `n<=512` 在 `97.3M (d=576)` 陷入高维过拟合（`fast_abs_dF_dt` 出现 `-0.32/-0.91` 负 $R^2$）。故 Q4 暂定为待验证现象，不预先认定为坍缩。
+  3. **Chronos Policy 文献与数学核验纠偏**: `0.1–2.0 s`（16 对局部旋转）在 `10 ms` 已有 `36°` 相移（`rot_dist=0.2708`），可区分 `10 ms`；`>2.0 s` 呈准周期轨道（`[0.5, 30] s` 最大非对角余弦核 `0.669`，非 `1.0` 完全混叠），多尺度编码优势归入 H4 待实验验证。
+- **实际跑过的核心命令**:
+  - `git fetch marco` & `git checkout -B research/exp010-physical-time 4ac29ea`
+  - `.\.venv\Scripts\python.exe exp008/scripts/verify_release.py`（`PASS`）
+  - Python 核验 `exp009/SHA256SUMS.txt`（`0` mismatches，44/44 通过）与 `arch_scaling_main_results.json` / RoPE 相位核计算
+- **证据与设计文档位置**:
+  - [README.md](README.md) · [docs/OPEN_GEN_RESEARCH_ROADMAP.md](docs/OPEN_GEN_RESEARCH_ROADMAP.md) · [docs/EXP010_PHYSICAL_TIME.md](docs/EXP010_PHYSICAL_TIME.md) · [docs/EXP010_HYPOTHESIS_MATRIX.md](docs/EXP010_HYPOTHESIS_MATRIX.md) · [docs/EXP010_BENCHMARK_SPEC.md](docs/EXP010_BENCHMARK_SPEC.md) · [exp009/README.md](exp009/README.md)
+- **未完成项**:
+  - Stage 0 实现与门禁：新建 `exp010/` 最小可替换接口、`CF-0..CF-5` 反事实、`probes_v2`（零训练先用 Exp009 检查点裁决 H5 的 E1–E3）、修复版 `S1-v2/S2-v2` 与 `T1–T3` 解析孪生基准单测；
+  - Stage 1–4 实验执行（`2M` 快验 → `32.7M` 主力 iso-step & iso-FLOPs → 条件触发 `97.3M` 确认与单次开封 `exp010_sealed_v2`）。
+- **下一条可执行命令（进入 Stage 0 前复核基线与历史哈希完整性）**:
+  ```bash
+  git status -sb && python exp008/scripts/verify_release.py
+  ```
+
+---
+
 > **Exp009 评测范围更正**　请先读[复核与下一轮交接](exp009/README.md)。原离线总分只取前 256 个窗口，不能代表完整 512 场景。闭环另用 12 个 S1 场景。原报告与图表按历史记录保留。
 
 ## 2026-12-22 · Exp009 A6000 12h Scaling 归档（分支 `research/exp009-a6000-scaling`）
