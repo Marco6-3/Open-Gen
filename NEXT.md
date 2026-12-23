@@ -1,5 +1,40 @@
 # OpenGen-Lab 研究交接
 
+## 2026-12-23 · Exp010 Stage 0（0A+0B）纯 CPU 代码与门禁验收通过（分支 `research/exp010-physical-time`）
+
+[Stage 0 门禁证据](exp010/evidence/stage0_gate_report.json) · [门禁脚本](exp010/scripts/stage0_gate.py) · [Exp010 主方案](docs/EXP010_PHYSICAL_TIME.md) · [假说矩阵 H1–H7](docs/EXP010_HYPOTHESIS_MATRIX.md) · [Benchmark 规格](docs/EXP010_BENCHMARK_SPEC.md)
+
+- **阶段状态**: 已在 `exp010/` 完成 Stage 0（0A 评测/反事实/探针修复 + 0B 最小可替换组件与 Tier 1 解析孪生基准）全部纯 CPU 实现、门禁验收并同步至 GitHub `research/exp010-physical-time`；**未修改 `open_gen/gen_model.py`（Hypothesis v0）以及 `experiments/exp_001*..exp_007*`、`exp008/`、`exp009/` 任何历史文件**，且**未启动 GPU 训练**。
+- **区分设备检查 / 训练 / 任务评测**:
+  - **设备检查与代码门禁（纯 CPU）**:
+    - `exp010/tests` 全量单测 **`31 passed`**（`17.66s`，含严格因果律、`int64 ns` 7 格式化器、`CF-0..CF-5` Oracle 校准、`probes_v2` 嵌套 CV Ridge + 非线性 MLP、9 个解析孪生任务、`257` 与 `2048` 窗口零截断覆盖守卫、5 种时间编码器 × 2 种目标函数前/反向与 1000 s 时钟平移不变性、`OpenGenV0Adapter` 零改源码封装与参数/MACs 账本）；
+    - 代码检查 `.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp010` **`All checks passed!`**；
+    - 历史回归与归档完整度：`tests`（Exp007 遗留单测）**`28 passed`**、`exp008/scripts/verify_release.py` **`PASS`**、`exp009/SHA256SUMS.txt` **`44/44 ok, 0 bad`**、`git diff --stat -- open_gen/ experiments/ exp008/ exp009/` 为空。
+  - **训练**: **0 步 GPU 训练**（仅在单测 `test_tiny_cpu_smoke_chronos_rope_beats_index_pos_and_bayes_floor` 中执行 220 步微型 `tiny_debug` CPU 梯度流冒烟验证，确认 `rope_chronos` 打破贝叶斯时间盲下界而 `index_pos` 严格受限）。
+  - **任务评测**: **0 回合新 MuJoCo 闭环评测**；完成 Tier 1 全部 9 项解析孪生任务（`T1–T3` + `T_scale_fine/mid/ext`）Oracle 与 IndexPos 门禁校准，以及 `CF-0..CF-5` 正交性与 `probes_v2` 合成诊断验证，结果落盘至 [stage0_gate_report.json](exp010/evidence/stage0_gate_report.json)（`all_gates_passed: true`）。
+- **本轮新增模块（均位于 `exp010/`）**:
+  - 数据契约与 7 组因果格式化器：`exp010/contracts.py`（已预留 `Modality.GRIPPER` 与 `Modality.RGB`，兼容后续自研夹爪数据日志）、`exp010/formatters.py`（`A/B/C/D/D2/D2_mod/E` 与不变量真值目标）；
+  - 可替换时间编码与策略：`exp010/encoders.py`（`index_pos` / `add_time_fourier` / `rope_chronos` / `rope_chronos_full` / `rope_opengen_v0` / `rope_band_0p02_4s` + `analyze_rope_kernel`）、`exp010/policies.py`（`ChronosJointTimePolicy` 支持 `2.10M / 33.1M / 98.7M` 及 `flow_matching/clean_l1`，`OpenGenV0Adapter` 零改源码封装 `open_gen/gen_model.py` 并修复硬编码 `delta_s=0.04`）；
+  - 修复版反事实、探针与零截断评测：`exp010/eval/counterfactuals.py`（`CF-0..CF-5` + 自动不变量校验）、`exp010/eval/probes_v2.py`（按 episode 分组、嵌套 CV 岭回归 + 非线性 MLP 探针）、`exp010/eval/twins_analytic.py`（9 项严格可辨识解析孪生 + `OracleAnalyticPolicy`）、`exp010/eval/coverage_guard.py`（零 256 截断、按任务/分层/动作维分报与封存延迟硬校验）；
+  - 门禁与单测：`exp010/scripts/stage0_gate.py`、`exp010/tests/`（4 个测试文件，31 项测试）。
+- **实际跑过的核心命令**:
+  - `python -m pytest -v exp010/tests`（`31 passed`）
+  - `.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp010`（`All checks passed!`）
+  - `python exp010/scripts/stage0_gate.py`（`PASS` -> `exp010/evidence/stage0_gate_report.json`）
+  - `python -m pytest -q tests`（`28 passed`）
+  - `python exp008/scripts/verify_release.py`（`PASS`）与 `exp009/SHA256SUMS.txt` 校验（`44/44 ok, 0 bad`）
+- **证据位置**: [exp010/evidence/stage0_gate_report.json](exp010/evidence/stage0_gate_report.json)
+- **未完成项**:
+  1. **A6000 零训练复审 Exp009 既有检查点（H5 竞争解释 E1–E3）**：用 `exp010/eval/probes_v2.py` 与 `counterfactuals.py`、`coverage_guard.py` 复审 `exp009` 已有 `2.08M / 17.3M / 32.7M / 97.3M` 检查点（不训练，先零成本裁决 H5 并补全 512 场景全覆盖基线）；
+  2. **Stage 1（Tier 1 解析孪生 `2M` + `32.7M` 配对训练）**：验证 H1（四因素分解）、H2（Chronos 联合时间 DiT vs OpenGen-v0）、H4（RoPE 频带理论与实证）；
+  3. **Stage 2–4（Tier 2 修复版 `S1-v2/S2-v2` 3D MuJoCo 接触闭环 + 频率解耦对照 + 自研夹爪真实硬件日志接入）**。
+- **下一条可执行命令（复核 Stage 0 全绿并准备提交或对接 A6000 零训练复审）**:
+  ```powershell
+  python -m pytest -v exp010/tests; .\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp010; python exp010/scripts/stage0_gate.py
+  ```
+
+---
+
 ## 2026-12-23 · Exp010 研究设计、仓库审计与 GitHub 门面整理（分支 `research/exp010-physical-time`）
 
 [长期路线图](docs/OPEN_GEN_RESEARCH_ROADMAP.md) · [Exp010 主方案](docs/EXP010_PHYSICAL_TIME.md) · [可证伪假说矩阵 H1–H7](docs/EXP010_HYPOTHESIS_MATRIX.md) · [Benchmark 与探针规格](docs/EXP010_BENCHMARK_SPEC.md) · [仓库总览 README](README.md)

@@ -19,10 +19,10 @@
 
 ---
 
-## 二、当前主线 · 子课题 1（Exp010，设计已定稿）
+## 二、当前主线 · 子课题 1（Exp010，Stage 0 纯 CPU 门禁通过）
 
 > **When Does Physical Time Matter? Investigating Temporal Information in Asynchronous Robot Policies**
-> （分支：`research/exp010-physical-time`｜当前状态：完成仓库审计、文献核验与设计文档，尚未启动 GPU 训练）
+> （分支：`research/exp010-physical-time`｜当前状态：完成设计文档与 Stage 0 纯 CPU 最小可替换代码、正交反事实 `CF-0..CF-5`、`probes_v2`、9 项 Tier 1 解析孪生基准与零截断守卫，`31/31` 单测与门禁全绿，尚未启动 GPU 训练）
 
 - **核心问题**：首先严格拆解原生异步多速率输入的收益究竟来自 **① 更多数据包密度**、**② 最新观测包龄（含各模态独立包龄）**、**③ 真实历史采样间隔**，还是 **④ 查询动作执行时间信息**。
 - **关键设计**：
@@ -44,7 +44,7 @@
 | **Exp007** | `research/exp007-colab-results` | `007A` 3 项评分反例修复；`007B` L4 `20 vs 10+10` 比特一致断点恢复；`390,000` 步 2D 多速率接触时序对照 | 10 配对种子下原生时间戳 `C` 在 14/15 条件均值最优（35 ms 抖动 + 35% 丢包 `C-D = -0.487 N`）；**边界**：`240 ms` 延迟反超（`+0.793 N`），接入 0 ms 脊髓反射后 `C` 相对 `A/B` 优势反转 | [REPORT.md](REPORT.md) · [ARCHIVE.md](experiments/exp_007_timing/ARCHIVE.md) |
 | **Exp008** | `research/exp008-results` | `008A` L4 跨夹爪双零梯度诊断；Franka Panda 3D MuJoCo 资产与 `int64 ns` 四时钟数据（2,048 场景）；`10,920` 回合 3D 闭环 | 证实 `HypernetActionAdapter` 双零梯度死锁（未见 `-65°` 旋转完成率仍 `0%`，解析映射 `52.1%`）；3D 封存 5 种子上 `C` 在 4 组条件均排学习策略第一，但相对 `B/D` 未通过 Holm 校正，经典 PI 仍更好 | [exp008/REPORT_EXP008.md](exp008/REPORT_EXP008.md) · [exp008/COMPUTE.md](exp008/COMPUTE.md) |
 | **Exp009** | `research/exp009-a6000-scaling` | 单卡 RTX A6000 12h Scaling（`2.08M / 17.3M / 32.7M / 97.3M`），累计 `161,850` 优化步、`23,980` 3D 闭环回合、`16,384` 独立场景 + 100 Hz 反射融合与 Q4 探针 | `240 ms` 下 `C` 跨四规模优于 `B`；`32.7M` 200 Hz 下 `D` 反超 `C`（`-0.606 N`）；100 Hz 快环显著降过载，但同通道快速 PI（`1.48–2.00 N`）仍领先。**重要更正**：见 [exp009/README.md](exp009/README.md)（原离线总分因 `min(256, cache.n)` 截断仅覆前 64 个常规 S1 场景；闭环另采 12 场景；`97.3M` 单步延迟 `53.42 ms` 超出 20 Hz 周期） | [exp009/README.md](exp009/README.md) · [exp009/REPORT_EXP009.md](exp009/REPORT_EXP009.md) |
-| **Exp010** | `research/exp010-physical-time` *(当前默认)* | 仓库审计、*Chronos Policy* 核验、四因子拆解与时间必要配对基准设计 | 设计文档与 Stage 0 修复清单定稿，待开展 Stage 0 单元测试与零训练 Q4 探针复查 | [EXP010_PHYSICAL_TIME.md](docs/EXP010_PHYSICAL_TIME.md) · [EXP010_HYPOTHESIS_MATRIX.md](docs/EXP010_HYPOTHESIS_MATRIX.md) |
+| **Exp010** | `research/exp010-physical-time` *(当前默认)* | 仓库审计、*Chronos Policy* 核验、Stage 0 最小可替换框架（`ChronosJointTimePolicy` / `OpenGenV0Adapter`）、`CF-0..CF-5`、`probes_v2` 与 9 项 Tier 1 解析孪生基准 | **Stage 0 纯 CPU 门禁全绿**（`31/31` 单测、`ruff` 零警告、`stage0_gate_report.json` 通过，0 步 GPU 训练）；下一步在 A6000 零训练复审 Exp009 检查点（H5 E1–E3）并启动 Stage 1 | [EXP010_PHYSICAL_TIME.md](docs/EXP010_PHYSICAL_TIME.md) · [stage0_gate_report.json](exp010/evidence/stage0_gate_report.json) |
 
 ---
 
@@ -73,7 +73,8 @@ Open-Gen/
 ├── experiments/               # [只读] Exp001–007 实验证据、CSV 与 Astra 审阅
 ├── exp008/                    # [只读] Exp008 Franka Panda 3D MuJoCo 资产、L4 证据与门禁脚本
 ├── exp009/                    # [只读] Exp009 RTX A6000 Scaling 证据、图表与 README.md 复核
-├── tests/                     # 回归与防作弊单元测试
+├── exp010/                    # Exp010 物理时间可证伪研究框架（Stage 0 代码、单测与门禁证据）
+├── tests/                     # Exp007 回归与防作弊单元测试
 └── NEXT.md                    # 按时间顺序维护的跨轮研究交接
 ```
 
@@ -92,8 +93,12 @@ python exp008/scripts/verify_release.py
 # 2. 核验 Exp009 本地归档 SHA-256（44 项）
 python -c "import hashlib, pathlib; bad=[n for l in pathlib.Path('exp009/SHA256SUMS.txt').read_text().splitlines() if l.strip() for s,n in [l.split(maxsplit=1)] if hashlib.sha256(pathlib.Path(n).read_bytes()).hexdigest()!=s]; assert not bad, bad; print('PASS: 44/44 Exp009 SHA-256 verified')"
 
-# 3. 运行 Exp007 防作弊门禁与单元测试（需 PyTorch >= 2.1, pytest >= 8.0）
-python -m pytest -q
+# 3. 运行 Exp010 Stage 0 单元测试与纯 CPU 门禁（31 项单测 + Oracle/CF/探针校准）
+python -m pytest -v exp010/tests
+python exp010/scripts/stage0_gate.py
+
+# 4. 运行 Exp007 防作弊门禁与单元测试（需 PyTorch >= 2.1, pytest >= 8.0）
+python -m pytest -q tests
 python -B -X utf8 scripts/check_evidence.py --gate
 ```
 
