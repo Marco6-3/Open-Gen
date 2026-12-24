@@ -1,5 +1,35 @@
 # OpenGen-Lab 研究交接
 
+## 2026-12-24 20:15 · Exp011 全套 6-MVE（MVE-1 至 MVE-6 + MVE-1B）3 种子 192/192 单元完整收官（Colab 原有 A100 80GB）
+
+[Exp011 完整 6-MVE 总报告](exp011_mve/REPORT_EXP011_MVE.md) · [MVE-1](exp011_mve/evidence/summary_mve1.json) · [MVE-1B](exp011_mve/evidence/summary_mve1b.json) · [MVE-2](exp011_mve/evidence/summary_mve2.json) · [MVE-3](exp011_mve/evidence/summary_mve3.json) · [MVE-4](exp011_mve/evidence/summary_mve4.json) · [MVE-5](exp011_mve/evidence/summary_mve5.json) · [MVE-6](exp011_mve/evidence/summary_mve6.json)
+
+- **运行状态**: 全程通过 Colab MCP 复用用户浏览器原有 `NVIDIA A100-SXM4-80GB`（UUID `GPU-24983aec-bd5f-7369-1510-b1fc231238d8`，未新建/释放/切换运行时）并已挂载 20TB Google Drive（`/content/drive/MyDrive/OpenGen-Research/Exp011_MVE_A100`），完成 `OPEN_GEN_RESEARCH_REPORT.md` 第七章**全部 6 项 MVE + MVE-1B** 共 **192/192 配对单元**（3 种子 `s101/s202/s303`），**0 报错**，累计 GPU 运行 **3.91 小时**（Part 1 `2.53h` + Part 2 `1.38h`）；当前 A100 空闲（`0%` 利用率，`6 MiB` 显存，`31°C`）。历史 `open_gen/`、`experiments/exp_001*..exp_007*`、`exp008/`、`exp009/`、`exp010/` 零修改；完整代码、账本与报告均已双备份至本地 `exp011_mve/` 与 20TB 云盘 `H:\我的云端硬盘\OpenGen-Research\Exp011_MVE_A100\`。
+- **区分设备检查 / 训练 / 任务评测**:
+  - **设备检查与代码门禁**: 核验 `NVIDIA A100-SXM4-80GB (81,920 MiB)`、UUID、Drive 挂载成功；本地与 Colab `pytest -v exp011_mve/tests` `8 passed`、`ruff check --select F,I,E9 exp011_mve` 零警告；全部 16 个基线变体严格对齐 `2.00M ± 5%`、`FP32` 时间运算；Part 1 + Part 2 `smoke` 均 0 报错通过。
+  - **训练（192 个独立模型单元，原子 checkpoint + 断点续训 + 云盘实时同步）**: MVE-1 `24` + MVE-1B `3` + MVE-2 `21` + MVE-3 `18` + MVE-4 `60` + MVE-5 `18` + MVE-6 `48`。
+  - **任务评测**: 覆盖 8 大控制变量（频率 OOD、Hawkes 聚集、SID/CKA、99% 冗余与 `gradSNR`、乱序到达与负 $\Delta t$、抖动/量化、L1–L4 黑障 VPT、CT-ICL 与解析 RBF-GP + 参数探针 $R^2$、等墙钟 Two-Way ANOVA）。
+- **核心结论（完整 3 种子数据见 [REPORT_EXP011_MVE.md](exp011_mve/REPORT_EXP011_MVE.md)）**:
+  1. **MVE-1 & MVE-2（密度偏差与过采样）**: `MW-CTAttn` 50Hz OOD 最优（`0.0515`）且是**唯一**在 $\rho=50\%\to 99\%$ 实现**零退化（`-1.3%`）**的模型（`S5-VarDt` `+43.5%`、`mTAN` `+35.8%`、`EventGate` `+31.3%` 均崩溃）；强聚集 Hawkes 下纯 SSM 退化 `>3.1×`。
+  2. **MVE-3（乱序因果边界）**: 实证坐实流式 `S5-VarDt` 在乱序下崩溃（`DR_ooo30=4.15×`, `ooo50=1.160`），而置换不变注意力全员稳健（`DR=1.01–1.08`）。
+  3. **MVE-4（黑障自治推演反转）**: 连续选择性 SSM `Mamba-Dt` 在 L1/L2/L3/L4 全 4 级长黑障（H2.0）全面第一（L1 `0.0082` 领先纯注意力 `5.7×`，L3 混沌 `0.2126, VPT=3.94s`）；H7 `Hybrid-S5-Attn` 在 L2/L3 短跨度第一且 L2–L4 均胜过纯 `Trans-CTRoPE` 和 `S5-VarDt`。
+  4. **MVE-5（连续时间 ICL 机制分裂）**: 仅 `Mamba-Dt`（`0.4349`）在 OOD $\omega_0$ 击败解析 RBF-GP（`0.4814`），但注意力族在隐空间线性辨识 $\omega_0$ 的 $R^2$ 远高（`0.70–0.79` vs `0.27`）。
+  5. **MVE-6（架构 × H6 因子消融）**: 可并行 3 架构 ANOVA 中 $\eta^2_{\text{Train}}=0.5536$ 与 $\eta^2_{\text{Arch}}=0.4192$ 共同主导；`MW-CTAttn + T3 (SIRA)` 取得全场最优 `0.1971 ± 0.0032`。
+- **实际跑过的核心命令**:
+  - 本地门禁：`python -m pytest -v exp011_mve/tests`、`.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve`
+  - Colab A100：`exp011_mve.runner`（`smoke` → `fast` → `launch_3seed.py` 93/93）+ `exp011_mve.part2_runner`（`smoke` → `full` 99/99）
+  - 本地归档：`python exp011_mve/extract_results.py`、`python exp011_mve/extract_part2.py`
+- **证据位置**: [exp011_mve/REPORT_EXP011_MVE.md](exp011_mve/REPORT_EXP011_MVE.md) · `exp011_mve/evidence/`（全部 7 份汇总 JSON + `ledger.jsonl` + `ledger_part2.jsonl`）· 20TB Google Drive `H:\我的云端硬盘\OpenGen-Research\Exp011_MVE_A100\`
+- **未完成项（阶段 2 外部效度复核，待导师讨论定题后启动）**:
+  1. 公开真实不规则基准（PhysioNet-2012、USHCN、Irregular MuJoCo）+ 非序列二分图强基线 `GraFITi`；
+  2. 设计面向乱序+黑障+密度偏差的 **H7 升级版（局部测度加权注意力 + 选择性连续 `Mamba-Dt` 解耦架构）**。
+- **下一条可执行命令（复核 Exp011 全量单测、代码门禁与历史零改动）**:
+  ```powershell
+  python -m pytest -q exp011_mve/tests; .\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve; git diff --stat -- open_gen/ experiments/ exp008/ exp009/ exp010/
+  ```
+
+---
+
 ## 2026-12-24 10:35 · Exp010 Stage 0–2 完整收口归档（Exp009 零训练全量 512 复审 + H5 补测 + Stage 1 417 runs 已推送 GitHub）
 
 [Stage 0–2 正式报告](exp010/REPORT_EXP010_STAGE1.md) · [Exp009 零训练复审汇总](exp010/evidence/exp009_zero_train_reaudit_summary.json) · [H5 补测汇总](exp010/evidence/h5_probe_supplement_summary.json) · [Stage 1 解析孪生汇总](exp010/evidence/stage1_analytic_twins_summary.json) · [过夜状态表](exp010/evidence/pipeline_status.json)

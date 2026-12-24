@@ -1,0 +1,17 @@
+{
+  "exp": "MVE-1B",
+  "n_completed_units": 3,
+  "Hybrid-T2V-MW-CTAttn": {
+    "n_seeds": 3,
+    "nrmse_10hz_mean": 0.07439176711955597,
+    "nrmse_50hz_mean": 0.05586850855527183,
+    "nrmse_0p5hz_mean": 0.8605891172317035,
+    "nrmse_hawkes_085_mean": 0.19974246690084008,
+    "sid_5vs25_mean": 0.00991418935760661,
+    "nrmse_10hz_std": 0.006712827960205567,
+    "nrmse_50hz_std": 0.0013629809947030887,
+    "nrmse_0p5hz_std": 0.035337417804347446,
+    "nrmse_hawkes_085_std": 0.0062929643229323,
+    "sid_5vs25_std": 0.003290406143203803
+  }
+}
