@@ -1,0 +1,45 @@
+{
+  "pid": 50780,
+  "started_at": "2026-12-23T20:06:36+08:00",
+  "current_stage": "completed",
+  "stages": {
+    "stageA": {
+      "started_at": "2026-12-23T20:06:36+08:00",
+      "finished_at": "2026-12-23T20:06:54+08:00",
+      "wall_s": 18.1,
+      "rcs": {
+        "stageA_reaudit": 1
+      },
+      "status": "failed"
+    },
+    "stageB": {
+      "started_at": "2026-12-23T20:06:54+08:00",
+      "finished_at": "2026-12-23T22:07:55+08:00",
+      "wall_s": 7261.7,
+      "rcs": {
+        "phase1a_2m_shard0": 0,
+        "phase1a_2m_shard1": 0,
+        "merge_after_2m": 0
+      },
+      "status": "done"
+    },
+    "stageC": {
+      "started_at": "2026-12-23T22:07:55+08:00",
+      "finished_at": "2026-12-24T02:16:20+08:00",
+      "wall_s": 14904.2,
+      "rcs": {
+        "phase1b_32m_shard0": 0,
+        "phase1b_32m_shard1": 0,
+        "merge_after_32m": 0
+      },
+      "status": "done"
+    }
+  },
+  "config": {
+    "steps_2m": 1200,
+    "steps_32m": 1200,
+    "num_shards": 2
+  },
+  "finished_at": "2026-12-24T02:16:20+08:00",
+  "wall_total_s": 22184.0
+}

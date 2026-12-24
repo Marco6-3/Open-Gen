@@ -1,6 +1,6 @@
 # OpenGen-Lab · Open-Gen 可证伪具身基础模型架构研究
 
-[长期研究路线图](docs/OPEN_GEN_RESEARCH_ROADMAP.md) · [Exp010 主方案](docs/EXP010_PHYSICAL_TIME.md) · [假说矩阵 H1–H7](docs/EXP010_HYPOTHESIS_MATRIX.md) · [Benchmark 规格](docs/EXP010_BENCHMARK_SPEC.md) · [Exp009 复核](exp009/README.md) · [Exp008 报告](exp008/REPORT_EXP008.md) · [Exp007 报告](REPORT.md) · [最新交接](NEXT.md)
+[长期研究路线图](docs/OPEN_GEN_RESEARCH_ROADMAP.md) · [Exp010 Stage 0–2 实证报告](exp010/REPORT_EXP010_STAGE1.md) · [Exp010 主方案](docs/EXP010_PHYSICAL_TIME.md) · [假说矩阵 H1–H7](docs/EXP010_HYPOTHESIS_MATRIX.md) · [Benchmark 规格](docs/EXP010_BENCHMARK_SPEC.md) · [Exp009 复核](exp009/README.md) · [Exp008 报告](exp008/REPORT_EXP008.md) · [Exp007 报告](REPORT.md) · [最新交接](NEXT.md)
 
 ---
 
@@ -19,10 +19,10 @@
 
 ---
 
-## 二、当前主线 · 子课题 1（Exp010，Stage 0 纯 CPU 门禁通过）
+## 二、当前主线 · 子课题 1（Exp010，Stage 0–2 实证收口）
 
 > **When Does Physical Time Matter? Investigating Temporal Information in Asynchronous Robot Policies**
-> （分支：`research/exp010-physical-time`｜当前状态：完成设计文档与 Stage 0 纯 CPU 最小可替换代码、正交反事实 `CF-0..CF-5`、`probes_v2`、9 项 Tier 1 解析孪生基准与零截断守卫，`31/31` 单测与门禁全绿，尚未启动 GPU 训练）
+> （分支：`research/exp010-physical-time`｜当前状态：完成 Stage 0 纯 CPU 门禁、Exp009 全量 512 场景零训练复审与 H5 三重分离裁决，以及 Tier 1 全部 9 项解析孪生 `2M`/`32.7M` 417 runs 主实验，详见 [REPORT_EXP010_STAGE1.md](exp010/REPORT_EXP010_STAGE1.md)；Stage 3 3D MuJoCo 闭环暂缓待启）
 
 - **核心问题**：首先严格拆解原生异步多速率输入的收益究竟来自 **① 更多数据包密度**、**② 最新观测包龄（含各模态独立包龄）**、**③ 真实历史采样间隔**，还是 **④ 查询动作执行时间信息**。
 - **关键设计**：
@@ -44,7 +44,7 @@
 | **Exp007** | `research/exp007-colab-results` | `007A` 3 项评分反例修复；`007B` L4 `20 vs 10+10` 比特一致断点恢复；`390,000` 步 2D 多速率接触时序对照 | 10 配对种子下原生时间戳 `C` 在 14/15 条件均值最优（35 ms 抖动 + 35% 丢包 `C-D = -0.487 N`）；**边界**：`240 ms` 延迟反超（`+0.793 N`），接入 0 ms 脊髓反射后 `C` 相对 `A/B` 优势反转 | [REPORT.md](REPORT.md) · [ARCHIVE.md](experiments/exp_007_timing/ARCHIVE.md) |
 | **Exp008** | `research/exp008-results` | `008A` L4 跨夹爪双零梯度诊断；Franka Panda 3D MuJoCo 资产与 `int64 ns` 四时钟数据（2,048 场景）；`10,920` 回合 3D 闭环 | 证实 `HypernetActionAdapter` 双零梯度死锁（未见 `-65°` 旋转完成率仍 `0%`，解析映射 `52.1%`）；3D 封存 5 种子上 `C` 在 4 组条件均排学习策略第一，但相对 `B/D` 未通过 Holm 校正，经典 PI 仍更好 | [exp008/REPORT_EXP008.md](exp008/REPORT_EXP008.md) · [exp008/COMPUTE.md](exp008/COMPUTE.md) |
 | **Exp009** | `research/exp009-a6000-scaling` | 单卡 RTX A6000 12h Scaling（`2.08M / 17.3M / 32.7M / 97.3M`），累计 `161,850` 优化步、`23,980` 3D 闭环回合、`16,384` 独立场景 + 100 Hz 反射融合与 Q4 探针 | `240 ms` 下 `C` 跨四规模优于 `B`；`32.7M` 200 Hz 下 `D` 反超 `C`（`-0.606 N`）；100 Hz 快环显著降过载，但同通道快速 PI（`1.48–2.00 N`）仍领先。**重要更正**：见 [exp009/README.md](exp009/README.md)（原离线总分因 `min(256, cache.n)` 截断仅覆前 64 个常规 S1 场景；闭环另采 12 场景；`97.3M` 单步延迟 `53.42 ms` 超出 20 Hz 周期） | [exp009/README.md](exp009/README.md) · [exp009/REPORT_EXP009.md](exp009/REPORT_EXP009.md) |
-| **Exp010** | `research/exp010-physical-time` *(当前默认)* | 仓库审计、*Chronos Policy* 核验、Stage 0 最小可替换框架（`ChronosJointTimePolicy` / `OpenGenV0Adapter`）、`CF-0..CF-5`、`probes_v2` 与 9 项 Tier 1 解析孪生基准 | **Stage 0 纯 CPU 门禁全绿**（`31/31` 单测、`ruff` 零警告、`stage0_gate_report.json` 通过，0 步 GPU 训练）；下一步在 A6000 零训练复审 Exp009 检查点（H5 E1–E3）并启动 Stage 1 | [EXP010_PHYSICAL_TIME.md](docs/EXP010_PHYSICAL_TIME.md) · [stage0_gate_report.json](exp010/evidence/stage0_gate_report.json) |
+| **Exp010** | `research/exp010-physical-time` *(当前默认)* | Stage 0 可替换框架 + Exp009 全量 512 场景零训练复审（172 检查点）+ H5 补测 + Tier 1 9 项解析孪生 `2M/32.7M` 417 runs（`523,600` A6000 步） | **Stage 0–2 全部收口**：① H1 9/9 任务 $p_{\text{holm}}<0.0001$（`0.02–0.16x` vs `index_pos` `1.07–1.15x`）；② H2 证伪 `OpenGen-v0` 主干读出瓶颈（`T3a` `0.08x` vs `2.48x`，`T3b` `CF-5b=0.0000`）；③ H4 证实 Chronos `0.1–2.0 s` RoPE 在 `5–25 ms (100%)` 与 `1–5 s (98%)` 均有效且与宽频带无显著差；④ H5 证伪大模型固有时间坍缩（时间必要任务 `32.7M` 探针 `0.98–1.00`，Exp009 Q4 源于 40 ms 冗余捷径×短预算） | [REPORT_EXP010_STAGE1.md](exp010/REPORT_EXP010_STAGE1.md) · [EXP010_PHYSICAL_TIME.md](docs/EXP010_PHYSICAL_TIME.md) |
 
 ---
 

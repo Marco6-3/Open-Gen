@@ -1,5 +1,35 @@
 # OpenGen-Lab 研究交接
 
+## 2026-12-24 10:35 · Exp010 Stage 0–2 完整收口归档（Exp009 零训练全量 512 复审 + H5 补测 + Stage 1 417 runs 已推送 GitHub）
+
+[Stage 0–2 正式报告](exp010/REPORT_EXP010_STAGE1.md) · [Exp009 零训练复审汇总](exp010/evidence/exp009_zero_train_reaudit_summary.json) · [H5 补测汇总](exp010/evidence/h5_probe_supplement_summary.json) · [Stage 1 解析孪生汇总](exp010/evidence/stage1_analytic_twins_summary.json) · [过夜状态表](exp010/evidence/pipeline_status.json)
+
+- **运行状态**: Exp010 Stage 0、Exp009 零训练全量 512 复审、H5 恒定 40 ms 补测（Part A）与对齐 Stage 2 探针动力学（Part B）、Stage 1 Tier 1 全部 9 项解析孪生（`2M` + `32.7M` 417 runs）已**全部收口并归档推送至 GitHub `research/exp010-physical-time`**。实验室 RTX A6000 残留训练进程已清零（`47,112 MiB` 空闲、`1%` 利用率、`67°C`）；**未使用任何 Colab GPU**；`open_gen/gen_model.py`、`experiments/exp_001*..exp_007*`、`exp008/`、`exp009/` 与远端 `C:\opengen_exp009` 保持零修改。**按用户指示，暂不启动 Stage 3（3D MuJoCo 接触闭环）。**
+- **区分设备检查 / 训练 / 任务评测**:
+  - **设备检查**: 远端与本地 `pytest -q exp010/tests` `31 passed`、`ruff check --select F,I,E9 exp010` 零警告、`exp008/scripts/verify_release.py` `PASS`、`exp009/SHA256SUMS.txt` `44/44 ok`；A6000 结项清零核验通过。
+  - **训练（累计 `523,600` GPU 优化步）**: 预热探测 `2,400` 步 + Stage B `phase1a_2m`（`162 × 1,200 = 194,400` 步）+ Stage C `phase1b_32m`（`255 × 1,200 = 306,000` 步）+ H5 补测 Part B 对齐动力学（`24` runs = `20,800` 步）；**Exp009 全量 512 复审（Stage A）与恒定 40 ms 补测（Part A）均严格 0 步训练**。
+  - **任务评测**:
+    - **Stage A（`172/172` 检查点）**：原生 `int64 ns` 全量 `2,048` 窗口（512 唯一场景 × 6 分层，零截断，S1+S2 分维）+ 60 核心检查点 `probes_v2` & `CF-0..CF-5`；
+    - **H5 Part A（`36` 核心检查点）**：严格限定 `nominal_async`（384 窗 / 96 场景，恒定 `40.00 ms` 延迟，纯抖动包龄 `68.3 ± 14.0 ms`）；
+    - **Stage B/C（`417/417` runs）+ Part B（`24` 对齐 runs）**：未见 `256` 对（`512` 样本）配对孪生验证集 + `CF-0..CF-5` + 对齐版 `probes_v2`。
+- **核心结论（完整表格与 95% $t$-CI 见 [REPORT_EXP010_STAGE1.md](exp010/REPORT_EXP010_STAGE1.md)）**:
+  1. **Exp009 全量 512 复审**：`nominal_async (40 ms)` 上 `C` 与 `D` 打平（$p \ge 0.27$），原生时间戳优势集中于 **`high_delay_240ms`** 与 **`stiff_lowfric_extrap (48–258 ms)`**（`medium`/`xl_15m`/`xxl_100m` 均显著胜出，`xl_15m` 甚至 `5/5` 击败 `3×` 步数 `B_iso`）；此前隐形的 S2（96 场景 4 维）在 `xxl_100m` 误差暴涨至 `0.548–0.622`（`xl_30m` 仅 `0.274–0.318`），坐实短预算欠训练。
+  2. **H5（Exp009 Q4）三重分离裁决**：① 证伪“大模型固有时间戳坍缩”——时间必要孪生上 `32.7M` 稳定保持 `R² = 0.979–1.000`（`index_pos ≈ 0`），且 Exp009 `CF-1 (C→D)` 功能敏感度在 `32.7M` 达最高峰（`0.0490`）；② 恒定 40 ms 单分层内 `C` 纯抖动包龄确随规模衰减（`0.542 → 0.431 → 0.050 → 0.005`，`PCA-64` 与 `MLP` 均复现），但同模型 `max_force_n` 保持 `0.835–0.925`、`B` 保持 `0.433–0.484`，归因于**任务冗余捷径（E4）× 114-token 短预算（E3）**；③ 意外查出 `32.7M OpenGen-v0` 主干探针已达 `0.979–0.999` 但动作却失败（`1.10–2.66x`），坐实其**主干→动作专家读出瓶颈**。
+  3. **H1 / H2 / H4（`xl_30m, n = 5`）**：H1 9/9 任务 $p_{\text{holm}} < 0.0001$（`0.02–0.16x / 97–100%` vs `index_pos` `1.07–1.15x / 0%`）；H2 主干隔离 `rope_v0band_fm` 9/9 任务 `5/5` 完胜 `opengen_v0_fm`（`T3a` `0.08x` vs `2.48x`, $p_{\text{holm}}=0.0004$；`T3b` `0.13x` vs `1.28x`, $p_{\text{holm}}<0.0001$, `CF-5b=0.0000`），而 `clean_l1` vs `flow_matching` 无显著差（$p_{\text{holm}} \ge 0.34$）；H4 证实 Chronos `0.1–2.0 s`（50% 旋转）在 `5–25 ms` 达 `0.10x/100%`、在 `1.26–5.04 s` 仍达 `0.16x/98%`，与 `0.01–60 s` / `0.02–4.0 s` 无显著差（$p_{\text{holm}} = 0.25\text{–}1.00$）。
+- **实际跑过的核心命令**:
+  - 远端 A6000：`reaudit_exp009_checkpoints.py --resume`、`a6000_overnight_pipeline.py --steps-2m 1200 --steps-32m 1200 --num-shards 2`、`run_h5_probe_supplement.py`
+  - 本地验收：`python -m pytest -q exp010/tests`、`.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp010`、`python exp008/scripts/verify_release.py`、`exp009/SHA256SUMS.txt` 校验
+- **证据位置**: [exp010/REPORT_EXP010_STAGE1.md](exp010/REPORT_EXP010_STAGE1.md) · `exp010/evidence/`（`stage0_gate_report.json`、`exp009_zero_train_reaudit_summary.json`、`reaudit_per_ckpt.jsonl`、`h5_probe_supplement_summary.json`、`stage1_analytic_twins_summary.json`、`stage1_runs_s0/1.jsonl`、`pipeline_status.json`）
+- **未完成项（待用户下达指令后开启）**:
+  1. **Exp010 Stage 3（Tier 2 修复版 `S1-v2/S2-v2` 3D MuJoCo 接触闭环 + 三频率解耦对照 + `ChronosJointTimePolicy` vs `OpenGen-v0` vs 同通道经典控制）**；
+  2. **自研夹爪真机数据接入**：待新夹爪就绪后按 `exp010/contracts.py` 的 `SensorEvent`（`FORCE / PROPRIO / GRIPPER / RGB` + `int64 ns`）直接采集并验证。
+- **下一条可执行命令（开启 Stage 3 前核对基线与历史完整性）**:
+  ```powershell
+  python -m pytest -q exp010/tests; .\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp010; python exp008/scripts/verify_release.py
+  ```
+
+---
+
 ## 2026-12-23 · Exp010 Stage 0（0A+0B）纯 CPU 代码与门禁验收通过（分支 `research/exp010-physical-time`）
 
 [Stage 0 门禁证据](exp010/evidence/stage0_gate_report.json) · [门禁脚本](exp010/scripts/stage0_gate.py) · [Exp010 主方案](docs/EXP010_PHYSICAL_TIME.md) · [假说矩阵 H1–H7](docs/EXP010_HYPOTHESIS_MATRIX.md) · [Benchmark 规格](docs/EXP010_BENCHMARK_SPEC.md)

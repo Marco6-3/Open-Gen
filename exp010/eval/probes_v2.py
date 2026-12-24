@@ -188,13 +188,15 @@ def nonlinear_mlp_probe(
     lr: float = 3e-3,
     weight_decay: float = 1e-2,
     seed: int = 202610,
+    device: str | torch.device = "cpu",
 ) -> dict[str, Any]:
-    """Episode-grouped 2-layer nonlinear MLP probe (tests competing explanation E3)."""
+    """Episode-grouped 2-layer nonlinear MLP probe (tests competing explanation E2/E3)."""
     X = np.asarray(X, dtype=np.float32)
     y = np.asarray(y, dtype=np.float32)
     if float(np.std(y)) < 1e-8:
         return {"r2": 0.0, "fold_r2_mean": 0.0, "fold_r2_std": 0.0}
 
+    dev = torch.device(device)
     folds = make_episode_grouped_folds(episode_ids, n_folds=n_folds, seed=seed)
     preds = np.zeros_like(y, dtype=np.float64)
     fold_r2s: list[float] = []
@@ -215,11 +217,11 @@ def nonlinear_mlp_probe(
         ym = float(y[fit_idx].mean())
         ys = max(float(y[fit_idx].std()), 1e-6)
 
-        x_fit = torch.from_numpy((X[fit_idx] - xm) / xs)
-        y_fit = torch.from_numpy(((y[fit_idx] - ym) / ys)[:, None])
-        x_es = torch.from_numpy((X[es_idx] - xm) / xs)
-        y_es = torch.from_numpy(((y[es_idx] - ym) / ys)[:, None])
-        x_va = torch.from_numpy((X[va_idx] - xm) / xs)
+        x_fit = torch.from_numpy((X[fit_idx] - xm) / xs).to(dev)
+        y_fit = torch.from_numpy(((y[fit_idx] - ym) / ys)[:, None]).to(dev)
+        x_es = torch.from_numpy((X[es_idx] - xm) / xs).to(dev)
+        y_es = torch.from_numpy(((y[es_idx] - ym) / ys)[:, None]).to(dev)
+        x_va = torch.from_numpy((X[va_idx] - xm) / xs).to(dev)
 
         torch.manual_seed(seed + fi)
         net = nn.Sequential(
@@ -227,7 +229,7 @@ def nonlinear_mlp_probe(
             nn.SiLU(),
             nn.Dropout(0.1),
             nn.Linear(hidden_dim, 1),
-        )
+        ).to(dev)
         opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=weight_decay)
         best_es = float("inf")
         best_state = {k: v.detach().clone() for k, v in net.state_dict().items()}
@@ -254,7 +256,7 @@ def nonlinear_mlp_probe(
         net.load_state_dict(best_state)
         net.eval()
         with torch.no_grad():
-            fold_pred = (net(x_va).squeeze(-1).numpy() * ys + ym).astype(np.float64)
+            fold_pred = (net(x_va).squeeze(-1).detach().cpu().numpy() * ys + ym).astype(np.float64)
         preds[va_idx] = fold_pred
         fold_r2s.append(round(_r2_score(y[va_idx].astype(np.float64), fold_pred), 4))
 
@@ -275,6 +277,7 @@ def run_probes_v2_suite(
     include_mlp: bool = True,
     mlp_epochs: int = 80,
     seed: int = 202610,
+    device: str | torch.device = "cpu",
 ) -> dict[str, Any]:
     """Run L1 (Nested Ridge), L2 (PCA-matched Ridge), and NL1 (MLP) probes across layers."""
     results: dict[str, Any] = {
@@ -297,7 +300,13 @@ def run_probes_v2_suite(
             }
             if include_mlp:
                 entry["mlp_nonlinear"] = nonlinear_mlp_probe(
-                    X, y, episode_ids, n_folds=n_folds, max_epochs=mlp_epochs, seed=seed
+                    X,
+                    y,
+                    episode_ids,
+                    n_folds=n_folds,
+                    max_epochs=mlp_epochs,
+                    seed=seed,
+                    device=device,
                 )
             layer_out["targets"][tname] = entry
         results["layers"][lname] = layer_out
