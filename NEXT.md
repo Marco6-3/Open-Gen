@@ -1,28 +1,51 @@
 # OpenGen-Lab 研究交接
 
+## 2026-12-24 · 下一步先做 Exp011B（计划，尚未运行）
+
+**优先回答两个问题。** 相同观测仅改变到达顺序，流式模型会损失多少精度？在双视图监督完全相同时，SIRA 对齐损失还能带来多少收益？先用约 2M 参数复核，再决定是否扩大模型。
+
+基线为 [Exp011 提交 9890a45](https://github.com/Marco6-3/Open-Gen/commit/9890a45ea1642663653da1f38575fe298d32bf02) 的 192 个已完成单元。保留原始报告与账本，新增代码、测试和结果放入 `exp011b/`。以下解释优先于历史报告中的机制推断。
+
+### Exp011B · 按顺序执行
+
+1. **先做 CPU 测试与账本复核。** 运行下方 Exp011 回归命令。按架构和策略汇总 [MVE-6 账本](exp011_mve/evidence/ledger.jsonl) 的实际秒数、训练步数与停止原因（无法确定时标为未知）。原实验有 120 秒预算和 60 轮上限，部分单元在 4,500 步提前结束。分别报告固定步数与固定时间预算结果，记录处理的视图数和吞吐量。
+2. **MVE-3 分离乱序与缺失。** [生成器](exp011_mve/part2_datasets.py) 中的 `p_ooo` 控制延迟分布，原 `4.15×` 是组合扰动下的退化。对同一轨迹、同一查询时刻，严格保留已到达事件，禁止为补足数量引入未来事件。对同一可见集合分别按采样时刻和到达时刻回放，前者仅作离线参照。另用完整有序流与可见有序流估计缺失影响。记录各源可见率、延迟分位数、到达序中采样时间回退的相邻事件对占比。单测覆盖空流、单事件、零乱序和可见集合一致性。
+3. **MVE-6 拆分双视图与对齐损失。** 在 [训练器](exp011_mve/runner.py) 的 T2 与 T3 之间加入 T3a（双视图预测、对齐权重 0），原 T3 记为 T3b（同样双视图、权重 0.25）。固定初始化、成对样本、批次顺序和训练步数。先测 MW-CTAttn、Trans-CTRoPE，再用 S5-VarDt 对照。T2→T3a 衡量双视图训练变化，T3a→T3b 才估计对齐损失的增益。
+4. **MVE-5 独立验证探针。** 将 [岭回归探针](exp011_mve/part2_runner.py) 按轨迹分成训练、验证和测试集。仅用训练集拟合标准化参数，在验证集选正则强度，锁定后评估测试集。分别报告 ID、OOD 的频率 R² 和预测 NRMSE。线性可读性不能证明模型使用了该参数。
+
+**交付与判断。** 优先复用可核验的权重或隐藏表征，缺失时仅重训对应单元。沿用 101、202、303 三个种子，记录配置、代码版本、逐种子配对差值及均值和标准差。若效应方向不一致，标为未决并报告反例。若纯乱序效应消失，优先研究观测缺失。若 T3b 未稳定优于 T3a，保留双视图基线，暂不把 SIRA 设为默认项。
+
+### 后续路线（按复核结果调整）
+
+| 阶段 | 核心对照与推进条件 |
+|---|---|
+| Exp012 | 在约 2M 参数下比较 MW-CTAttn、Mamba-Dt、现有 Hybrid-S5-Attn 和候选局部测度加权注意力 + Mamba-Dt。联合测试密度、乱序和无观测外推，记录推理延迟。混合模型若无稳定收益，保留单模型。 |
+| Exp013 | 与导师确认任务后，优先在不规则采样 MuJoCo 上复核，按任务适配 GraFITi。可选 USHCN、PhysioNet-2012。冻结数据划分与主指标后再评估。 |
+| Exp014 | 外部基准复现关键收益后，按 2M → 10M → 30M → 100M 逐级比较精度、吞吐和显存。收益停滞时暂停扩展。 |
+| Exp015 | 接入机器人视觉、本体和触觉流，分别记录采样、到达和动作执行时刻，比较闭环成功率与控制延迟。 |
+
+---
+
 ## 2026-12-24 20:15 · Exp011 全套 6-MVE（MVE-1 至 MVE-6 + MVE-1B）3 种子 192/192 单元完整收官（Colab 原有 A100 80GB）
 
 [Exp011 完整 6-MVE 总报告](exp011_mve/REPORT_EXP011_MVE.md) · [MVE-1](exp011_mve/evidence/summary_mve1.json) · [MVE-1B](exp011_mve/evidence/summary_mve1b.json) · [MVE-2](exp011_mve/evidence/summary_mve2.json) · [MVE-3](exp011_mve/evidence/summary_mve3.json) · [MVE-4](exp011_mve/evidence/summary_mve4.json) · [MVE-5](exp011_mve/evidence/summary_mve5.json) · [MVE-6](exp011_mve/evidence/summary_mve6.json)
 
-- **运行状态**: 全程通过 Colab MCP 复用用户浏览器原有 `NVIDIA A100-SXM4-80GB`（UUID `GPU-24983aec-bd5f-7369-1510-b1fc231238d8`，未新建/释放/切换运行时）并已挂载 20TB Google Drive（`/content/drive/MyDrive/OpenGen-Research/Exp011_MVE_A100`），完成 `OPEN_GEN_RESEARCH_REPORT.md` 第七章**全部 6 项 MVE + MVE-1B** 共 **192/192 配对单元**（3 种子 `s101/s202/s303`），**0 报错**，累计 GPU 运行 **3.91 小时**（Part 1 `2.53h` + Part 2 `1.38h`）；当前 A100 空闲（`0%` 利用率，`6 MiB` 显存，`31°C`）。历史 `open_gen/`、`experiments/exp_001*..exp_007*`、`exp008/`、`exp009/`、`exp010/` 零修改；完整代码、账本与报告均已双备份至本地 `exp011_mve/` 与 20TB 云盘 `H:\我的云端硬盘\OpenGen-Research\Exp011_MVE_A100\`。
+- **运行状态**: 全程通过 Colab MCP 复用用户浏览器原有 `NVIDIA A100-SXM4-80GB`（UUID `GPU-24983aec-bd5f-7369-1510-b1fc231238d8`，未新建/释放/切换运行时）并已挂载 20TB Google Drive（`/content/drive/MyDrive/OpenGen-Research/Exp011_MVE_A100`），完成 `OPEN_GEN_RESEARCH_REPORT.md` 第七章**全部 6 项 MVE + MVE-1B** 共 **192/192 配对单元**（3 种子 `s101/s202/s303`），**0 报错**，累计 GPU 运行 **3.91 小时**（Part 1 `2.53h` + Part 2 `1.38h`）；记录时 A100 空闲（`0%` 利用率，`6 MiB` 显存，`31°C`）。历史 `open_gen/`、`experiments/exp_001*..exp_007*`、`exp008/`、`exp009/`、`exp010/` 零修改；完整代码、账本与报告均已双备份至本地 `exp011_mve/` 与 20TB 云盘 `H:\我的云端硬盘\OpenGen-Research\Exp011_MVE_A100\`。
 - **区分设备检查 / 训练 / 任务评测**:
   - **设备检查与代码门禁**: 核验 `NVIDIA A100-SXM4-80GB (81,920 MiB)`、UUID、Drive 挂载成功；本地与 Colab `pytest -v exp011_mve/tests` `8 passed`、`ruff check --select F,I,E9 exp011_mve` 零警告；全部 16 个基线变体严格对齐 `2.00M ± 5%`、`FP32` 时间运算；Part 1 + Part 2 `smoke` 均 0 报错通过。
   - **训练（192 个独立模型单元，原子 checkpoint + 断点续训 + 云盘实时同步）**: MVE-1 `24` + MVE-1B `3` + MVE-2 `21` + MVE-3 `18` + MVE-4 `60` + MVE-5 `18` + MVE-6 `48`。
-  - **任务评测**: 覆盖 8 大控制变量（频率 OOD、Hawkes 聚集、SID/CKA、99% 冗余与 `gradSNR`、乱序到达与负 $\Delta t$、抖动/量化、L1–L4 黑障 VPT、CT-ICL 与解析 RBF-GP + 参数探针 $R^2$、等墙钟 Two-Way ANOVA）。
+  - **任务评测**: 覆盖 8 大控制变量（频率 OOD、Hawkes 聚集、SID/CKA、99% 冗余与 `gradSNR`、乱序到达与负 $\Delta t$、抖动/量化、L1–L4 黑障 VPT、CT-ICL 与解析 RBF-GP + 参数探针 $R^2$、限时训练 Two-Way ANOVA）。
 - **核心结论（完整 3 种子数据见 [REPORT_EXP011_MVE.md](exp011_mve/REPORT_EXP011_MVE.md)）**:
   1. **MVE-1 & MVE-2（密度偏差与过采样）**: `MW-CTAttn` 50Hz OOD 最优（`0.0515`）且是**唯一**在 $\rho=50\%\to 99\%$ 实现**零退化（`-1.3%`）**的模型（`S5-VarDt` `+43.5%`、`mTAN` `+35.8%`、`EventGate` `+31.3%` 均崩溃）；强聚集 Hawkes 下纯 SSM 退化 `>3.1×`。
-  2. **MVE-3（乱序因果边界）**: 实证坐实流式 `S5-VarDt` 在乱序下崩溃（`DR_ooo30=4.15×`, `ooo50=1.160`），而置换不变注意力全员稳健（`DR=1.01–1.08`）。
+  2. **MVE-3（乱序因果边界）**: 流式 `S5-VarDt` 在延迟、乱序与可见性共同变化时误差上升（`DR_ooo30=4.15×`, `ooo50=1.160`），而置换不变注意力全员稳健（`DR=1.01–1.08`）。
   3. **MVE-4（黑障自治推演反转）**: 连续选择性 SSM `Mamba-Dt` 在 L1/L2/L3/L4 全 4 级长黑障（H2.0）全面第一（L1 `0.0082` 领先纯注意力 `5.7×`，L3 混沌 `0.2126, VPT=3.94s`）；H7 `Hybrid-S5-Attn` 在 L2/L3 短跨度第一且 L2–L4 均胜过纯 `Trans-CTRoPE` 和 `S5-VarDt`。
-  4. **MVE-5（连续时间 ICL 机制分裂）**: 仅 `Mamba-Dt`（`0.4349`）在 OOD $\omega_0$ 击败解析 RBF-GP（`0.4814`），但注意力族在隐空间线性辨识 $\omega_0$ 的 $R^2$ 远高（`0.70–0.79` vs `0.27`）。
+  4. **MVE-5（连续时间 ICL 探针结果）**: 仅 `Mamba-Dt`（`0.4349`）在 OOD $\omega_0$ 击败解析 RBF-GP（`0.4814`），但注意力族在隐空间线性辨识 $\omega_0$ 的 $R^2$ 远高（`0.70–0.79` vs `0.27`）。
   5. **MVE-6（架构 × H6 因子消融）**: 可并行 3 架构 ANOVA 中 $\eta^2_{\text{Train}}=0.5536$ 与 $\eta^2_{\text{Arch}}=0.4192$ 共同主导；`MW-CTAttn + T3 (SIRA)` 取得全场最优 `0.1971 ± 0.0032`。
 - **实际跑过的核心命令**:
   - 本地门禁：`python -m pytest -v exp011_mve/tests`、`.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve`
   - Colab A100：`exp011_mve.runner`（`smoke` → `fast` → `launch_3seed.py` 93/93）+ `exp011_mve.part2_runner`（`smoke` → `full` 99/99）
   - 本地归档：`python exp011_mve/extract_results.py`、`python exp011_mve/extract_part2.py`
 - **证据位置**: [exp011_mve/REPORT_EXP011_MVE.md](exp011_mve/REPORT_EXP011_MVE.md) · `exp011_mve/evidence/`（全部 7 份汇总 JSON + `ledger.jsonl` + `ledger_part2.jsonl`）· 20TB Google Drive `H:\我的云端硬盘\OpenGen-Research\Exp011_MVE_A100\`
-- **未完成项（阶段 2 外部效度复核，待导师讨论定题后启动）**:
-  1. 公开真实不规则基准（PhysioNet-2012、USHCN、Irregular MuJoCo）+ 非序列二分图强基线 `GraFITi`；
-  2. 设计面向乱序+黑障+密度偏差的 **H7 升级版（局部测度加权注意力 + 选择性连续 `Mamba-Dt` 解耦架构）**。
 - **下一条可执行命令（复核 Exp011 全量单测、代码门禁与历史零改动）**:
   ```powershell
   python -m pytest -q exp011_mve/tests; .\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve; git diff --stat -- open_gen/ experiments/ exp008/ exp009/ exp010/
