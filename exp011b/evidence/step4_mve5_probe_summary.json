@@ -1,0 +1,970 @@
+{
+  "exp": "Exp011B_Step4_MVE5_Locked_Probe",
+  "git_commit": "52fdaf46ae221c44460e6b7329e7534ed55bac56",
+  "causal_caveat": "Linear decodability (probe R^2) measures only whether omega0 is linearly recoverable from pooled hidden states; it does NOT prove causal usage of omega0 by the prediction decoder.",
+  "n_completed_units": 18,
+  "gp_baselines": {
+    "gp_id_k16": 0.6340493460127028,
+    "gp_id_k32": 0.5120809939520081,
+    "gp_id_k64": 0.44474192050125955,
+    "gp_ood_k16": 0.6390619756950714,
+    "gp_ood_k32": 0.5427481693811473,
+    "gp_ood_k64": 0.481353987996356
+  },
+  "by_model": {
+    "Hybrid-S5-Attn": {
+      "n_seeds": 3,
+      "n_params": 1914788,
+      "by_k": {
+        "k16": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.21196296677747692,
+            0.2196012370280785,
+            0.21670176038567718
+          ],
+          "id_pred_nrmse_mean": 0.21608865473041083,
+          "id_pred_nrmse_std": 0.0031483029305427283,
+          "ood_pred_nrmse_per_seed": [
+            1.5036536129634472,
+            1.3123257286088876,
+            1.4756711784598615
+          ],
+          "ood_pred_nrmse_mean": 1.4305501733440655,
+          "ood_pred_nrmse_std": 0.08437424038134192,
+          "id_probe_r2_omega0_per_seed": [
+            0.3086618252040946,
+            0.3348346065394917,
+            0.3087281795100527
+          ],
+          "id_probe_r2_omega0_mean": 0.317408203751213,
+          "id_probe_r2_omega0_std": 0.012322357359098023,
+          "id_probe_r2_all_mean": 0.15041235209083226,
+          "ood_probe_r2_omega0_per_seed": [
+            0.2607113316894675,
+            0.26744768956208775,
+            0.3261211069401946
+          ],
+          "ood_probe_r2_omega0_mean": 0.28476004273058325,
+          "ood_probe_r2_omega0_std": 0.029375702587463852,
+          "ood_probe_r2_all_mean": 0.0865428657274525,
+          "id_within384_probe_r2_omega0_mean": 0.2877892125127487,
+          "ood_within384_probe_r2_omega0_mean": -0.04767141040610475,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -25.807983007423555,
+          "id_to_ood_linear_transfer_r2_omega0_std": 1.2586478757420467,
+          "selected_alphas_id_omega0": [
+            100.0,
+            30.0,
+            30.0
+          ],
+          "selected_alphas_ood_omega0": [
+            1.0,
+            10.0,
+            1.0
+          ]
+        },
+        "k32": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.1106373259049615,
+            0.11834554426082798,
+            0.10351542450847058
+          ],
+          "id_pred_nrmse_mean": 0.11083276489142002,
+          "id_pred_nrmse_std": 0.006055948054895354,
+          "ood_pred_nrmse_per_seed": [
+            1.4282725201344564,
+            1.193365419784355,
+            1.3268922359632613
+          ],
+          "ood_pred_nrmse_mean": 1.3161767252940242,
+          "ood_pred_nrmse_std": 0.09619928300287219,
+          "id_probe_r2_omega0_per_seed": [
+            0.3799116133674786,
+            0.3664523843146996,
+            0.35678648424150206
+          ],
+          "id_probe_r2_omega0_mean": 0.36771682730789346,
+          "id_probe_r2_omega0_std": 0.009483037886512587,
+          "id_probe_r2_all_mean": 0.1743817742294488,
+          "ood_probe_r2_omega0_per_seed": [
+            0.6583091042290765,
+            0.6473367862434583,
+            0.716413128691442
+          ],
+          "ood_probe_r2_omega0_mean": 0.6740196730546589,
+          "ood_probe_r2_omega0_std": 0.030309533715926224,
+          "ood_probe_r2_all_mean": 0.20835077692222945,
+          "id_within384_probe_r2_omega0_mean": 0.3209097547095841,
+          "ood_within384_probe_r2_omega0_mean": 0.5526383090238666,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -28.958414380367078,
+          "id_to_ood_linear_transfer_r2_omega0_std": 4.821114491425263,
+          "selected_alphas_id_omega0": [
+            300.0,
+            30.0,
+            1.0
+          ],
+          "selected_alphas_ood_omega0": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "k64": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.08420262075083607,
+            0.08985969397584838,
+            0.07596948519756719
+          ],
+          "id_pred_nrmse_mean": 0.08334393330808387,
+          "id_pred_nrmse_std": 0.005703068359477799,
+          "ood_pred_nrmse_per_seed": [
+            1.3132519003272252,
+            1.100737205824872,
+            1.2217147287966001
+          ],
+          "ood_pred_nrmse_mean": 1.2119012783162324,
+          "ood_pred_nrmse_std": 0.08703582290300589,
+          "id_probe_r2_omega0_per_seed": [
+            0.4394909154696083,
+            0.4699039988818208,
+            0.41350873246390296
+          ],
+          "id_probe_r2_omega0_mean": 0.44096788227177736,
+          "id_probe_r2_omega0_std": 0.023046946172078333,
+          "id_probe_r2_all_mean": 0.1979261741819056,
+          "ood_probe_r2_omega0_per_seed": [
+            0.7953234497143535,
+            0.7947179510242011,
+            0.8227307963855393
+          ],
+          "ood_probe_r2_omega0_mean": 0.8042573990413646,
+          "ood_probe_r2_omega0_std": 0.013065003233645804,
+          "ood_probe_r2_all_mean": 0.25939257378502606,
+          "id_within384_probe_r2_omega0_mean": 0.4636220717596047,
+          "ood_within384_probe_r2_omega0_mean": 0.716209778784298,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -21.875001808955584,
+          "id_to_ood_linear_transfer_r2_omega0_std": 3.4914460844566393,
+          "selected_alphas_id_omega0": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "selected_alphas_ood_omega0": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "MW-CTAttn": {
+      "n_seeds": 3,
+      "n_params": 2013744,
+      "by_k": {
+        "k16": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.19224927702602734,
+            0.20218975557919464,
+            0.21582389588206216
+          ],
+          "id_pred_nrmse_mean": 0.20342097616242805,
+          "id_pred_nrmse_std": 0.009663594626061301,
+          "ood_pred_nrmse_per_seed": [
+            1.380595632868051,
+            1.4969699339591809,
+            1.3928449407949623
+          ],
+          "ood_pred_nrmse_mean": 1.423470169207398,
+          "ood_pred_nrmse_std": 0.0522122140888996,
+          "id_probe_r2_omega0_per_seed": [
+            0.3514274685933715,
+            0.30992481351609524,
+            0.31121950786057295
+          ],
+          "id_probe_r2_omega0_mean": 0.3241905966566799,
+          "id_probe_r2_omega0_std": 0.019266628368471896,
+          "id_probe_r2_all_mean": 0.16901821918225327,
+          "ood_probe_r2_omega0_per_seed": [
+            0.45188885610484675,
+            0.42519253374070953,
+            0.3984770884706247
+          ],
+          "ood_probe_r2_omega0_mean": 0.425186159438727,
+          "ood_probe_r2_omega0_std": 0.021805263293171936,
+          "ood_probe_r2_all_mean": 0.12687089020945944,
+          "id_within384_probe_r2_omega0_mean": 0.336827226304597,
+          "ood_within384_probe_r2_omega0_mean": 0.22699404065438342,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -23.42483369777209,
+          "id_to_ood_linear_transfer_r2_omega0_std": 3.539092243328747,
+          "selected_alphas_id_omega0": [
+            30.0,
+            300.0,
+            100.0
+          ],
+          "selected_alphas_ood_omega0": [
+            3.0,
+            10.0,
+            1.0
+          ]
+        },
+        "k32": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.11559920313458141,
+            0.1135698298340198,
+            0.12364362182112555
+          ],
+          "id_pred_nrmse_mean": 0.11760421826324224,
+          "id_pred_nrmse_std": 0.004350125323825983,
+          "ood_pred_nrmse_per_seed": [
+            1.2239271267174296,
+            1.3370657219533675,
+            1.222718169491135
+          ],
+          "ood_pred_nrmse_mean": 1.2612370060539775,
+          "ood_pred_nrmse_std": 0.053621270721027375,
+          "id_probe_r2_omega0_per_seed": [
+            0.3901467022177393,
+            0.38539173761544243,
+            0.3998918586445114
+          ],
+          "id_probe_r2_omega0_mean": 0.3918100994925644,
+          "id_probe_r2_omega0_std": 0.006035370484890634,
+          "id_probe_r2_all_mean": 0.20107628346805864,
+          "ood_probe_r2_omega0_per_seed": [
+            0.711340720101407,
+            0.7095136899115411,
+            0.692277369910169
+          ],
+          "ood_probe_r2_omega0_mean": 0.7043772599743724,
+          "ood_probe_r2_omega0_std": 0.008588364784327932,
+          "ood_probe_r2_all_mean": 0.2292825571757596,
+          "id_within384_probe_r2_omega0_mean": 0.44037175518171595,
+          "ood_within384_probe_r2_omega0_mean": 0.6332122289875944,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -20.167238730066643,
+          "id_to_ood_linear_transfer_r2_omega0_std": 2.677175115025832,
+          "selected_alphas_id_omega0": [
+            300.0,
+            30.0,
+            100.0
+          ],
+          "selected_alphas_ood_omega0": [
+            1.0,
+            3.0,
+            1.0
+          ]
+        },
+        "k64": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.08514831538296498,
+            0.08422113789287493,
+            0.0857975601573137
+          ],
+          "id_pred_nrmse_mean": 0.08505567114438455,
+          "id_pred_nrmse_std": 0.0006468972124231061,
+          "ood_pred_nrmse_per_seed": [
+            1.0979001763169163,
+            1.2422638169908646,
+            1.1567695192764025
+          ],
+          "ood_pred_nrmse_mean": 1.1656445041947279,
+          "ood_pred_nrmse_std": 0.05926938054417078,
+          "id_probe_r2_omega0_per_seed": [
+            0.43856539353653,
+            0.4461118944604032,
+            0.47596260189970097
+          ],
+          "id_probe_r2_omega0_mean": 0.4535466299655447,
+          "id_probe_r2_omega0_std": 0.016147120844764964,
+          "id_probe_r2_all_mean": 0.2226306243798387,
+          "ood_probe_r2_omega0_per_seed": [
+            0.8680836978898526,
+            0.8356771542555942,
+            0.8203172559697434
+          ],
+          "ood_probe_r2_omega0_mean": 0.84135936937173,
+          "ood_probe_r2_omega0_std": 0.019910197050696157,
+          "ood_probe_r2_all_mean": 0.2836582061065888,
+          "id_within384_probe_r2_omega0_mean": 0.488210047979221,
+          "ood_within384_probe_r2_omega0_mean": 0.8366283671580569,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -20.24181885881981,
+          "id_to_ood_linear_transfer_r2_omega0_std": 2.742485693632021,
+          "selected_alphas_id_omega0": [
+            1.0,
+            10.0,
+            3.0
+          ],
+          "selected_alphas_ood_omega0": [
+            3.0,
+            0.3,
+            1.0
+          ]
+        }
+      }
+    },
+    "Mamba-Dt": {
+      "n_seeds": 3,
+      "n_params": 1998802,
+      "by_k": {
+        "k16": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.18564031284175017,
+            0.19572507916330742,
+            0.2073293376519139
+          ],
+          "id_pred_nrmse_mean": 0.19623157655232382,
+          "id_pred_nrmse_std": 0.008861747532993878,
+          "ood_pred_nrmse_per_seed": [
+            0.9457332530828995,
+            0.9922595467754132,
+            0.9333521456651307
+          ],
+          "ood_pred_nrmse_mean": 0.9571149818411477,
+          "ood_pred_nrmse_std": 0.025359788229093187,
+          "id_probe_r2_omega0_per_seed": [
+            0.2800061381105612,
+            0.3178172270690174,
+            0.28926371503604853
+          ],
+          "id_probe_r2_omega0_mean": 0.295695693405209,
+          "id_probe_r2_omega0_std": 0.01609238684103104,
+          "id_probe_r2_all_mean": 0.1453929038846453,
+          "ood_probe_r2_omega0_per_seed": [
+            0.09191934661938461,
+            0.1437677758869479,
+            0.07114525068643851
+          ],
+          "ood_probe_r2_omega0_mean": 0.10227745773092367,
+          "ood_probe_r2_omega0_std": 0.03053932591456352,
+          "ood_probe_r2_all_mean": 0.04089020195326757,
+          "id_within384_probe_r2_omega0_mean": 0.2726899934663533,
+          "ood_within384_probe_r2_omega0_mean": -0.10448204117724506,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -27.485760014202114,
+          "id_to_ood_linear_transfer_r2_omega0_std": 1.0768285947375194,
+          "selected_alphas_id_omega0": [
+            10.0,
+            30.0,
+            100.0
+          ],
+          "selected_alphas_ood_omega0": [
+            1.0,
+            10.0,
+            30.0
+          ]
+        },
+        "k32": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.09090498662918826,
+            0.09483169089094426,
+            0.10246061776069526
+          ],
+          "id_pred_nrmse_mean": 0.09606576509360926,
+          "id_pred_nrmse_std": 0.004797593637448248,
+          "ood_pred_nrmse_per_seed": [
+            0.5336871325096819,
+            0.5958837382821428,
+            0.6130096508548217
+          ],
+          "ood_pred_nrmse_mean": 0.5808601738822154,
+          "ood_pred_nrmse_std": 0.03408123720967138,
+          "id_probe_r2_omega0_per_seed": [
+            0.2980758609281168,
+            0.3601498674166035,
+            0.34338311615645556
+          ],
+          "id_probe_r2_omega0_mean": 0.33386961483372524,
+          "id_probe_r2_omega0_std": 0.026219275364336644,
+          "id_probe_r2_all_mean": 0.14644771907458207,
+          "ood_probe_r2_omega0_per_seed": [
+            0.3607825647911552,
+            0.39496375527426186,
+            0.3186627955540381
+          ],
+          "ood_probe_r2_omega0_mean": 0.35813637187315167,
+          "ood_probe_r2_omega0_std": 0.031205884768488477,
+          "ood_probe_r2_all_mean": 0.10955920952710325,
+          "id_within384_probe_r2_omega0_mean": 0.28688480193902094,
+          "ood_within384_probe_r2_omega0_mean": 0.08513665601691978,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -24.837491714977734,
+          "id_to_ood_linear_transfer_r2_omega0_std": 0.830772962188167,
+          "selected_alphas_id_omega0": [
+            3.0,
+            10.0,
+            30.0
+          ],
+          "selected_alphas_ood_omega0": [
+            1.0,
+            3.0,
+            3.0
+          ]
+        },
+        "k64": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.06796284297315018,
+            0.0665015741560092,
+            0.06490276346255303
+          ],
+          "id_pred_nrmse_mean": 0.06645572686390414,
+          "id_pred_nrmse_std": 0.0012496927978345067,
+          "ood_pred_nrmse_per_seed": [
+            0.3858908149192107,
+            0.4248968470310128,
+            0.4963364424980774
+          ],
+          "ood_pred_nrmse_mean": 0.43570803481610026,
+          "ood_pred_nrmse_std": 0.04573270528346025,
+          "id_probe_r2_omega0_per_seed": [
+            0.4121599130935436,
+            0.429221409389839,
+            0.4294440891156366
+          ],
+          "id_probe_r2_omega0_mean": 0.4236084705330064,
+          "id_probe_r2_omega0_std": 0.008095863023733352,
+          "id_probe_r2_all_mean": 0.17998353878925885,
+          "ood_probe_r2_omega0_per_seed": [
+            0.6228057362978013,
+            0.621640978303619,
+            0.4711823863824891
+          ],
+          "ood_probe_r2_omega0_mean": 0.5718763669946364,
+          "ood_probe_r2_omega0_std": 0.07120298431917904,
+          "ood_probe_r2_all_mean": 0.16292464883889177,
+          "id_within384_probe_r2_omega0_mean": 0.38658968129199983,
+          "ood_within384_probe_r2_omega0_mean": 0.4839466983895724,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -23.978777074757165,
+          "id_to_ood_linear_transfer_r2_omega0_std": 0.6520675951891186,
+          "selected_alphas_id_omega0": [
+            30.0,
+            10.0,
+            30.0
+          ],
+          "selected_alphas_ood_omega0": [
+            0.1,
+            1.0,
+            3.0
+          ]
+        }
+      }
+    },
+    "S5-VarDt": {
+      "n_seeds": 3,
+      "n_params": 1999354,
+      "by_k": {
+        "k16": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.22039863105028823,
+            0.22634015202852292,
+            0.2324715844073841
+          ],
+          "id_pred_nrmse_mean": 0.22640345582873175,
+          "id_pred_nrmse_std": 0.004928965829258292,
+          "ood_pred_nrmse_per_seed": [
+            1.4797345489448899,
+            1.5010382101226587,
+            1.470781823657744
+          ],
+          "ood_pred_nrmse_mean": 1.4838515275750972,
+          "ood_pred_nrmse_std": 0.01269053099124854,
+          "id_probe_r2_omega0_per_seed": [
+            0.29290965591464546,
+            0.25658598320286796,
+            0.2705140205661827
+          ],
+          "id_probe_r2_omega0_mean": 0.2733365532278987,
+          "id_probe_r2_omega0_std": 0.014962783114289993,
+          "id_probe_r2_all_mean": 0.13815998043740588,
+          "ood_probe_r2_omega0_per_seed": [
+            0.2067083960754178,
+            0.18629348049345917,
+            0.2519341198780207
+          ],
+          "ood_probe_r2_omega0_mean": 0.21497866548229924,
+          "ood_probe_r2_omega0_std": 0.027428347887423727,
+          "ood_probe_r2_all_mean": 0.06597225673840817,
+          "id_within384_probe_r2_omega0_mean": 0.23606392614539098,
+          "ood_within384_probe_r2_omega0_mean": -0.15313218368289827,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -32.10478949116445,
+          "id_to_ood_linear_transfer_r2_omega0_std": 0.5545301276150683,
+          "selected_alphas_id_omega0": [
+            30.0,
+            100.0,
+            100.0
+          ],
+          "selected_alphas_ood_omega0": [
+            0.3,
+            10.0,
+            3.0
+          ]
+        },
+        "k32": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.10263355635477905,
+            0.10551480487218393,
+            0.10536166151382016
+          ],
+          "id_pred_nrmse_mean": 0.10450334091359438,
+          "id_pred_nrmse_std": 0.0013236147335588008,
+          "ood_pred_nrmse_per_seed": [
+            1.1395804504851472,
+            1.2269806340493807,
+            1.2169494017609708
+          ],
+          "ood_pred_nrmse_mean": 1.1945034954318328,
+          "ood_pred_nrmse_std": 0.03905177806423801,
+          "id_probe_r2_omega0_per_seed": [
+            0.30052130550325173,
+            0.29766566621367585,
+            0.30881102167077124
+          ],
+          "id_probe_r2_omega0_mean": 0.3023326644625663,
+          "id_probe_r2_omega0_std": 0.004726908998903212,
+          "id_probe_r2_all_mean": 0.134777514228476,
+          "ood_probe_r2_omega0_per_seed": [
+            0.47673393156804533,
+            0.49653390970288325,
+            0.486240660555445
+          ],
+          "ood_probe_r2_omega0_mean": 0.4865028339421245,
+          "ood_probe_r2_omega0_std": 0.008085432773349329,
+          "ood_probe_r2_all_mean": 0.13599717844453735,
+          "id_within384_probe_r2_omega0_mean": 0.15872035685401129,
+          "ood_within384_probe_r2_omega0_mean": 0.4240645980703491,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -31.162601285983712,
+          "id_to_ood_linear_transfer_r2_omega0_std": 1.0449500551068527,
+          "selected_alphas_id_omega0": [
+            10.0,
+            10.0,
+            30.0
+          ],
+          "selected_alphas_ood_omega0": [
+            1.0,
+            0.3,
+            3.0
+          ]
+        },
+        "k64": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.08026801317935096,
+            0.0774359357423292,
+            0.06799044919443663
+          ],
+          "id_pred_nrmse_mean": 0.0752314660387056,
+          "id_pred_nrmse_std": 0.005249089403986317,
+          "ood_pred_nrmse_per_seed": [
+            0.962873163543362,
+            1.0556446180386292,
+            1.064865648530624
+          ],
+          "ood_pred_nrmse_mean": 1.027794476704205,
+          "ood_pred_nrmse_std": 0.046060391717322326,
+          "id_probe_r2_omega0_per_seed": [
+            0.3673664070211865,
+            0.34531035811379096,
+            0.36555322358559916
+          ],
+          "id_probe_r2_omega0_mean": 0.3594099962401922,
+          "id_probe_r2_omega0_std": 0.009997391493597147,
+          "id_probe_r2_all_mean": 0.16589130864630433,
+          "ood_probe_r2_omega0_per_seed": [
+            0.6569396491393431,
+            0.6715967964005829,
+            0.6088549139831214
+          ],
+          "ood_probe_r2_omega0_mean": 0.6457971198410158,
+          "ood_probe_r2_omega0_std": 0.02679866814718849,
+          "ood_probe_r2_all_mean": 0.17903344391885004,
+          "id_within384_probe_r2_omega0_mean": 0.20377968253363088,
+          "ood_within384_probe_r2_omega0_mean": 0.5264927832961737,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -33.455578642626,
+          "id_to_ood_linear_transfer_r2_omega0_std": 2.5441606128411296,
+          "selected_alphas_id_omega0": [
+            10.0,
+            3.0,
+            30.0
+          ],
+          "selected_alphas_ood_omega0": [
+            1.0,
+            1.0,
+            3.0
+          ]
+        }
+      }
+    },
+    "Trans-CTRoPE": {
+      "n_seeds": 3,
+      "n_params": 2013714,
+      "by_k": {
+        "k16": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.21085073754797587,
+            0.20741085623592448,
+            0.2237398677076506
+          ],
+          "id_pred_nrmse_mean": 0.21400048716385034,
+          "id_pred_nrmse_std": 0.007028506047658913,
+          "ood_pred_nrmse_per_seed": [
+            1.5519213593298984,
+            1.3430481137980403,
+            1.3879791578593308
+          ],
+          "ood_pred_nrmse_mean": 1.4276495436624232,
+          "ood_pred_nrmse_std": 0.08976752496338383,
+          "id_probe_r2_omega0_per_seed": [
+            0.3503709172870073,
+            0.3130504217219827,
+            0.3221108260059313
+          ],
+          "id_probe_r2_omega0_mean": 0.32851072167164047,
+          "id_probe_r2_omega0_std": 0.015893894964287954,
+          "id_probe_r2_all_mean": 0.17276014724553754,
+          "ood_probe_r2_omega0_per_seed": [
+            0.47851163899276206,
+            0.49258780770494626,
+            0.41888058157804986
+          ],
+          "ood_probe_r2_omega0_mean": 0.4633266760919194,
+          "ood_probe_r2_omega0_std": 0.03194919007377533,
+          "ood_probe_r2_all_mean": 0.13076786668459062,
+          "id_within384_probe_r2_omega0_mean": 0.30254809841327684,
+          "ood_within384_probe_r2_omega0_mean": 0.25149860669155866,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -23.449624160940164,
+          "id_to_ood_linear_transfer_r2_omega0_std": 2.2105371901071256,
+          "selected_alphas_id_omega0": [
+            30.0,
+            1000.0,
+            30.0
+          ],
+          "selected_alphas_ood_omega0": [
+            3.0,
+            10.0,
+            3.0
+          ]
+        },
+        "k32": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.1179376026315438,
+            0.11744774484884139,
+            0.13115850805403373
+          ],
+          "id_pred_nrmse_mean": 0.12218128517813964,
+          "id_pred_nrmse_std": 0.0063510045443969255,
+          "ood_pred_nrmse_per_seed": [
+            1.4304841574721974,
+            1.1785894245660828,
+            1.3002536701055245
+          ],
+          "ood_pred_nrmse_mean": 1.303109084047935,
+          "ood_pred_nrmse_std": 0.10285541359289287,
+          "id_probe_r2_omega0_per_seed": [
+            0.39060552185322106,
+            0.37249509931833746,
+            0.3889872095923066
+          ],
+          "id_probe_r2_omega0_mean": 0.38402927692128835,
+          "id_probe_r2_omega0_std": 0.008182610560441263,
+          "id_probe_r2_all_mean": 0.19754148771825253,
+          "ood_probe_r2_omega0_per_seed": [
+            0.7607842202572408,
+            0.7688511102494976,
+            0.6845695069722353
+          ],
+          "ood_probe_r2_omega0_mean": 0.7380682791596579,
+          "ood_probe_r2_omega0_std": 0.037972425501567146,
+          "ood_probe_r2_all_mean": 0.2276047118426803,
+          "id_within384_probe_r2_omega0_mean": 0.39328133896607453,
+          "ood_within384_probe_r2_omega0_mean": 0.6875268794804342,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -21.005003173319253,
+          "id_to_ood_linear_transfer_r2_omega0_std": 1.769998431246272,
+          "selected_alphas_id_omega0": [
+            300.0,
+            30.0,
+            100.0
+          ],
+          "selected_alphas_ood_omega0": [
+            1.0,
+            3.0,
+            1.0
+          ]
+        },
+        "k64": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.09520312552612617,
+            0.09062755283251704,
+            0.08926012135208361
+          ],
+          "id_pred_nrmse_mean": 0.09169693323690893,
+          "id_pred_nrmse_std": 0.002541325833778484,
+          "ood_pred_nrmse_per_seed": [
+            1.3133705170897072,
+            1.0757548093428864,
+            1.2472199646784714
+          ],
+          "ood_pred_nrmse_mean": 1.2121150970370218,
+          "ood_pred_nrmse_std": 0.10013181293041827,
+          "id_probe_r2_omega0_per_seed": [
+            0.45962923288972435,
+            0.4436914259236012,
+            0.45204249243969985
+          ],
+          "id_probe_r2_omega0_mean": 0.4517877170843418,
+          "id_probe_r2_omega0_std": 0.006509076001175797,
+          "id_probe_r2_all_mean": 0.21655996844149158,
+          "ood_probe_r2_omega0_per_seed": [
+            0.8650428795748285,
+            0.8564002807645168,
+            0.7953450669698905
+          ],
+          "ood_probe_r2_omega0_mean": 0.8389294091030784,
+          "ood_probe_r2_omega0_std": 0.031020098731157054,
+          "ood_probe_r2_all_mean": 0.25760002280815847,
+          "id_within384_probe_r2_omega0_mean": 0.47232655923908656,
+          "ood_within384_probe_r2_omega0_mean": 0.8421694364452961,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -15.128248353841878,
+          "id_to_ood_linear_transfer_r2_omega0_std": 5.470545117125234,
+          "selected_alphas_id_omega0": [
+            3.0,
+            10.0,
+            3.0
+          ],
+          "selected_alphas_ood_omega0": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "Trans-CTRoPE+H6-MetaTask": {
+      "n_seeds": 3,
+      "n_params": 2013714,
+      "by_k": {
+        "k16": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.17337826741906845,
+            0.16252207518256645,
+            0.16110523691990267
+          ],
+          "id_pred_nrmse_mean": 0.1656685265071792,
+          "id_pred_nrmse_std": 0.005482209795449357,
+          "ood_pred_nrmse_per_seed": [
+            1.223898626244126,
+            1.2785588943130732,
+            1.134521935220114
+          ],
+          "ood_pred_nrmse_mean": 1.2123264852591042,
+          "ood_pred_nrmse_std": 0.059369449109900635,
+          "id_probe_r2_omega0_per_seed": [
+            0.32258399043844443,
+            0.3176714263725724,
+            0.3749372092771843
+          ],
+          "id_probe_r2_omega0_mean": 0.33839754202940037,
+          "id_probe_r2_omega0_std": 0.0259151665164038,
+          "id_probe_r2_all_mean": 0.16965080716976175,
+          "ood_probe_r2_omega0_per_seed": [
+            0.47597799575527966,
+            0.327232817743656,
+            0.4867449923680147
+          ],
+          "ood_probe_r2_omega0_mean": 0.42998526862231684,
+          "ood_probe_r2_omega0_std": 0.07278979633251428,
+          "ood_probe_r2_all_mean": 0.12572849325827576,
+          "id_within384_probe_r2_omega0_mean": 0.3339501137753447,
+          "ood_within384_probe_r2_omega0_mean": 0.2773732845915711,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -23.653087740011262,
+          "id_to_ood_linear_transfer_r2_omega0_std": 2.223556203543661,
+          "selected_alphas_id_omega0": [
+            300.0,
+            1000.0,
+            10.0
+          ],
+          "selected_alphas_ood_omega0": [
+            10.0,
+            10.0,
+            10.0
+          ]
+        },
+        "k32": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.1298657102465943,
+            0.10953419885235173,
+            0.11342967462976447
+          ],
+          "id_pred_nrmse_mean": 0.11760986124290351,
+          "id_pred_nrmse_std": 0.008810904568924952,
+          "ood_pred_nrmse_per_seed": [
+            1.0587134874436566,
+            1.1519250466324735,
+            0.9852252766956959
+          ],
+          "ood_pred_nrmse_mean": 1.065287936923942,
+          "ood_pred_nrmse_std": 0.06821349262289324,
+          "id_probe_r2_omega0_per_seed": [
+            0.4006794893855956,
+            0.3862573793779379,
+            0.3913902678805551
+          ],
+          "id_probe_r2_omega0_mean": 0.3927757122146962,
+          "id_probe_r2_omega0_std": 0.0059687467288925275,
+          "id_probe_r2_all_mean": 0.20538238415392832,
+          "ood_probe_r2_omega0_per_seed": [
+            0.7657477281654028,
+            0.6830190128111981,
+            0.7172039181364844
+          ],
+          "ood_probe_r2_omega0_mean": 0.7219902197043618,
+          "ood_probe_r2_omega0_std": 0.03394300711548948,
+          "ood_probe_r2_all_mean": 0.23728003578636805,
+          "id_within384_probe_r2_omega0_mean": 0.40110299979284547,
+          "ood_within384_probe_r2_omega0_mean": 0.667256829206934,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -20.756666681452884,
+          "id_to_ood_linear_transfer_r2_omega0_std": 2.882957891735556,
+          "selected_alphas_id_omega0": [
+            100.0,
+            30.0,
+            3.0
+          ],
+          "selected_alphas_ood_omega0": [
+            3.0,
+            3.0,
+            3.0
+          ]
+        },
+        "k64": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "id_pred_nrmse_per_seed": [
+            0.09405032629617399,
+            0.09323981677714428,
+            0.09061012167078512
+          ],
+          "id_pred_nrmse_mean": 0.0926334215813678,
+          "id_pred_nrmse_std": 0.0014684545881600245,
+          "ood_pred_nrmse_per_seed": [
+            0.9798591162508017,
+            1.1008650429171163,
+            0.9160409626025067
+          ],
+          "ood_pred_nrmse_mean": 0.9989217072568083,
+          "ood_pred_nrmse_std": 0.07664864403206807,
+          "id_probe_r2_omega0_per_seed": [
+            0.46362361519684514,
+            0.4812709338885315,
+            0.502519770946249
+          ],
+          "id_probe_r2_omega0_mean": 0.4824714400105419,
+          "id_probe_r2_omega0_std": 0.015901963070267124,
+          "id_probe_r2_all_mean": 0.23211341671320948,
+          "ood_probe_r2_omega0_per_seed": [
+            0.8756344078995315,
+            0.8060890841943363,
+            0.8681984403536418
+          ],
+          "ood_probe_r2_omega0_mean": 0.8499739774825033,
+          "ood_probe_r2_omega0_std": 0.031179440849393336,
+          "ood_probe_r2_all_mean": 0.2946456967930924,
+          "id_within384_probe_r2_omega0_mean": 0.4953513716198797,
+          "ood_within384_probe_r2_omega0_mean": 0.8126178322697476,
+          "id_to_ood_linear_transfer_r2_omega0_mean": -20.392848483457307,
+          "id_to_ood_linear_transfer_r2_omega0_std": 6.96828677463348,
+          "selected_alphas_id_omega0": [
+            3.0,
+            10.0,
+            10.0
+          ],
+          "selected_alphas_ood_omega0": [
+            3.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

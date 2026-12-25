@@ -1,6 +1,84 @@
 # OpenGen-Lab 研究交接
 
-## 2026-12-25 · 当前目标与执行顺序
+## 2026-12-25 22:05 · Exp012 机制验证（RTX A6000 · 18/18 单元）收官与 Exp013 脱机过夜守护启动
+
+[Exp012 立项说明](exp012/CHARTER_EXP012.md) · [Exp012 正式报告](exp012/REPORT_EXP012.md) · [Exp012 汇总 JSON](exp012/evidence/summary_exp012.json) · [Exp012 账本](exp012/evidence/ledger_exp012.jsonl) · [Exp012 远端权重哈希清单](exp012/evidence/remote_checkpoint_manifest.json) · [Exp013 立项说明](exp013/CHARTER_EXP013.md)
+
+- **运行状态**:
+  1. **`Exp012` 已在实验室单卡 `NVIDIA RTX A6000`（`49,140 MiB`，UUID `GPU-e75c3efa-c23b-39aa-778f-a09074e72eee`）完整收官（6 架构 × 3 种子 `101, 202, 303` = 18/18 个约 2M 参数单元，0 报错）**，全部证据、18 个 `.pt` 检查点 SHA-256 清单与正式报告均已落盘至本地 `exp012/` 并双备份至 `H:\我的云端硬盘\OpenGen-Research\Exp012_A6000\`。
+  2. **`Exp013`（主验证 `Exp013-C` MuJoCo `ArmReach3D → ArmPush3D → ArmGrasp3D` 三阶段多传感器频率泛化 + 外部验证 `Exp013-A` `dysts` 10 系统族跨动力学泛化，共 5 模型 × 3 种子 = 60 个 GPU 单元）已通过 Windows WMI `Win32_Process.Create`（脱离 `sshd.exe` 作业对象，WMI Wrapper PID `48908`）在 `a6000` 上启动完全脱机过夜运行**，本机笔记本关机断连完全不影响 `a6000` 执行；跑完后自动写出 `summary_exp013.json`、`remote_checkpoint_manifest.json` 与 `overnight_done.flag` 并释放 GPU 至空闲。
+  3. **历史零修改校验通过**：`open_gen/`、`experiments/exp_001*..exp_007*`、`exp008/`、`exp009/`、`exp010/`、`exp011_mve/` **零修改**；全程 **0 Colab GPU 消耗**。
+- **区分设备检查 / 训练 / 任务评测**:
+  - **设备检查与代码门禁**:
+    - 本地静态检查与回归单测：`.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve exp011b data001 exp012 exp013` **`All checks passed!`**；`python -m pytest -q exp011_mve/tests exp011b/tests data001/tests exp012/tests exp013/tests` **`25 passed, 1 skipped`**；
+    - 远端 `a6000` MuJoCo `4.0.1` 纯 CPU 物理门禁：`exp013/tests` **`4 passed`**（含 `ArmReach3D`、`ArmPush3D`、`ArmGrasp3D` 6-DOF `freejoint` 触觉抓取抬升专家成功率门禁与 `FastExactMambaScanFn` 两级 Blelloch + 解析伴随反向算子 `< 1e-5` 等价性校验）；
+    - 远端 `a6000` GPU 冒烟：`exp012.runner --mode smoke`（`0.40 min`）与 `exp013.runner --mode smoke`（`6.08 min`）均 0 报错通过。
+  - **训练**:
+    - **已完成 `Exp012`（18/18 GPU 单元）**：`Trans-IndexPE`、`Trans-CTRoPE`、`MW-CTAttn`、`Mamba-Dt`、`Hybrid-S5-Attn`、`LMW-Mamba`（参数量 `1,915,558` 至 `2,014,514`，全部落在 `2.00M ± 5%`）在 `3,200` 条混合轨迹上统一采用 `Exp011B` 锁定的 `T3a` 双视图多频监督（SIRA 权重 `0.0`）各训练 60 轮（`3,000` 步 × 18 单元 = `54,000` 双视图步）；
+    - **脱机运行中 `Exp013`（60 GPU 单元）**：`Exp013-C` 三项三维操控任务（`reach`、`push`、`grasp` × 5 模型 × 3 种子 = 45 单元，正交 30D 三源传感器通道 + 60 轮 `T3a` 双视图训练）+ `Exp013-A` `dysts`（5 模型 × 3 种子 = 15 单元，6 类训练混沌族 × 55 轮 `T3a` 双视图训练）。
+  - **任务评测**:
+    - **已完成 `Exp012` 标准评测集（原 D）七轴配对评测**：在 `384` 条留出测试轨迹上配对评估当前状态估计、短跨度预测、长黑障外推及 `VPT`、`Exp011B` 纯到达序乱序分离（`vis_sorted` vs `vis_arrival`）、零新信息 $8\times$ 重复爆发 vs 真新信息 $5\times$ 物理过采样、`+1000s` 时钟平移与抹除物理时间戳反事实、A6000 推理延迟与峰值显存；
+    - **脱机运行中 `Exp013` 冻结权重评测**：`Exp013-C` 在完全相同的 48 组初态上分步评测 `C0`（训练频率）、`C1–C3`（仅改频率与非周期时钟）、`C4`（叠加 `180ms` 视觉对数正态延迟乱序）、`C5`（叠加中途 `0.60s` 视觉+本体中断）的在线状态估计误差与闭环成功率；`Exp013-A` 分开评测已知系统 ID 参数（`A1`）、已知系统未见参数（`A2`）与 4 类完全未见混沌系统族（`A3`：`Thomas/Dadras/RabinovichFabrikant/Lorenz84`）× 4 类采样条件（`S0..S3`）。
+- **Exp012 核心结论与架构裁决（完整逐种子表见 [REPORT_EXP012.md](exp012/REPORT_EXP012.md)）**:
+  1. **采样密度双对照证实物理时间戳与局部测度加权的因果必要性**：在**零新增信息**的 $8\times$ 重复爆发下，`Trans-IndexPE` 退化 **`+60.11% ± 3.10%`**，`Trans-CTRoPE` 退化 **`+9.19% ± 1.60%`**，而局部时间测度加权 **`MW-CTAttn` 仅 `+0.30% ± 0.08%`**（压低 31 倍）；在含**真实新增中间观测**的 $5\times$ 物理过采样下，所有物理时间模型均显著受益（`MW-CTAttn` `-0.0739`、`Trans-CTRoPE` `-0.0816`、`Mamba-Dt` `-0.0897`），唯独 `Trans-IndexPE` 反向恶化 **`+0.2818`**；抹除物理时间戳使 `MW-CTAttn` 恶化 **`+0.2117`**（`+95.8%`）。
+  2. **前置测度锚点修复了 SSM 乱序退化，但简洁性准则裁决保留单族 `MW-CTAttn`（`retain_hybrid_for_exp013 = false`）**：候选 `LMW-Mamba` 将纯到达序退化降至严格零（$\Delta_{\text{pure\_ooo}} = 3.5 \times 10^{-7}$ vs `Mamba-Dt` `+0.0924`，乱序总体误差 `3/3` 种子下降 `-0.2344`，训练快 `3.6×`），但因 $R=64$ 固定锚点相位量化瓶颈，其长黑障外推（`0.3011 ± 0.0057`, `VPT=2.00s`）在 `3/3` 种子上劣于单族 **`MW-CTAttn`（`0.2680 ± 0.0046`, `VPT=2.40s`，状态估计全场最优 `0.0982 ± 0.0074`）**；`Hybrid-S5-Attn` 相对 `MW-CTAttn` 存在反例种子 `s202`（**未决**）且破坏严格乱序不变性（`+0.0022`）。按简洁性原则，**单族 `MW-CTAttn` 裁决为当前最优主力异步架构**。
+- **实际跑过的核心命令**:
+  - 本地门禁：`.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve exp011b data001 exp012 exp013`、`python -m pytest -q exp011_mve/tests exp011b/tests data001/tests exp012/tests exp013/tests`
+  - 远端 A6000 `Exp012`：`C:\opengen_exp009\venv\python.exe -u -m exp012.runner --repo-root C:\opengen_exp012\repo --work-dir C:\opengen_exp012\work_full --evidence-dir C:\opengen_exp012\evidence_full --mode full`
+  - 远端 A6000 `Exp013` 脱机过夜守护（已通过 WMI `Win32_Process.Create` 独立挂载）：`cmd.exe /c C:\opengen_exp013\run_overnight_detached.cmd`
+- **证据位置**:
+  - 已归档：[exp012/REPORT_EXP012.md](exp012/REPORT_EXP012.md) · `exp012/evidence/`（`summary_exp012.json`、`ledger_exp012.jsonl`、`remote_checkpoint_manifest.json`）· 云盘备份 `H:\我的云端硬盘\OpenGen-Research\Exp012_A6000\`
+  - 过夜生成中（远端 `a6000`）：`C:\opengen_exp013\logs\overnight_full.log`、`C:\opengen_exp013\logs\overnight_done.flag`、`C:\opengen_exp013\evidence_full\summary_exp013.json`、`C:\opengen_exp013\evidence_full\ledger_exp013.jsonl`、`C:\opengen_exp013\evidence_full\remote_checkpoint_manifest.json`
+- **未完成项（笔记本下次开机后收尾）**:
+  1. 检查远端 `C:\opengen_exp013\logs\overnight_done.flag` 与 `nvidia-smi` 空闲状态，执行下方一键命令拉取 `C:\opengen_exp013\evidence_full\*` 至本地 `exp013/evidence/`；
+  2. 依据 `exp013/evidence/summary_exp013.json` 撰写 `exp013/REPORT_EXP013.md`，同步备份 `Exp013_A6000` 至 Google Drive，并根据 `Exp013-C / Exp013-A` 实测结果决定进入 `Exp015`（闭环与真机）或补充跨模态融合消融。
+- **下一条可执行命令（笔记本重新开机后：一键检查 A6000 过夜完成标志、GPU 空闲状态并拉取 Exp013 全部证据到本地）**:
+  ```powershell
+  ssh -o BatchMode=yes a6000 "if exist C:\opengen_exp013\logs\overnight_done.flag (type C:\opengen_exp013\logs\overnight_done.flag) else (echo STILL_RUNNING) & powershell -NoProfile -Command \"Get-Content C:\opengen_exp013\logs\overnight_full.log -Tail 25\" & nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv"; New-Item -ItemType Directory -Force -Path "exp013\evidence" | Out-Null; scp "a6000:C:/opengen_exp013/evidence_full/*" "exp013/evidence/"
+  ```
+
+---
+
+## 2026-12-25 14:55 · Exp011B 全套四项因果复核（RTX A6000 · 90/90 单元）与 Data001 首版平台收官
+
+[Exp011B 正式报告](exp011b/REPORT_EXP011B.md) · [总裁决 JSON](exp011b/evidence/exp011b_overall_verdict.json) · [Step 1 账本审计](exp011b/evidence/step1_mve6_ledger_audit.json) · [Step 2 MVE-3B 乱序/缺失分离](exp011b/evidence/step2_mve3_causal_summary.json) · [Step 3 MVE-6B T3a/T3b 拆分](exp011b/evidence/step3_mve6_sira_split_summary.json) · [Step 4 MVE-5B 锁定探针](exp011b/evidence/step4_mve5_probe_summary.json) · [远端权重哈希清单](exp011b/evidence/remote_checkpoint_manifest.json) · [Data001 首版验收](data001/evidence/data001_v1_acceptance_report.json)
+
+- **运行状态**: 已合并 `d43a29c` 与 `4a51dd4` 最新研究路线，在实验室单卡 `NVIDIA RTX A6000`（`49,140 MiB`，UUID `GPU-e75c3efa-c23b-39aa-778f-a09074e72eee`）上完整收官 **Exp011B 全部 4 项复核（3 种子 `101, 202, 303` 共 90/90 个约 2M 参数 GPU 单元，0 报错，累计 GPU 耗时 5.04h）**，并在本地 CPU 并行完成 **Data001 首版最小异步数据平台**与验收。**全程 0 Colab GPU 消耗**；结项时 A6000 已清零空闲（`46,983 MiB` 空闲，`2%` 利用率，`66°C`，0 残留计算进程）；远端 `C:\opengen_exp011b\work_full` 已持久化全部 `90` 个 `ckpt_best.pt` 与 `18` 个 `K=64` 表征 `.npz`。历史 `open_gen/`、`experiments/exp_001*..exp_007*`、`exp008/`、`exp009/`、`exp010/`、`exp011_mve/` **零修改**。
+- **区分设备检查 / 训练 / 任务评测**:
+  - **设备检查与代码门禁**:
+    - 本地与远端 A6000 `python -m pytest -q exp011_mve/tests exp011b/tests data001/tests` 全部通过（`18 passed`：Exp011 `8` + Exp011B `6` + Data001 `4`，覆盖空流 `N=0`、单事件 `N=1`、零乱序、可见集合一致性、双视图同初始化/同批次顺序及无泄漏探针/划分）；
+    - `.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve exp011b data001` **`All checks passed!`**；
+    - 核查确认原 Colab Exp011 未持久化 `.pt` 权重（本地与云盘均为 `0` 个 `.pt`），按规范仅重训对应 ~2M 单元；A6000 四步全链路 `smoke` 冒烟 `1.19 min` 0 报错通过。
+  - **训练（A6000 共 `90` 个约 2.0M 参数独立单元，累计 `203,310` GPU 优化步）**:
+    - Step 2（MVE-3B 严格因果可见流训练）：`6` 模型 × `3` 种子 = `18` 单元（`18 × 950 = 17,100` 步）；
+    - Step 3（MVE-6B 同初始化 SHA-256、同成对样本、同批次顺序受控训练）：`3` 架构（`MW-CTAttn`, `Trans-CTRoPE`, `S5-VarDt`）× `3` 策略（`T2`, `T3a`, `T3b`）× `3` 种子 × `2` 预算（固定 `4,500` 步 `27` 单元 = `121,500` 步 + 固定 `120.0s` 无早停上限 `27` 单元 = `43,560` 步）= `54` 单元；
+    - Step 4（MVE-5B 连续时间上下文推理重训与表征落盘）：`6` 模型 × `3` 种子 = `18` 单元（`18 × 1,175 = 21,150` 步）。
+  - **任务评测**:
+    - **Step 1 历史账本审计（0 步训练）**：核明原 MVE-6 `48` 单元中 `MW-CTAttn` 与 `Trans-CTRoPE` 的 `T0–T2`（`18` 单元）在 `103.3s–113.6s` 提前触及 60 轮（`4,500` 步 = `144,000` 样本视图）上限，而 `T3` 跑满 `120.3s` 实际处理了 `165,376` 与 `177,045` 样本视图（多处理 `14.8%–22.9%` 视图）；
+    - **Step 2 MVE-3B 三视图配对回放**：在同一轨迹、同一查询时刻下严格过滤 `t_arrival <= t_now`（禁用 `vis[:2]=True` 补足），对 `full_sorted`、`vis_sorted`、`vis_arrival` 三流配对评测并记录各源可见率、延迟分位数与时间回退对占比；
+    - **Step 3 MVE-6B 多预算评测**：分别报告固定 `4,500` 步、等样本视图（`144,000` 视图：`T3a/T3b` `2,250` 步 vs `T2` `4,500` 步）及固定 `120.0s` 预算下的 ID/OOD NRMSE、表征 `SID`、实际处理视图数与吞吐量；
+    - **Step 4 MVE-5B 独立轨迹锁定探针**：严格按轨迹 `512 / 256 / 384`（及 `384` 内 `60/20/20`）划分训练/验证/测试集，仅在训练集标准化、验证集选 $\alpha^*$、锁定后单次评测试集 ID/OOD 频率 $R^2_{\omega_0}$ 与预测 NRMSE，并加测 `ID→OOD` 零重拟合跨域线性迁移探针；
+    - **Data001 首版配对回放与吞吐评测（纯 CPU）**：`78` 条独立轨迹（5 个分层集合含留出系统 `rossler_4d`）、`144` 个派生视图、`44,615` 条有效观测冷/热缓存确定性回放与纯重排一致性核验。
+- **核心裁决（完整逐种子差值与反例见 [REPORT_EXP011B.md](exp011b/REPORT_EXP011B.md)）**:
+  1. **问题 1（纯乱序 vs 观测缺失）**：`p_ooo=30%`（到达序相邻时间回退对占比 `26.57%`，慢源可见率 `96.21%/95.81%`）同一可见集合上，`S5-VarDt(stream)` 缺失效应仅 `+0.0105`（`0.2375 → 0.2480`），**纯到达顺序乱序效应达 `+0.7343 ± 0.0418`**（`0.2480 → 0.9823`，**`DR_pure_ooo = 3.96×`**，`3/3` 种子一致，占总退化 `98.6%`；即便推理截断负 $\Delta t \to 0$ 仍达 `1.0607`）；`Mamba-Dt(stream)` 纯乱序效应 `+0.1171 ± 0.0076`（`1.16×`，`3/3` 一致）；4 个置换不变注意力模型纯乱序差值严格 `< 3×10⁻⁶`（`1.0000×`）。**结论：纯乱序效应并未消失，而是流式递推模型的主导失效机制。**
+  2. **问题 2（双视图 `T3a` vs SIRA 对齐 `T3b`）**：固定 4,500 步下，**纯双视图监督（`T2 → T3a`，对齐权重 0）**在三类架构上 `9/9` 种子一致显著降低 OOD NRMSE（`MW-CTAttn` `0.2339 → 0.1934`, `-17.1%`；`Trans-CTRoPE` `0.2293 → 0.2052`, `-10.5%`；`S5-VarDt` `0.4964 → 0.4706`, `-5.2%`；等 144k 视图下 `MW-CTAttn`/`Trans-CTRoPE` 亦 `3/3` 胜出）。但在此基础上加入 **SIRA 对齐损失（`T3a → T3b`，权重 0.25）**虽一致降低注意力 `SID`，却**未能稳定改善预测误差**：`MW-CTAttn` 固定步数 `+0.0004 ± 0.0118`（**未决**，反例 `s202 +0.0074`、`s303 +0.0101`）、固定 120s `-0.0027 ± 0.0105`（**未决**，反例 `s202 +0.0031`、`s303 +0.0063`）；`Trans-CTRoPE` 固定步数 `-0.0029` / 固定 120s `-0.0039`（均**未决**，反例 `s303 +0.0023 / +0.0026`）；`S5-VarDt` 两种预算下均 `3/3` 变差（`+0.0023` / `+0.0007`）。**按预设判据裁决：保留双视图预测基线 `T3a`，暂不将 SIRA（`T3b`）设为默认项。**
+  3. **MVE-5B 独立锁定探针**：$K=64$ 锁定测试集上注意力族 ID $R^2_{\omega_0}=0.452\text{–}0.482$、OOD $R^2_{\omega_0}=0.839\text{–}0.850$（高于 `Mamba-Dt` `0.424 / 0.572`），预测 OOD NRMSE 仍仅 `Mamba-Dt`（`0.4357 ± 0.0457`，`s101/s202` 胜 GP、`s303=0.4963` 略高于 GP `0.4814`）具备竞争力；且 ID 锁定线性探针直接迁移到 OOD 时全员 $R^2_{\omega_0} \in [-33.5, -15.1]$，证实局部线性可读性不代表跨域线性外推或因果使用。
+  4. **Data001 首版验收**：`78` 独立轨迹（训练 `36`）、`144` 派生视图（额外重复视图 `66`）、`44,615` 有效观测、25 轮累计训练 Token `546,775`；冷生成吞吐 `32.6 traj/s`（`18,340 events/s`），热缓存回放吞吐 `59,018 events/s`。
+- **实际跑过的核心命令**:
+  - 本地门禁与 Data001：`python -m pytest -v exp011_mve/tests exp011b/tests data001/tests`、`.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve exp011b data001`、`python -m data001.demo_replay`
+  - 远端 RTX A6000：`C:\opengen_exp009\venv\python.exe -m pytest -q exp011b/tests exp011_mve/tests`、`exp011b.runner --mode smoke --no-resume`、`exp011b.runner --mode full --steps step1 step2 step4`、`exp011b.runner --mode full --steps step3`
+- **证据位置**: [exp011b/REPORT_EXP011B.md](exp011b/REPORT_EXP011B.md) · `exp011b/evidence/`（含 `ledger_exp011b.jsonl` 及 Step 1–4 汇总与权重 SHA-256 清单）· `data001/evidence/`（`data001_v1_acceptance_report.json`、`data001_v1_split_manifest.json`）· 远端 `a6000:C:\opengen_exp011b\work_full\`
+- **未完成项（下一步按下方路线进入 Exp012 与 Data001 外部源扩展）**:
+  1. **Exp012 · 约 2M 机制验证**：基于 `Data001` 统一事件流与双视图基线 `T3a`（不默认加 SIRA），在约 2M 参数下配对比较 `Transformer`、`Trans-CTRoPE`、`MW-CTAttn`、`Mamba-Dt`、现有 `Hybrid-S5-Attn` 与候选**局部测度加权注意力 + `Mamba-Dt` 解耦架构**（联合覆盖纯重排乱序、重复观测冗余与无观测黑障有效预测时长 VPT、延迟与显存）；
+  2. **Data001 接入 `dysts` 与 `MuJoCo` 受控机械臂多频传感器流**：为 `Exp013-C`（机械臂频率泛化主验证）与 `Exp013-A`（跨动力学外部验证）冻结划分清单与主指标。
+- **下一条可执行命令（复核 Exp011 + Exp011B + Data001 全量单测、代码门禁与历史零改动）**:
+  ```powershell
+  python -m pytest -q exp011_mve/tests exp011b/tests data001/tests; .\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve exp011b data001; git diff --stat -- open_gen/ experiments/ exp008/ exp009/ exp010/ exp011_mve/
+  ```
+
+---
+
+## 2026-12-25 · 当前目标与执行顺序（路线基准 `d43a29c` / `4a51dd4`）
 
 **继续 Exp011B，保留已完成单元和正在运行的任务。** 已按 `52fdaf4` 开工的执行者可直接沿用下方四项复核、种子与评测约定。切换阶段前先核对本地进度、账本与检查点，合并本次文档更新，不因路线调整重跑实验。下文历史记录中的算力状态和扩模计划仅供追溯。
 

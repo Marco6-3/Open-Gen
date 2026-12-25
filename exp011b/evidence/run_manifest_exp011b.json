@@ -1,0 +1,21 @@
+{
+  "exp": "Exp011B",
+  "mode": "full",
+  "steps": [
+    "step3"
+  ],
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "baseline_exp011_commit": "9890a45ea1642663653da1f38575fe298d32bf02",
+  "git_commit": "52fdaf46ae221c44460e6b7329e7534ed55bac56",
+  "gpu": {
+    "device": "NVIDIA RTX A6000",
+    "uuid": "GPU-e75c3efa-c23b-39aa-778f-a09074e72eee",
+    "memory_total": "49140 MiB"
+  },
+  "torch_version": "2.4.1",
+  "started_utc": "2026-12-25T02:39:31Z"
+}

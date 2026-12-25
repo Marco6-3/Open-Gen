@@ -1,0 +1,1405 @@
+{
+  "generator_version": "data001-v0.1.0",
+  "git_commit": "4a51dd4c36eacde2cf8a4aab106c3dd0046d0f97",
+  "master_seed": 20261225,
+  "t_horizon_s": 8.0,
+  "sampling_profiles": {
+    "stream_a_fast_proprio_lowlat": {
+      "profile_id": "stream_a_fast_proprio_lowlat",
+      "t_horizon_s": 8.0,
+      "description": "Paired stream A: 25Hz proprio (dims 0,1, 12ms delay) + 10Hz force/aux (dims 2,3, 45ms lognormal delay)",
+      "channels": [
+        {
+          "source_id": 0,
+          "modality": "proprio",
+          "obs_indices": [
+            0,
+            1
+          ],
+          "rate_hz": 25.0,
+          "sampling_mode": "periodic_jitter",
+          "capture_jitter_s": 0.002,
+          "delay_dist": "lognormal",
+          "delay_mean_s": 0.012,
+          "delay_std_s": 0.004,
+          "drop_prob": 0.02,
+          "clock_offset_s": 0.0,
+          "clock_drift_ppm": 5.0,
+          "device_ts_jitter_s": 0.0005,
+          "obs_noise_std": 0.0
+        },
+        {
+          "source_id": 1,
+          "modality": "tactile_aux",
+          "obs_indices": [
+            2,
+            3
+          ],
+          "rate_hz": 10.0,
+          "sampling_mode": "poisson",
+          "capture_jitter_s": 0.0,
+          "delay_dist": "lognormal",
+          "delay_mean_s": 0.045,
+          "delay_std_s": 0.02,
+          "drop_prob": 0.03,
+          "clock_offset_s": 0.003,
+          "clock_drift_ppm": -12.0,
+          "device_ts_jitter_s": 0.001,
+          "obs_noise_std": 0.0
+        }
+      ]
+    },
+    "stream_b_bursty_async_ooo": {
+      "profile_id": "stream_b_bursty_async_ooo",
+      "t_horizon_s": 8.0,
+      "description": "Paired stream B: 40Hz dim-0/1 fast stream (15ms) + 4Hz slow vision dims 2/3 (180ms lognormal delay -> OOO)",
+      "channels": [
+        {
+          "source_id": 0,
+          "modality": "proprio",
+          "obs_indices": [
+            0,
+            1
+          ],
+          "rate_hz": 40.0,
+          "sampling_mode": "poisson",
+          "capture_jitter_s": 0.0,
+          "delay_dist": "lognormal",
+          "delay_mean_s": 0.015,
+          "delay_std_s": 0.005,
+          "drop_prob": 0.05,
+          "clock_offset_s": -0.002,
+          "clock_drift_ppm": 8.0,
+          "device_ts_jitter_s": 0.0005,
+          "obs_noise_std": 0.0
+        },
+        {
+          "source_id": 1,
+          "modality": "vision_pose",
+          "obs_indices": [
+            2,
+            3
+          ],
+          "rate_hz": 4.0,
+          "sampling_mode": "periodic_jitter",
+          "capture_jitter_s": 0.008,
+          "delay_dist": "lognormal",
+          "delay_mean_s": 0.18,
+          "delay_std_s": 0.075,
+          "drop_prob": 0.05,
+          "clock_offset_s": 0.008,
+          "clock_drift_ppm": -25.0,
+          "device_ts_jitter_s": 0.002,
+          "obs_noise_std": 0.0
+        }
+      ]
+    },
+    "stream_c_unseen_extreme_delay_drop": {
+      "profile_id": "stream_c_unseen_extreme_delay_drop",
+      "t_horizon_s": 8.0,
+      "description": "Held-out sampling condition: 60Hz proprio (25% drop) + 2.5Hz vision (320ms delay, 15% drop)",
+      "channels": [
+        {
+          "source_id": 0,
+          "modality": "proprio",
+          "obs_indices": [
+            0,
+            1
+          ],
+          "rate_hz": 60.0,
+          "sampling_mode": "poisson",
+          "capture_jitter_s": 0.0,
+          "delay_dist": "lognormal",
+          "delay_mean_s": 0.02,
+          "delay_std_s": 0.008,
+          "drop_prob": 0.25,
+          "clock_offset_s": 0.005,
+          "clock_drift_ppm": 20.0,
+          "device_ts_jitter_s": 0.001,
+          "obs_noise_std": 0.0
+        },
+        {
+          "source_id": 1,
+          "modality": "vision_pose",
+          "obs_indices": [
+            2,
+            3
+          ],
+          "rate_hz": 2.5,
+          "sampling_mode": "periodic_jitter",
+          "capture_jitter_s": 0.015,
+          "delay_dist": "lognormal",
+          "delay_mean_s": 0.32,
+          "delay_std_s": 0.12,
+          "drop_prob": 0.15,
+          "clock_offset_s": -0.012,
+          "clock_drift_ppm": -40.0,
+          "device_ts_jitter_s": 0.003,
+          "obs_noise_std": 0.0
+        }
+      ]
+    }
+  },
+  "trajectories": [
+    {
+      "trajectory_id": "traj_tr_00001",
+      "split": "train",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg00",
+      "params": {
+        "omega_scale": 0.85,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 6950174,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00002",
+      "split": "train",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg01",
+      "params": {
+        "omega_scale": 0.95,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 7419163,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00003",
+      "split": "train",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg02",
+      "params": {
+        "omega_scale": 1.05,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 81288,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00004",
+      "split": "train",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg03",
+      "params": {
+        "omega_scale": 1.15,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 9998530,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00005",
+      "split": "train",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg00",
+      "params": {
+        "omega_scale": 0.85,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 6538868,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00006",
+      "split": "train",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg01",
+      "params": {
+        "omega_scale": 0.95,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 8315288,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00007",
+      "split": "train",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg02",
+      "params": {
+        "omega_scale": 1.05,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 5229414,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00008",
+      "split": "train",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg03",
+      "params": {
+        "omega_scale": 1.15,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 5991691,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00009",
+      "split": "train",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg00",
+      "params": {
+        "omega_scale": 0.85,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 430176,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00010",
+      "split": "train",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg01",
+      "params": {
+        "omega_scale": 0.95,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 988941,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00011",
+      "split": "train",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg02",
+      "params": {
+        "omega_scale": 1.05,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 9490902,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00012",
+      "split": "train",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg03",
+      "params": {
+        "omega_scale": 1.15,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 9381800,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_va_00013",
+      "split": "val_id",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg00",
+      "params": {
+        "omega_scale": 0.85,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 4680234,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_va_00014",
+      "split": "val_id",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg01",
+      "params": {
+        "omega_scale": 0.95,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 8223476,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_va_00015",
+      "split": "val_id",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg02",
+      "params": {
+        "omega_scale": 1.05,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 4864098,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_va_00016",
+      "split": "val_id",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg03",
+      "params": {
+        "omega_scale": 1.15,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 2681822,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodp_00017",
+      "split": "test_unseen_params",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__ood_pg00",
+      "params": {
+        "omega_scale": 1.65,
+        "coupling": 0.7,
+        "damping": 0.06
+      },
+      "traj_seed": 6052096,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodp_00018",
+      "split": "test_unseen_params",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__ood_pg01",
+      "params": {
+        "omega_scale": 1.85,
+        "coupling": 0.7,
+        "damping": 0.06
+      },
+      "traj_seed": 862392,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodp_00019",
+      "split": "test_unseen_params",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__ood_pg02",
+      "params": {
+        "omega_scale": 2.05,
+        "coupling": 0.7,
+        "damping": 0.06
+      },
+      "traj_seed": 798652,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodp_00020",
+      "split": "test_unseen_params",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__ood_pg00",
+      "params": {
+        "omega_scale": 1.65,
+        "coupling": 0.7,
+        "damping": 0.06
+      },
+      "traj_seed": 6517459,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oods_00021",
+      "split": "test_unseen_sampling",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg00",
+      "params": {
+        "omega_scale": 0.85,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 4609895,
+      "derived_view_profiles": [
+        "stream_c_unseen_extreme_delay_drop"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oods_00022",
+      "split": "test_unseen_sampling",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg01",
+      "params": {
+        "omega_scale": 0.95,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 4564118,
+      "derived_view_profiles": [
+        "stream_c_unseen_extreme_delay_drop"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oods_00023",
+      "split": "test_unseen_sampling",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg02",
+      "params": {
+        "omega_scale": 1.05,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 1893783,
+      "derived_view_profiles": [
+        "stream_c_unseen_extreme_delay_drop"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oods_00024",
+      "split": "test_unseen_sampling",
+      "system_family": "coupled_osc_4d",
+      "param_group_id": "coupled_osc_4d__id_pg03",
+      "params": {
+        "omega_scale": 1.15,
+        "coupling": 0.35,
+        "damping": 0.12
+      },
+      "traj_seed": 1115645,
+      "derived_view_profiles": [
+        "stream_c_unseen_extreme_delay_drop"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00025",
+      "split": "train",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg00",
+      "params": {
+        "omega0": 0.9,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 8624495,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00026",
+      "split": "train",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg01",
+      "params": {
+        "omega0": 1.15,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 2650839,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00027",
+      "split": "train",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg02",
+      "params": {
+        "omega0": 1.4,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 210196,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00028",
+      "split": "train",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg03",
+      "params": {
+        "omega0": 1.65,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 500545,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00029",
+      "split": "train",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg00",
+      "params": {
+        "omega0": 0.9,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 355691,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00030",
+      "split": "train",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg01",
+      "params": {
+        "omega0": 1.15,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 7956334,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00031",
+      "split": "train",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg02",
+      "params": {
+        "omega0": 1.4,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 4907530,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00032",
+      "split": "train",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg03",
+      "params": {
+        "omega0": 1.65,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 3424288,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00033",
+      "split": "train",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg00",
+      "params": {
+        "omega0": 0.9,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 9143618,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00034",
+      "split": "train",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg01",
+      "params": {
+        "omega0": 1.15,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 8463536,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00035",
+      "split": "train",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg02",
+      "params": {
+        "omega0": 1.4,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 8643060,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00036",
+      "split": "train",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg03",
+      "params": {
+        "omega0": 1.65,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 2083970,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_va_00037",
+      "split": "val_id",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg00",
+      "params": {
+        "omega0": 0.9,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 527028,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_va_00038",
+      "split": "val_id",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg01",
+      "params": {
+        "omega0": 1.15,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 8626201,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_va_00039",
+      "split": "val_id",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg02",
+      "params": {
+        "omega0": 1.4,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 3829346,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_va_00040",
+      "split": "val_id",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg03",
+      "params": {
+        "omega0": 1.65,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 7582663,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodp_00041",
+      "split": "test_unseen_params",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__ood_pg00",
+      "params": {
+        "omega0": 2.6,
+        "zeta": 0.08,
+        "beta": 0.55,
+        "amp": 1.3
+      },
+      "traj_seed": 7377118,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodp_00042",
+      "split": "test_unseen_params",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__ood_pg01",
+      "params": {
+        "omega0": 2.9,
+        "zeta": 0.08,
+        "beta": 0.55,
+        "amp": 1.3
+      },
+      "traj_seed": 4471193,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodp_00043",
+      "split": "test_unseen_params",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__ood_pg02",
+      "params": {
+        "omega0": 3.2,
+        "zeta": 0.08,
+        "beta": 0.55,
+        "amp": 1.3
+      },
+      "traj_seed": 6011155,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodp_00044",
+      "split": "test_unseen_params",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__ood_pg00",
+      "params": {
+        "omega0": 2.6,
+        "zeta": 0.08,
+        "beta": 0.55,
+        "amp": 1.3
+      },
+      "traj_seed": 1534575,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oods_00045",
+      "split": "test_unseen_sampling",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg00",
+      "params": {
+        "omega0": 0.9,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 3083328,
+      "derived_view_profiles": [
+        "stream_c_unseen_extreme_delay_drop"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oods_00046",
+      "split": "test_unseen_sampling",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg01",
+      "params": {
+        "omega0": 1.15,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 3360538,
+      "derived_view_profiles": [
+        "stream_c_unseen_extreme_delay_drop"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oods_00047",
+      "split": "test_unseen_sampling",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg02",
+      "params": {
+        "omega0": 1.4,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 3904682,
+      "derived_view_profiles": [
+        "stream_c_unseen_extreme_delay_drop"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oods_00048",
+      "split": "test_unseen_sampling",
+      "system_family": "forced_duffing_4d",
+      "param_group_id": "forced_duffing_4d__id_pg03",
+      "params": {
+        "omega0": 1.65,
+        "zeta": 0.18,
+        "beta": 0.35,
+        "amp": 0.9
+      },
+      "traj_seed": 2439841,
+      "derived_view_profiles": [
+        "stream_c_unseen_extreme_delay_drop"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00049",
+      "split": "train",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg00",
+      "params": {
+        "sigma": 10.0,
+        "rho": 26.0,
+        "beta": 2.6667
+      },
+      "traj_seed": 7528188,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00050",
+      "split": "train",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg01",
+      "params": {
+        "sigma": 10.0,
+        "rho": 27.5,
+        "beta": 2.6667
+      },
+      "traj_seed": 502730,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00051",
+      "split": "train",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg02",
+      "params": {
+        "sigma": 10.0,
+        "rho": 29.0,
+        "beta": 2.6667
+      },
+      "traj_seed": 9382924,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00052",
+      "split": "train",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg03",
+      "params": {
+        "sigma": 10.0,
+        "rho": 30.5,
+        "beta": 2.6667
+      },
+      "traj_seed": 1325174,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00053",
+      "split": "train",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg00",
+      "params": {
+        "sigma": 10.0,
+        "rho": 26.0,
+        "beta": 2.6667
+      },
+      "traj_seed": 6357229,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00054",
+      "split": "train",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg01",
+      "params": {
+        "sigma": 10.0,
+        "rho": 27.5,
+        "beta": 2.6667
+      },
+      "traj_seed": 9920012,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00055",
+      "split": "train",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg02",
+      "params": {
+        "sigma": 10.0,
+        "rho": 29.0,
+        "beta": 2.6667
+      },
+      "traj_seed": 4275724,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00056",
+      "split": "train",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg03",
+      "params": {
+        "sigma": 10.0,
+        "rho": 30.5,
+        "beta": 2.6667
+      },
+      "traj_seed": 7720587,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00057",
+      "split": "train",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg00",
+      "params": {
+        "sigma": 10.0,
+        "rho": 26.0,
+        "beta": 2.6667
+      },
+      "traj_seed": 7232393,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00058",
+      "split": "train",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg01",
+      "params": {
+        "sigma": 10.0,
+        "rho": 27.5,
+        "beta": 2.6667
+      },
+      "traj_seed": 4013236,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00059",
+      "split": "train",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg02",
+      "params": {
+        "sigma": 10.0,
+        "rho": 29.0,
+        "beta": 2.6667
+      },
+      "traj_seed": 8448348,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_tr_00060",
+      "split": "train",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg03",
+      "params": {
+        "sigma": 10.0,
+        "rho": 30.5,
+        "beta": 2.6667
+      },
+      "traj_seed": 7426153,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_va_00061",
+      "split": "val_id",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg00",
+      "params": {
+        "sigma": 10.0,
+        "rho": 26.0,
+        "beta": 2.6667
+      },
+      "traj_seed": 6925475,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_va_00062",
+      "split": "val_id",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg01",
+      "params": {
+        "sigma": 10.0,
+        "rho": 27.5,
+        "beta": 2.6667
+      },
+      "traj_seed": 1151406,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_va_00063",
+      "split": "val_id",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg02",
+      "params": {
+        "sigma": 10.0,
+        "rho": 29.0,
+        "beta": 2.6667
+      },
+      "traj_seed": 7894983,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_va_00064",
+      "split": "val_id",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg03",
+      "params": {
+        "sigma": 10.0,
+        "rho": 30.5,
+        "beta": 2.6667
+      },
+      "traj_seed": 866056,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodp_00065",
+      "split": "test_unseen_params",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__ood_pg00",
+      "params": {
+        "sigma": 14.0,
+        "rho": 35.0,
+        "beta": 3.2
+      },
+      "traj_seed": 3991538,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodp_00066",
+      "split": "test_unseen_params",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__ood_pg01",
+      "params": {
+        "sigma": 14.0,
+        "rho": 37.0,
+        "beta": 3.2
+      },
+      "traj_seed": 7305176,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodp_00067",
+      "split": "test_unseen_params",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__ood_pg02",
+      "params": {
+        "sigma": 14.0,
+        "rho": 39.0,
+        "beta": 3.2
+      },
+      "traj_seed": 4779128,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodp_00068",
+      "split": "test_unseen_params",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__ood_pg00",
+      "params": {
+        "sigma": 14.0,
+        "rho": 35.0,
+        "beta": 3.2
+      },
+      "traj_seed": 5388062,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oods_00069",
+      "split": "test_unseen_sampling",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg00",
+      "params": {
+        "sigma": 10.0,
+        "rho": 26.0,
+        "beta": 2.6667
+      },
+      "traj_seed": 6035112,
+      "derived_view_profiles": [
+        "stream_c_unseen_extreme_delay_drop"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oods_00070",
+      "split": "test_unseen_sampling",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg01",
+      "params": {
+        "sigma": 10.0,
+        "rho": 27.5,
+        "beta": 2.6667
+      },
+      "traj_seed": 4716672,
+      "derived_view_profiles": [
+        "stream_c_unseen_extreme_delay_drop"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oods_00071",
+      "split": "test_unseen_sampling",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg02",
+      "params": {
+        "sigma": 10.0,
+        "rho": 29.0,
+        "beta": 2.6667
+      },
+      "traj_seed": 8886105,
+      "derived_view_profiles": [
+        "stream_c_unseen_extreme_delay_drop"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oods_00072",
+      "split": "test_unseen_sampling",
+      "system_family": "lorenz63_4d",
+      "param_group_id": "lorenz63_4d__id_pg03",
+      "params": {
+        "sigma": 10.0,
+        "rho": 30.5,
+        "beta": 2.6667
+      },
+      "traj_seed": 9388390,
+      "derived_view_profiles": [
+        "stream_c_unseen_extreme_delay_drop"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodsys_00073",
+      "split": "test_unseen_system",
+      "system_family": "rossler_4d",
+      "param_group_id": "rossler_4d__ood_sys_pg00",
+      "params": {
+        "a": 0.2,
+        "b": 0.2,
+        "c": 5.7
+      },
+      "traj_seed": 8486683,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodsys_00074",
+      "split": "test_unseen_system",
+      "system_family": "rossler_4d",
+      "param_group_id": "rossler_4d__ood_sys_pg01",
+      "params": {
+        "a": 0.2,
+        "b": 0.2,
+        "c": 6.1
+      },
+      "traj_seed": 6544982,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodsys_00075",
+      "split": "test_unseen_system",
+      "system_family": "rossler_4d",
+      "param_group_id": "rossler_4d__ood_sys_pg00",
+      "params": {
+        "a": 0.2,
+        "b": 0.2,
+        "c": 5.7
+      },
+      "traj_seed": 1841711,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodsys_00076",
+      "split": "test_unseen_system",
+      "system_family": "rossler_4d",
+      "param_group_id": "rossler_4d__ood_sys_pg01",
+      "params": {
+        "a": 0.2,
+        "b": 0.2,
+        "c": 6.1
+      },
+      "traj_seed": 5135694,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodsys_00077",
+      "split": "test_unseen_system",
+      "system_family": "rossler_4d",
+      "param_group_id": "rossler_4d__ood_sys_pg00",
+      "params": {
+        "a": 0.2,
+        "b": 0.2,
+        "c": 5.7
+      },
+      "traj_seed": 7602681,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    },
+    {
+      "trajectory_id": "traj_oodsys_00078",
+      "split": "test_unseen_system",
+      "system_family": "rossler_4d",
+      "param_group_id": "rossler_4d__ood_sys_pg01",
+      "params": {
+        "a": 0.2,
+        "b": 0.2,
+        "c": 6.1
+      },
+      "traj_seed": 5074771,
+      "derived_view_profiles": [
+        "stream_a_fast_proprio_lowlat",
+        "stream_b_bursty_async_ooo"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "exp": "Exp012_Mechanism_Verification",
+  "version": "exp012-v1.0.0",
+  "git_commit": "4a51dd4c36eacde2cf8a4aab106c3dd0046d0f97",
+  "gpu": {
+    "device": "NVIDIA RTX A6000",
+    "uuid": "GPU-e75c3efa-c23b-39aa-778f-a09074e72eee",
+    "memory_total": "49140 MiB"
+  },
+  "n_completed_units": 18,
+  "by_arch": {
+    "Hybrid-S5-Attn": {
+      "n_seeds": 3,
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "n_params": 1915558,
+      "state_est_nrmse_mean": 0.10319277063109493,
+      "state_est_nrmse_std": 0.001409623283614941,
+      "short_forecast_nrmse_mean": 0.10380618802305834,
+      "short_forecast_nrmse_std": 0.0017187638195828034,
+      "long_blackout_nrmse_per_seed": [
+        0.2570253885173597,
+        0.2645487809536202,
+        0.24992676096842115
+      ],
+      "long_blackout_nrmse_mean": 0.25716697681313366,
+      "long_blackout_nrmse_std": 0.005970254184762735,
+      "overall_nrmse_per_seed": [
+        0.2134893330541913,
+        0.21946994910213824,
+        0.20883203290722163
+      ],
+      "overall_nrmse_mean": 0.21393043835451706,
+      "overall_nrmse_std": 0.004354097354370086,
+      "blackout_vpt_s_per_seed": [
+        2.4,
+        2.4,
+        2.4
+      ],
+      "blackout_vpt_s_mean": 2.4,
+      "blackout_vpt_s_std": 0.0,
+      "ooo_vis_arrival_nrmse_mean": 0.30080220418079034,
+      "delta_pure_ooo_per_seed": [
+        0.003057391344910343,
+        0.002386961054918313,
+        0.001232278141259202
+      ],
+      "delta_pure_ooo_mean": 0.0022255435136959525,
+      "delta_pure_ooo_direction": "consistent_positive",
+      "dup_burst_8x_rel_deg_pct_per_seed": [
+        2.0104122587803284,
+        -3.918021709030554,
+        0.5232714016162411
+      ],
+      "dup_burst_8x_rel_deg_pct_mean": -0.46144601621132814,
+      "delta_true_oversample_5x_mean": -0.05417501464478266,
+      "clock_shift_1000s_max_diff_mean": 0.006450332701206207,
+      "delta_erase_timestamps_mean": 0.21528684213433466,
+      "infer_latency_ms_per_batch_mean": 26.70427220356133,
+      "train_peak_vram_mib_mean": 690.0315755208334
+    },
+    "LMW-Mamba": {
+      "n_seeds": 3,
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "n_params": 2000496,
+      "state_est_nrmse_mean": 0.10961104331361858,
+      "state_est_nrmse_std": 0.016801372733950277,
+      "short_forecast_nrmse_mean": 0.11597134763177823,
+      "short_forecast_nrmse_std": 0.01643475859699078,
+      "long_blackout_nrmse_per_seed": [
+        0.3084699220326146,
+        0.29454647567364695,
+        0.30042906488264826
+      ],
+      "long_blackout_nrmse_mean": 0.3011484875296366,
+      "long_blackout_nrmse_std": 0.0057069411734899395,
+      "overall_nrmse_per_seed": [
+        0.25919531007529645,
+        0.24247346913391205,
+        0.2469198955529385
+      ],
+      "overall_nrmse_mean": 0.249529558254049,
+      "overall_nrmse_std": 0.007071668623336146,
+      "blackout_vpt_s_per_seed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "blackout_vpt_s_mean": 2.0,
+      "blackout_vpt_s_std": 0.0,
+      "ooo_vis_arrival_nrmse_mean": 0.2992367420964722,
+      "delta_pure_ooo_per_seed": [
+        6.429021441878291e-07,
+        -4.937648065972411e-07,
+        8.996688841134137e-07
+      ],
+      "delta_pure_ooo_mean": 3.496020739013339e-07,
+      "delta_pure_ooo_direction": "null_effect",
+      "dup_burst_8x_rel_deg_pct_per_seed": [
+        0.14373426296946187,
+        -0.10414319679127991,
+        -0.20262629496761808
+      ],
+      "dup_burst_8x_rel_deg_pct_mean": -0.054345076263145366,
+      "delta_true_oversample_5x_mean": -0.06171893662238093,
+      "clock_shift_1000s_max_diff_mean": 0.01925352991869052,
+      "delta_erase_timestamps_mean": 0.20234203198566172,
+      "infer_latency_ms_per_batch_mean": 47.285672225472005,
+      "train_peak_vram_mib_mean": 393.0086263020833
+    },
+    "MW-CTAttn": {
+      "n_seeds": 3,
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "n_params": 2014514,
+      "state_est_nrmse_mean": 0.09824920360649575,
+      "state_est_nrmse_std": 0.0073666948560658675,
+      "short_forecast_nrmse_mean": 0.09547758260747992,
+      "short_forecast_nrmse_std": 0.0041408003913552,
+      "long_blackout_nrmse_per_seed": [
+        0.2649693620067561,
+        0.26450998676770837,
+        0.27457544410339185
+      ],
+      "long_blackout_nrmse_mean": 0.26801826429261877,
+      "long_blackout_nrmse_std": 0.004640417488809252,
+      "overall_nrmse_per_seed": [
+        0.218625766712928,
+        0.21729164115785948,
+        0.22678179231668658
+      ],
+      "overall_nrmse_mean": 0.2208997333958247,
+      "overall_nrmse_std": 0.004194753517632864,
+      "blackout_vpt_s_per_seed": [
+        2.4,
+        2.4,
+        2.4
+      ],
+      "blackout_vpt_s_mean": 2.4,
+      "blackout_vpt_s_std": 0.0,
+      "ooo_vis_arrival_nrmse_mean": 0.2968434868718545,
+      "delta_pure_ooo_per_seed": [
+        3.1319941554697195e-06,
+        1.5017516216686566e-06,
+        6.451265420204244e-07
+      ],
+      "delta_pure_ooo_mean": 1.7596241063862668e-06,
+      "delta_pure_ooo_direction": "null_effect",
+      "dup_burst_8x_rel_deg_pct_per_seed": [
+        0.41467784151824094,
+        0.2206164728526155,
+        0.2556008344635932
+      ],
+      "dup_burst_8x_rel_deg_pct_mean": 0.29696504961148323,
+      "delta_true_oversample_5x_mean": -0.07389917762223498,
+      "clock_shift_1000s_max_diff_mean": 0.008729378382364908,
+      "delta_erase_timestamps_mean": 0.21171022429012287,
+      "infer_latency_ms_per_batch_mean": 23.512222183247406,
+      "train_peak_vram_mib_mean": 677.6598307291666
+    },
+    "Mamba-Dt": {
+      "n_seeds": 3,
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "n_params": 1999636,
+      "state_est_nrmse_mean": 0.31069632860600166,
+      "state_est_nrmse_std": 0.009113493775332587,
+      "short_forecast_nrmse_mean": 0.32174485716949935,
+      "short_forecast_nrmse_std": 0.013718125616639907,
+      "long_blackout_nrmse_per_seed": [
+        0.42552413510231113,
+        0.436083864401034,
+        0.4415203660462772
+      ],
+      "long_blackout_nrmse_mean": 0.4343761218498741,
+      "long_blackout_nrmse_std": 0.006641141446516357,
+      "overall_nrmse_per_seed": [
+        0.38496390389233454,
+        0.3980504653018448,
+        0.40542504226314097
+      ],
+      "overall_nrmse_mean": 0.3961464704857734,
+      "overall_nrmse_std": 0.00846102606275944,
+      "blackout_vpt_s_per_seed": [
+        1.0,
+        0.75,
+        0.0
+      ],
+      "blackout_vpt_s_mean": 0.5833333333333334,
+      "blackout_vpt_s_std": 0.42491829279939874,
+      "ooo_vis_arrival_nrmse_mean": 0.5336427439821653,
+      "delta_pure_ooo_per_seed": [
+        0.10261412110841978,
+        0.08652139852198992,
+        0.0879602058297263
+      ],
+      "delta_pure_ooo_mean": 0.09236524182004534,
+      "delta_pure_ooo_direction": "consistent_positive",
+      "dup_burst_8x_rel_deg_pct_per_seed": [
+        -0.6466348483493987,
+        -0.046440281005979404,
+        2.5821345560755193
+      ],
+      "dup_burst_8x_rel_deg_pct_mean": 0.6296864755733804,
+      "delta_true_oversample_5x_mean": -0.08974093995618944,
+      "clock_shift_1000s_max_diff_mean": 0.0018990660707155864,
+      "delta_erase_timestamps_mean": 0.01473638489898449,
+      "infer_latency_ms_per_batch_mean": 74.81482224021522,
+      "train_peak_vram_mib_mean": 887.6158854166666
+    },
+    "Trans-CTRoPE": {
+      "n_seeds": 3,
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "n_params": 2014484,
+      "state_est_nrmse_mean": 0.12010642754607014,
+      "state_est_nrmse_std": 0.012523885147173744,
+      "short_forecast_nrmse_mean": 0.1133519747999514,
+      "short_forecast_nrmse_std": 0.006283869735577022,
+      "long_blackout_nrmse_per_seed": [
+        0.2928726125706127,
+        0.27426029959701415,
+        0.2830433822048657
+      ],
+      "long_blackout_nrmse_mean": 0.28339209812416416,
+      "long_blackout_nrmse_std": 0.007602444810764294,
+      "overall_nrmse_per_seed": [
+        0.2422878931207069,
+        0.2277181768809172,
+        0.23739532263439928
+      ],
+      "overall_nrmse_mean": 0.23580046421200782,
+      "overall_nrmse_std": 0.0060540255405034825,
+      "blackout_vpt_s_per_seed": [
+        2.4,
+        2.4,
+        2.0
+      ],
+      "blackout_vpt_s_mean": 2.2666666666666666,
+      "blackout_vpt_s_std": 0.18856180831641264,
+      "ooo_vis_arrival_nrmse_mean": 0.29364511795084114,
+      "delta_pure_ooo_per_seed": [
+        -1.08114833563544e-06,
+        -2.1039335905692624e-06,
+        -9.279520357674542e-07
+      ],
+      "delta_pure_ooo_mean": -1.3710113206573855e-06,
+      "delta_pure_ooo_direction": "null_effect",
+      "dup_burst_8x_rel_deg_pct_per_seed": [
+        8.173523590923395,
+        11.449210388683138,
+        7.94735675053973
+      ],
+      "dup_burst_8x_rel_deg_pct_mean": 9.190030243382088,
+      "delta_true_oversample_5x_mean": -0.0815957021328841,
+      "clock_shift_1000s_max_diff_mean": 0.011959145466486612,
+      "delta_erase_timestamps_mean": 0.1837835249436216,
+      "infer_latency_ms_per_batch_mean": 22.75002776231203,
+      "train_peak_vram_mib_mean": 677.5509440104166
+    },
+    "Trans-IndexPE": {
+      "n_seeds": 3,
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "n_params": 2014484,
+      "state_est_nrmse_mean": 0.41439853054676035,
+      "state_est_nrmse_std": 0.018223468560022472,
+      "short_forecast_nrmse_mean": 0.4090104017935053,
+      "short_forecast_nrmse_std": 0.014822267754390477,
+      "long_blackout_nrmse_per_seed": [
+        0.5884596172015043,
+        0.5808993873158518,
+        0.5355900434360482
+      ],
+      "long_blackout_nrmse_mean": 0.5683163493178015,
+      "long_blackout_nrmse_std": 0.023345914581649824,
+      "overall_nrmse_per_seed": [
+        0.5251513426280136,
+        0.5232477113713558,
+        0.4993591922756875
+      ],
+      "overall_nrmse_mean": 0.515919415425019,
+      "overall_nrmse_std": 0.011735606675329902,
+      "blackout_vpt_s_per_seed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "blackout_vpt_s_mean": 0.0,
+      "blackout_vpt_s_std": 0.0,
+      "ooo_vis_arrival_nrmse_mean": 0.6860992706856138,
+      "delta_pure_ooo_per_seed": [
+        0.025492412389015118,
+        0.020116795735250825,
+        -0.030028791563828428
+      ],
+      "delta_pure_ooo_mean": 0.005193472186812505,
+      "delta_pure_ooo_direction": "undecided",
+      "dup_burst_8x_rel_deg_pct_per_seed": [
+        56.91087582081307,
+        59.093300807760166,
+        64.3316330900573
+      ],
+      "dup_burst_8x_rel_deg_pct_mean": 60.111936572876836,
+      "delta_true_oversample_5x_mean": 0.2818056405677501,
+      "clock_shift_1000s_max_diff_mean": 0.0013642311096191406,
+      "delta_erase_timestamps_mean": 0.0,
+      "infer_latency_ms_per_batch_mean": 23.855061115076143,
+      "train_peak_vram_mib_mean": 677.7447916666666
+    }
+  },
+  "hybrid_decision_verdict": {
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "LMW_minus_MWCTAttn_long_blackout_nrmse": {
+      "per_seed": [
+        0.0435005600258585,
+        0.030036488905938574,
+        0.025853620779256403
+      ],
+      "mean": 0.03313022323701783,
+      "direction": "consistent_positive"
+    },
+    "LMW_minus_MambaDt_ooo_arrival_nrmse": {
+      "per_seed": [
+        -0.2413382381002162,
+        -0.22898577625281746,
+        -0.23289399130404553
+      ],
+      "mean": -0.23440600188569305,
+      "direction": "consistent_negative"
+    },
+    "LMW_minus_MambaDt_dup_burst_8x_nrmse": {
+      "per_seed": [
+        -0.12290673059231583,
+        -0.15564466003542773,
+        -0.16947409146135964
+      ],
+      "mean": -0.1493418273630344,
+      "direction": "consistent_negative"
+    },
+    "retain_hybrid_for_exp013": false
+  }
+}
