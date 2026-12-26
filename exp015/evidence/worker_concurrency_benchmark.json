@@ -1,0 +1,16 @@
+{
+  "benchmarked": true,
+  "w1_ok": true,
+  "w2_ok": true,
+  "w1_wall_s_for_2_units": 12.943,
+  "w2_wall_s_for_2_units": 10.845,
+  "speedup_2_over_1": 1.193,
+  "w1_peak_vram_mib": 156.3,
+  "total_gpu_vram_mib": 81152.8,
+  "vram_headroom_safe": true,
+  "two_workers_faster_gt_1_25x": false,
+  "mode_selected": "single_process",
+  "workers": 1,
+  "decision_reason": "Measured 1-worker=12.94s vs 2-worker=10.85s (speedup=1.19x, peak_vram=156.3/81152.8 MiB) -> selected 1 worker(s) (Phase 3 8M/32M scaling always runs single-process for uncontended VRAM/throughput curves).",
+  "timestamp_utc": "2026-12-26T07:55:12Z"
+}

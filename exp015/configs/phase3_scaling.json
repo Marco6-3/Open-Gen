@@ -1,0 +1,47 @@
+{
+  "phase": "phase3_scale",
+  "description": "Phase 3 controlled parameter (2M -> 8M -> 32M) and demonstration-count scaling comparing the top confirmed native asynchronous architecture against the strongest synchronous challenger.",
+  "scales": ["2M", "8M", "32M"],
+  "data_episode_sweep_at_2M": [110, 220, 440],
+  "tasks": ["reach", "push", "grasp"],
+  "seeds": [101, 202],
+  "train_split": "train",
+  "val_split": "val_select",
+  "closed_loop_eval_split": "test_sealed",
+  "forbid_test_sealed": false,
+  "n_train_eps": 220,
+  "n_val_eps": 32,
+  "n_eval_eps": 48,
+  "windows_per_ep": 20,
+  "dart_noise_std": 0.14,
+  "epochs_by_scale": {
+    "2M": 55,
+    "8M": 50,
+    "32M": 45
+  },
+  "batch_size_by_scale": {
+    "2M": 128,
+    "8M": 128,
+    "32M": 64
+  },
+  "lr_by_scale": {
+    "2M": 0.0014,
+    "8M": 0.001,
+    "32M": 0.0006
+  },
+  "weight_decay": 0.0001,
+  "grad_clip_norm": 1.0,
+  "action_loss_weight": 4.0,
+  "state_loss_weight": 1.0,
+  "val_every_epochs": 5,
+  "checkpoint_interval_s": 240.0,
+  "use_bf16": true,
+  "eval_conditions": [
+    "S0_nominal",
+    "S1_freq_vision_5hz",
+    "S3_fixed_delay_180ms",
+    "S5_pure_ooo_arrival",
+    "S7_blackout_600ms",
+    "S9_combined"
+  ]
+}

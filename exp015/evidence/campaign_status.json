@@ -1,0 +1,108 @@
+{
+  "exp": "Exp015_A100_Architecture_Swarm",
+  "version": "0.1.0",
+  "campaign_state": "paused_after_phase2_by_user",
+  "pid": 38479,
+  "git_commit": "a3628675c3189e1de834a91975245dc126938405",
+  "gpu": {
+    "device": "cuda:0",
+    "cuda_available": true,
+    "name": "NVIDIA A100-SXM4-80GB",
+    "total_vram_mib": 81152.8,
+    "capability": "8.0",
+    "multi_processor_count": 108,
+    "bf16_supported": true
+  },
+  "started_at_utc": "2026-12-26T09:05:02Z",
+  "updated_at_utc": "2026-12-26T11:39:18Z",
+  "elapsed_campaign_wall_s": 9252.450415142,
+  "estimated_campaign_wall_cu": 33.61723650834927,
+  "estimated_cu_rate_per_hour": 13.08,
+  "estimated_cu_note": "Estimated at ~13.08 CU/hour Colab A100 reference rate",
+  "planned_phases": [
+    "phase1_screen",
+    "phase2_confirm",
+    "phase3_scale",
+    "phase4_falsify"
+  ],
+  "current_phase": null,
+  "phases_completed": [
+    "phase1_screen",
+    "phase2_confirm"
+  ],
+  "concurrency_benchmark": {
+    "mode_selected": "4_worker_parallel_2M_user_authorized",
+    "workers": 4,
+    "benchmarked": false
+  },
+  "phase_progress": {
+    "phase": "phase3_scale",
+    "phase_started_at_utc": "2026-12-26T11:39:14Z",
+    "completed_units_in_phase": 0,
+    "total_planned_units_in_phase": null,
+    "last_completed_unit_id": null,
+    "eta_current_phase_min": null
+  },
+  "cumulative_ledger_telemetry": {
+    "completed_units_total": 109,
+    "sum_unit_gpu_wall_s": 35706.018521155,
+    "sum_unit_estimated_cu": 129.73186729352983,
+    "max_peak_vram_mib": 2350.65966796875
+  },
+  "phase1_selection_preview": {
+    "selected_top_novel_candidates": [
+      "OCG-BilinearJ-CT",
+      "OCG-EntityGraph-CT",
+      "MRH-FastSlowCascade"
+    ],
+    "top_synchronous_challenger": "Sync-ZOH-Age-Extrap",
+    "selection_split": "val_select",
+    "test_sealed_used": false
+  },
+  "phase_summaries": {
+    "phase1_screen": {
+      "exp": "Exp015_A100_Architecture_Swarm",
+      "phase": "phase1_screen",
+      "version": "0.1.0",
+      "git_commit": "a3628675c3189e1de834a91975245dc126938405",
+      "gpu": {
+        "device": "cuda:0",
+        "cuda_available": true,
+        "name": "NVIDIA A100-SXM4-80GB",
+        "total_vram_mib": 81152.8,
+        "capability": "8.0",
+        "multi_processor_count": 108,
+        "bf16_supported": true
+      },
+      "n_units": 34,
+      "total_gpu_wall_time_s": 6173.829461830997,
+      "total_estimated_cu": 22.431580377985956,
+      "estimated_cu_note": "Estimated at ~13.08 CU/hour Colab A100 reference rate",
+      "test_sealed_accessed": false,
+      "generated_at_utc": "2026-12-26T09:14:51Z"
+    },
+    "phase2_confirm": {
+      "exp": "Exp015_A100_Architecture_Swarm",
+      "phase": "phase2_confirm",
+      "version": "0.1.0",
+      "git_commit": "a3628675c3189e1de834a91975245dc126938405",
+      "gpu": {
+        "device": "cuda:0",
+        "cuda_available": true,
+        "name": "NVIDIA A100-SXM4-80GB",
+        "total_vram_mib": 81152.8,
+        "capability": "8.0",
+        "multi_processor_count": 108,
+        "bf16_supported": true
+      },
+      "n_units": 72,
+      "total_gpu_wall_time_s": 29515.187674880002,
+      "total_estimated_cu": 107.23851521873067,
+      "estimated_cu_note": "Estimated at ~13.08 CU/hour Colab A100 reference rate",
+      "test_sealed_accessed": false,
+      "generated_at_utc": "2026-12-26T11:39:11Z"
+    }
+  },
+  "last_error": null,
+  "paused_note": "Stopped cleanly after phase2_confirm per user instruction (awaiting 5060 + L4 split discussion before Phase 3)."
+}

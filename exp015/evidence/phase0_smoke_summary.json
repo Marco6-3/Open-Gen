@@ -1,0 +1,21 @@
+{
+  "exp": "Exp015_A100_Architecture_Swarm",
+  "phase": "phase0_smoke",
+  "version": "0.1.0",
+  "git_commit": "a3628675c3189e1de834a91975245dc126938405",
+  "gpu": {
+    "device": "cuda:0",
+    "cuda_available": true,
+    "name": "NVIDIA A100-SXM4-80GB",
+    "total_vram_mib": 81152.8,
+    "capability": "8.0",
+    "multi_processor_count": 108,
+    "bf16_supported": true
+  },
+  "n_units": 3,
+  "total_gpu_wall_time_s": 17.00138444399954,
+  "total_estimated_cu": 0.06177169681319833,
+  "estimated_cu_note": "Estimated at ~13.08 CU/hour Colab A100 reference rate",
+  "test_sealed_accessed": false,
+  "generated_at_utc": "2026-12-26T07:54:37Z"
+}
