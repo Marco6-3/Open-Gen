@@ -1,0 +1,306 @@
+{
+  "remote_work_dir": "C:\\opengen_exp013\\work_full",
+  "n_checkpoints": 60,
+  "checkpoints": [
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__LMW-Mamba__s101/ckpt_best.pt",
+      "size_bytes": 8036801,
+      "sha256": "f6946e1ee9ecac738dfec0f48994c55c5229522e1d4b9b2e986a5b5871fe0dbe"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__LMW-Mamba__s202/ckpt_best.pt",
+      "size_bytes": 8036801,
+      "sha256": "ebe2968dcf2f6c476c3ed69ccc54fa5277ecb6be70065665a38a048735e69c08"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__LMW-Mamba__s303/ckpt_best.pt",
+      "size_bytes": 8036801,
+      "sha256": "bc5436ea015f17a24df69bcbc818a654e76e06ae0fa91592db8895269d5ada82"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__Mamba-Dt__s101/ckpt_best.pt",
+      "size_bytes": 8020664,
+      "sha256": "688f5a8d2cfc9862c62c6b698f6ede1e7b98dde7df15755ff9533760f2778c0b"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__Mamba-Dt__s202/ckpt_best.pt",
+      "size_bytes": 8020664,
+      "sha256": "54c7c443aece18dd14c069cb3ee2104e1790711f37202452fe6aa6db694359ba"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__Mamba-Dt__s303/ckpt_best.pt",
+      "size_bytes": 8020664,
+      "sha256": "1a231811b6324acb39aaae6760b3f02de72d1352428241e469116afb6a275a8e"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__MW-CTAttn__s101/ckpt_best.pt",
+      "size_bytes": 8089448,
+      "sha256": "254980ae0735c7ad5f4a859a3c73d7ae00bf9f6c25762ef9424df698bb232b86"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__MW-CTAttn__s202/ckpt_best.pt",
+      "size_bytes": 8089448,
+      "sha256": "0635f07785bf1aca938e44398831c194fb44dfbb8c71dd9341b2d2f008bd92af"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__MW-CTAttn__s303/ckpt_best.pt",
+      "size_bytes": 8089448,
+      "sha256": "4a8eb85fd57279d64f6a85893430285900352b087bab3600a71c1d9aa097e09b"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__Sync-ZOH-Grid__s101/ckpt_best.pt",
+      "size_bytes": 8110870,
+      "sha256": "47fbc62b234b7f0cd9a5aabae5bc41baa26db31403dc8924c5cb3e362d1a9f4b"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__Sync-ZOH-Grid__s202/ckpt_best.pt",
+      "size_bytes": 8110870,
+      "sha256": "1c3f30f334143f57f6e7cec34db031b9c51167d8aecc27b9e8494310fc614b16"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__Sync-ZOH-Grid__s303/ckpt_best.pt",
+      "size_bytes": 8110870,
+      "sha256": "32ce38c0d5997dc361c9f0caae43c393c7dbea920041cf2e1a8f2ab75579cb95"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__Trans-IndexPE__s101/ckpt_best.pt",
+      "size_bytes": 8085846,
+      "sha256": "1ab3344d68c3d6e66a4fb9b1a5fdc215f573e59dec0c3330efd6d333b749ac1d"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__Trans-IndexPE__s202/ckpt_best.pt",
+      "size_bytes": 8085846,
+      "sha256": "b3d258b0fe75acfb83088fe810c4133ad1dd4dcaa42ac5522d9d3dd84f041403"
+    },
+    {
+      "rel_path": "checkpoints_13a/exp013a_dysts__Trans-IndexPE__s303/ckpt_best.pt",
+      "size_bytes": 8085846,
+      "sha256": "438d0d839abb54420287ebeadb94394a09ea71401d32659016ffb9f7875ca701"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__LMW-Mamba__s101/ckpt_best.pt",
+      "size_bytes": 8046849,
+      "sha256": "8c6407b82a1c49c47c66ffb1daa9fffc052581a87752e9803823baeb2b604904"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__LMW-Mamba__s202/ckpt_best.pt",
+      "size_bytes": 8046849,
+      "sha256": "7cf25969d1e91030825125574c03a004f7703930f383a0820129d0d250641d5f"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__LMW-Mamba__s303/ckpt_best.pt",
+      "size_bytes": 8046849,
+      "sha256": "d9cb055fcc0921b550a55a4ae06db782c09d9f58cea46cb80c1bac9a1a325cfd"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__Mamba-Dt__s101/ckpt_best.pt",
+      "size_bytes": 8054840,
+      "sha256": "8372fc5ebe7ac3702f01cbeb1be4c673767446c537c82be558fb7ad19e38dd2a"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__Mamba-Dt__s202/ckpt_best.pt",
+      "size_bytes": 8054840,
+      "sha256": "e4073dcef1fb6ea20a684127333762669669c496db7dc1b1c13346429ef82593"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__Mamba-Dt__s303/ckpt_best.pt",
+      "size_bytes": 8054840,
+      "sha256": "859472b9bde76553882663cb588969466277e505c0014c1714ffbae456eb7caa"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__MW-CTAttn__s101/ckpt_best.pt",
+      "size_bytes": 8121000,
+      "sha256": "525992761ccf0b0fb5d88dab94cc15bc1ee0b6c488f89dcc8a7c4d5a73d53e59"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__MW-CTAttn__s202/ckpt_best.pt",
+      "size_bytes": 8121000,
+      "sha256": "3b620dd2300e004ab4e5fcee80b46216ef2c4c02ba85d24046a5a22b871da3a9"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__MW-CTAttn__s303/ckpt_best.pt",
+      "size_bytes": 8121000,
+      "sha256": "777fb60b96763d6a3aefc7209a6c933ed6f1812c205dce8e120c7eec18d026ad"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__Sync-ZOH-Grid__s101/ckpt_best.pt",
+      "size_bytes": 8068694,
+      "sha256": "7a2745c06f0d4f1ac5e4b9e79f2c0bdcd7c50c529faee82207028e22b6c09dd2"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__Sync-ZOH-Grid__s202/ckpt_best.pt",
+      "size_bytes": 8068694,
+      "sha256": "0c930035cf4496e67fd32edfb41cb84e7434e11ab8649971db5754abd3ad06b4"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__Sync-ZOH-Grid__s303/ckpt_best.pt",
+      "size_bytes": 8068694,
+      "sha256": "fb8ba57f96f056469b1e19426380cc59bc9ab51bf8d5475b9573406d0afcb323"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__Trans-IndexPE__s101/ckpt_best.pt",
+      "size_bytes": 8117398,
+      "sha256": "0ed0c46ac8ad0de36866d34ab0b86f019733b2e6ddb121b193c2d9b1ad1d0fdc"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__Trans-IndexPE__s202/ckpt_best.pt",
+      "size_bytes": 8117398,
+      "sha256": "6707c28d4a3fa47673bd35a86273848385860ee750e01fb9f8b2039c81be9db8"
+    },
+    {
+      "rel_path": "checkpoints_13c_grasp/exp013c_grasp__Trans-IndexPE__s303/ckpt_best.pt",
+      "size_bytes": 8117398,
+      "sha256": "3332fcd95d8f1e8cbefdb6f96ebb2f0c9fef1ab9e520678880e75d66e7aba044"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__LMW-Mamba__s101/ckpt_best.pt",
+      "size_bytes": 8046081,
+      "sha256": "be28cf16555ba00d08b55eb4b3297014ca27febf5a74aff0fb38c9d3a99d9226"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__LMW-Mamba__s202/ckpt_best.pt",
+      "size_bytes": 8046081,
+      "sha256": "e8ec474a1111f514277692e2f25754de59e4de23c23d3d34ac06fd2b7986399e"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__LMW-Mamba__s303/ckpt_best.pt",
+      "size_bytes": 8046081,
+      "sha256": "c0cd8f8ebccbef03c11913a6a3a94696784586fe7c1e0cb0694ce928cc2102ef"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__Mamba-Dt__s101/ckpt_best.pt",
+      "size_bytes": 8054008,
+      "sha256": "2db531536aa376313306d5e4d69d7d7f8461498529c76debcd23307970e80507"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__Mamba-Dt__s202/ckpt_best.pt",
+      "size_bytes": 8054008,
+      "sha256": "aaa652a23ce938bed2ef06b8a3872aee842f1872266c235f3a2833da90573d46"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__Mamba-Dt__s303/ckpt_best.pt",
+      "size_bytes": 8054008,
+      "sha256": "c2a94c0448bd316841ffed2a8e36dd5849430512091aa0c7e499d5f8fc4bf3f3"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__MW-CTAttn__s101/ckpt_best.pt",
+      "size_bytes": 8120232,
+      "sha256": "15f0a6bbf469162c80511d6ead9c6862d65c02a44904b018e0e0f759b425779b"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__MW-CTAttn__s202/ckpt_best.pt",
+      "size_bytes": 8120232,
+      "sha256": "e95f78317209c15bfd8b227350cede6db4ed6d89c2278e31806f2b4ece98b5cc"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__MW-CTAttn__s303/ckpt_best.pt",
+      "size_bytes": 8120232,
+      "sha256": "3b0d1ee23f4b68677bbc597c2d6e0dc9f8437959a3302969f2c25b5d567a8b1c"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__Sync-ZOH-Grid__s101/ckpt_best.pt",
+      "size_bytes": 8067926,
+      "sha256": "0485504ceab189b73dca6de2cbf5644813f5e3b99de3ba216cb35ba4fe42183d"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__Sync-ZOH-Grid__s202/ckpt_best.pt",
+      "size_bytes": 8067926,
+      "sha256": "0a58c535b3a187337db81cb4ca505a7c836f2ac8a7401684ec6acd3d2549cfb5"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__Sync-ZOH-Grid__s303/ckpt_best.pt",
+      "size_bytes": 8067926,
+      "sha256": "06bf6b45621cda6822b8a4591d536359a279505947dfdaf68da13428f2a15805"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__Trans-IndexPE__s101/ckpt_best.pt",
+      "size_bytes": 8116630,
+      "sha256": "938029b1dbb2381e02b7335642cb0917f903533b488b035080ae4c317deda7ec"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__Trans-IndexPE__s202/ckpt_best.pt",
+      "size_bytes": 8116630,
+      "sha256": "48e7cde7e86ab2099631226674cc546386d2f11d77d7a0468d3a3d09c503d289"
+    },
+    {
+      "rel_path": "checkpoints_13c_push/exp013c_push__Trans-IndexPE__s303/ckpt_best.pt",
+      "size_bytes": 8116630,
+      "sha256": "7919a0d86823d702d53bf82074a431d52a30946ef968a99545c51628bec34155"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__LMW-Mamba__s101/ckpt_best.pt",
+      "size_bytes": 8046081,
+      "sha256": "f63e3c9999bd2eba0fc86701b35ca4be3739bf7e30f7506109c329f8befb12b4"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__LMW-Mamba__s202/ckpt_best.pt",
+      "size_bytes": 8046081,
+      "sha256": "c9df3f76f12f520dcfda619d0dab97aac7241277adf2168ac1d94794a98726c7"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__LMW-Mamba__s303/ckpt_best.pt",
+      "size_bytes": 8046081,
+      "sha256": "d666dea99c911f569478cd23dafbb0c8aba171c8af8aefaf7cdc921857ce2bd6"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__Mamba-Dt__s101/ckpt_best.pt",
+      "size_bytes": 8054008,
+      "sha256": "474ededb83a67708e697db2525c5b82074f4fd2760c809aca3ed48e480776017"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__Mamba-Dt__s202/ckpt_best.pt",
+      "size_bytes": 8054008,
+      "sha256": "2693e2f5ee40497c64af0f19be2e26af4c05ea1246efdfcc3c13f8484874729e"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__Mamba-Dt__s303/ckpt_best.pt",
+      "size_bytes": 8054008,
+      "sha256": "0cc3f1eb51a2b804a4dc5af1f0d24f69e518212f50af6d9350eec5e1bbf30fcf"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__MW-CTAttn__s101/ckpt_best.pt",
+      "size_bytes": 8120232,
+      "sha256": "3a4487d89cd31971c907be40e13796576de29a8b1f4f15e54ef6178d494c88b3"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__MW-CTAttn__s202/ckpt_best.pt",
+      "size_bytes": 8120232,
+      "sha256": "9375d2f3580f29600634d27604ff05e80d3ac164d66fe2eeab8cbf3317f6af58"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__MW-CTAttn__s303/ckpt_best.pt",
+      "size_bytes": 8120232,
+      "sha256": "786408a45f9e8159dee77e1c52466ef182ce8101c5174a225a4c03ebea579c80"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__Sync-ZOH-Grid__s101/ckpt_best.pt",
+      "size_bytes": 8067926,
+      "sha256": "30a97c559c9f99d9f65569c78b26d764ca27ec88f58a7a5d618eb361f6a55763"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__Sync-ZOH-Grid__s202/ckpt_best.pt",
+      "size_bytes": 8067926,
+      "sha256": "ca9d548009341341ad282019de5bd887d876e216439fa9c781835c5bec06a527"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__Sync-ZOH-Grid__s303/ckpt_best.pt",
+      "size_bytes": 8067926,
+      "sha256": "f1794795b56457cc73f08c40adb627be4b22c773db88f3ef8dc67622e3b390e9"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__Trans-IndexPE__s101/ckpt_best.pt",
+      "size_bytes": 8116630,
+      "sha256": "3416acf64ea1afa239d76bde131648915a33f9cfc23bc5210da8a1b5644acd3e"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__Trans-IndexPE__s202/ckpt_best.pt",
+      "size_bytes": 8116630,
+      "sha256": "97f86dd3f8e0356bf53e21e53c3f7b56c740e430831afa8931701a668b328233"
+    },
+    {
+      "rel_path": "checkpoints_13c_reach/exp013c_reach__Trans-IndexPE__s303/ckpt_best.pt",
+      "size_bytes": 8116630,
+      "sha256": "de3055fecf79e7c0dfd794f18082b01ede97760edfe0403d8d53723e1b4e05ab"
+    }
+  ]
+}

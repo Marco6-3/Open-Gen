@@ -1,0 +1,14 @@
+{
+  "reach": {
+    "n_eval_episodes": 48,
+    "oracle_fullstate_success_rate": 1.0
+  },
+  "push": {
+    "n_eval_episodes": 48,
+    "oracle_fullstate_success_rate": 0.9583333333333334
+  },
+  "grasp": {
+    "n_eval_episodes": 48,
+    "oracle_fullstate_success_rate": 1.0
+  }
+}

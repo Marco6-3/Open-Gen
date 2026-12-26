@@ -1,5 +1,43 @@
 # OpenGen-Lab 研究交接
 
+## 2026-12-26 10:12 · Exp013 全套 60/60 单元（MuJoCo 三阶段机械臂闭环 C + dysts 跨系统外部验证 A）完整收官归档
+
+[Exp013 立项说明](exp013/CHARTER_EXP013.md) · [Exp013 正式报告](exp013/REPORT_EXP013.md) · [Exp013 汇总 JSON](exp013/evidence/summary_exp013.json) · [Exp013 账本](exp013/evidence/ledger_exp013.jsonl) · [Exp013 专家基准](exp013/evidence/oracle_stats_13c.json) · [Exp013 远端权重哈希清单](exp013/evidence/remote_checkpoint_manifest.json) · [Exp012 正式报告](exp012/REPORT_EXP012.md)
+
+- **运行状态**:
+  1. **`Exp013` 已在实验室单卡 `NVIDIA RTX A6000`（`49,140 MiB`，UUID `GPU-e75c3efa-c23b-39aa-778f-a09074e72eee`）完整收官（`Exp013-C` 45/45 单元 + `Exp013-A` 15/15 单元 = 60/60 个约 2M 参数单元，`EXIT_CODE=0`，0 报错，连续 GPU 耗时 `722.58 min` / `12.04h`）**。
+  2. **设备已清零空闲**：结项核验 A6000 显存占用 `289 MiB / 49,140 MiB`、GPU 利用率 `1%`、温度 `64°C`、0 残留 Python 计算进程；远端 `C:\opengen_exp013\work_full` 已持久化全部 `60` 个最优权重 `.pt`（SHA-256 清单已同步本地）；全部证据与报告已双备份至本地 `exp013/` 与云盘 `H:\我的云端硬盘\OpenGen-Research\Exp013_A6000\`。
+  3. **历史零修改校验通过**：`open_gen/`、`experiments/exp_001*..exp_007*`、`exp008/`、`exp009/`、`exp010/`、`exp011_mve/` **零修改**；全程 **0 Colab GPU 消耗**。
+- **区分设备检查 / 训练 / 任务评测**:
+  - **设备检查与代码门禁**:
+    - 本地静态检查与全套单测：`.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve exp011b data001 exp012 exp013` **`All checks passed!`**；`python -m pytest -q exp011_mve/tests exp011b/tests data001/tests exp012/tests exp013/tests` **`25 passed, 1 skipped`**；
+    - 远端 `a6000` MuJoCo `4.0.1` 门禁与 GPU 冒烟：`exp013/tests` **`4 passed`**，`exp013.runner --mode smoke` **`6.08 min`** 0 报错通过；结项 `nvidia-smi` 空闲清零通过。
+  - **训练（A6000 共 `60` 个约 2.0M 参数独立单元，统一 `T3a` 双视图多频异步监督，SIRA 权重 `0.0`）**:
+    - `Exp013-C`（MuJoCo 三阶段机械臂操控）：`3` 任务（`reach`、`push`、`grasp`）× `5` 模型（`Sync-ZOH-Grid`, `Trans-IndexPE`, `MW-CTAttn`, `Mamba-Dt`, `LMW-Mamba`）× `3` 种子（`101, 202, 303`）= `45` 单元（每单元 `4,400` 双视图窗口 × `60` 轮 = `4,140` 步，仅见常规频率 `(50,20,50)/(40,15,40)/(60,25,60) Hz`）；
+    - `Exp013-A`（`dysts` 混沌吸引子）：`5` 模型 × `3` 种子 = `15` 单元（仅在 6 类已知混沌族 `1,920` 条 ID 参数轨迹上训练 `55` 轮 = `1,650` 步）。
+  - **任务评测（全部严格冻结权重、零测试期微调）**:
+    - **`Exp013-C` 闭环物理评测（累计 `12,960` 回合 MuJoCo 500 Hz 物理仿真 / 50 Hz 闭环控制）**：在匹配的 48 组初态上分步评测 `C0`（训练频率）、`C1`（`100/5/100 Hz` 稀疏视觉）、`C2`（`15/30/80 Hz` 反转频率）、`C3`（非周期泊松时钟）、`C4`（叠加 `180 ms` 视觉延迟乱序）与 `C5`（叠加 `[0.80s, 1.40s]` 视觉+本体黑障 `0.60s`）的在线状态估计 NRMSE、闭环成功率及相对 `C0` 变化量；
+    - **`Exp013-A` 三级跨动力学配对评测**：固定 `T_obs=6.0s`、`H=1.5s`，分别在 `A1`（已知 6 系统 ID 参数）、`A2`（已知 6 系统未见偏移参数 `25%–45%`）、`A3`（完全未见 4 类混沌族 `Thomas/Dadras/RabinovichFabrikant/Lorenz84`）内配对评测 `S0_sync_20hz`、`S1_multirate_async`、`S2_async_ooo_delay`、`S3_dup_burst_8x`。
+- **Exp013 核心发现与瓶颈定位（完整数据与逐种子核对见 [REPORT_EXP013.md](exp013/REPORT_EXP013.md)）**:
+  1. **`ArmReach3D` vs `ArmPush3D` 的结构性反转揭示跨模态同步对齐与物理时间滞后补偿的双重必要性**：
+     - 在大范围随机底座偏航角的纯运动学任务 `ArmReach3D` 中，`Sync-ZOH-Grid` 因第 0 层同帧拼接三路模态、利于多层 FFN 计算非线性逆运动学 $J(q)^\top \Delta p$，在 `C0–C2` 取得 `89.6%–95.8%`（单模态事件流架构仅 `0.8%–8.3%`）；但一旦进入 `C4`（`180ms` 延迟乱序）与 `C5`（`0.60s` 黑障），`Sync-ZOH-Grid` 在 `3/3` 种子一致暴跌 **`-41.0%`（`94.4% → 53.5%`）** 与 **`-54.2%`（`94.4% → 40.3%`）**。
+     - 在接触与时序主导的 `ArmPush3D` 中，**`MW-CTAttn` 未见条件平均成功率（`37.4% ± 8.7%`）跃居全场第一，在 `3/3` 种子上一致击败 `Sync-ZOH-Grid`（`27.5% ± 2.9%`）与 `Trans-IndexPE`（`22.2% ± 3.9%`）**；`Trans-IndexPE` 从训练频率 `C0` 的 `44.4%` 在未见稀疏视觉 `C1` 与泊松时钟 `C3` 下暴跌 `-27.8%` / `-29.2%`；`C4` 乱序下 `MW-CTAttn` 达 **`45.1%`**（流式 `Mamba-Dt` 退化 `-22.2%` 至 `19.4%`），而 `C5` 中途黑障下连续状态 **`Mamba-Dt`（`44.4%`）在 `3/3` 种子一致击败 `Sync-ZOH-Grid`（`27.8%`）**。
+  2. **`ArmGrasp3D` 暴露端到端 `2M` 模仿头耦合瓶颈**：6-DOF 刚体触觉抓取全状态专家为 `100.0%`，但端到端 `2M` 模型未见条件均值仅 `3.1%–14.9%`（其中 `Trans-IndexPE` 在 `C1` 稀疏视觉下 `3/3` 种子全灭 `0.0%`，`Sync-ZOH-Grid` 出现 `s303` `0.0%` 崩溃反例，`LMW-Mamba` 取得最低状态估计误差 `0.3114` 与最稳健 `C4` 乱序抓取率 `15.3% ± 1.0%`），直接指明需按 `capability-codesign` 解耦状态估计与控制器。
+  3. **`Exp013-A` `dysts` 外部验证确认跨参数迁移优势并划清跨全新向量场边界**：在已知系统族（`A1`）与**留出未见物理参数（`A2`）**上，`MW-CTAttn` 与 `LMW-Mamba` 在全部 `4/4` 采样条件、`3/3` 种子上一致击败 `Sync-ZOH-Grid`、`Mamba-Dt` 与 `Trans-IndexPE`（`A1` 乱序误差较 `Sync-ZOH` 降 `-41.3%`，`A2` 乱序状态估计误差降 `-25.4%`）；在完全未见的 4 类混沌族（`A3`）上，当前状态滤波仍保持有效迁移（`LMW-Mamba` `EstNRMSE = 0.60–0.66` vs `Trans-IndexPE` `1.09–1.16`），但 `1.5s` 远期预测逼近 `0.92–1.13` 饱和边界。
+- **实际跑过的核心命令**:
+  - 远端 A6000 过夜守护：`cmd.exe /c C:\opengen_exp013\run_overnight_detached.cmd`（内部执行 `C:\opengen_exp009\venv\python.exe -u -m exp013.runner --repo-root C:\opengen_exp013\repo --work-dir C:\opengen_exp013\work_full --evidence-dir C:\opengen_exp013\evidence_full --mode full --suites 13c 13a`）
+  - 本地证据回收与门禁复核：`scp "a6000:C:/opengen_exp013/evidence_full/*" "exp013/evidence/"`、`.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve exp011b data001 exp012 exp013`、`python -m pytest -q exp011_mve/tests exp011b/tests data001/tests exp012/tests exp013/tests`
+- **证据位置**: [exp013/REPORT_EXP013.md](exp013/REPORT_EXP013.md) · `exp013/evidence/`（`summary_exp013.json`、`ledger_exp013.jsonl`、`oracle_stats_13c.json`、`remote_checkpoint_manifest.json`）· 远端 `a6000:C:\opengen_exp013\work_full\` · 云盘备份 `H:\我的云端硬盘\OpenGen-Research\Exp013_A6000\`
+- **未完成项（对齐 `marco/research/capability-codesign` `c981548` 归档后决策顺序）**:
+  1. **合并 `marco/research/capability-codesign` 规划并启动“状态估计与控制器解耦 + 显式观测包龄因果同步帧”对照实验**：针对 `Exp013-C` 定位出的主瓶颈，先固定确定性控制器单独评测各异步估计器 + 显式包龄因果同步帧在 `ArmReach3D / ArmPush3D / ArmGrasp3D`（`C0–C5`）上的恢复能力；
+  2. **接入 `212-robot` 真实硬件离线时序日志与不停表墙钟延迟评测（AsyncRoboSim 范式）**：将主机轮询节奏、跨轴年龄差与模型自身推理耗时计入 `t_exec` 闭环重测。
+- **下一条可执行命令（复核 Exp011 至 Exp013 全套单测、代码门禁与历史目录零改动）**:
+  ```powershell
+  python -m pytest -q exp011_mve/tests exp011b/tests data001/tests exp012/tests exp013/tests; .\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve exp011b data001 exp012 exp013; git diff --stat -- open_gen/ experiments/ exp008/ exp009/ exp010/ exp011_mve/
+  ```
+
+---
+
 ## 2026-12-25 22:05 · Exp012 机制验证（RTX A6000 · 18/18 单元）收官与 Exp013 脱机过夜守护启动
 
 [Exp012 立项说明](exp012/CHARTER_EXP012.md) · [Exp012 正式报告](exp012/REPORT_EXP012.md) · [Exp012 汇总 JSON](exp012/evidence/summary_exp012.json) · [Exp012 账本](exp012/evidence/ledger_exp012.jsonl) · [Exp012 远端权重哈希清单](exp012/evidence/remote_checkpoint_manifest.json) · [Exp013 立项说明](exp013/CHARTER_EXP013.md)
