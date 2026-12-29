@@ -1,0 +1,77 @@
+﻿[
+    {
+        "job_id":  "00_disconnect_smoke",
+        "phase":  "disconnect_smoke",
+        "mode":  "smoke",
+        "status":  "completed",
+        "attempts":  1,
+        "max_retries":  2,
+        "requires_exp014_0_gate":  false,
+        "created_at":  "2026-12-26T12:12:18",
+        "target_duration_min":  4.5,
+        "started_at":  "2026-12-26T12:13:06",
+        "wall_min":  4.502,
+        "finished_at":  "2026-12-26T12:17:37"
+    },
+    {
+        "job_id":  "01_exp014_0_audit",
+        "phase":  "exp014_0",
+        "mode":  "full",
+        "status":  "completed",
+        "attempts":  1,
+        "max_retries":  2,
+        "requires_exp014_0_gate":  false,
+        "created_at":  "2026-12-26T12:12:18",
+        "started_at":  "2026-12-26T12:17:37",
+        "wall_min":  165.752,
+        "finished_at":  "2026-12-26T15:03:22"
+    },
+    {
+        "job_id":  "02_exp014_a_kinematics",
+        "phase":  "exp014_a",
+        "mode":  "full",
+        "status":  "completed",
+        "attempts":  1,
+        "max_retries":  2,
+        "requires_exp014_0_gate":  true,
+        "created_at":  "2026-12-26T12:20:08",
+        "started_at":  "2026-12-26T15:03:22",
+        "wall_min":  366.638,
+        "finished_at":  "2026-12-26T21:10:00"
+    },
+    {
+        "job_id":  "03_exp014_b_decoupled",
+        "phase":  "exp014_b",
+        "mode":  "full",
+        "status":  "completed",
+        "attempts":  1,
+        "max_retries":  2,
+        "requires_exp014_0_gate":  true,
+        "created_at":  "2026-12-26T12:20:08",
+        "tasks":  [
+                      "reach",
+                      "push",
+                      "grasp"
+                  ],
+        "started_at":  "2026-12-26T21:10:01",
+        "wall_min":  1699.859,
+        "finished_at":  "2026-12-28T01:29:52"
+    },
+    {
+        "job_id":  "04_exp014_c_round1_reach_push",
+        "phase":  "exp014_c",
+        "mode":  "full",
+        "status":  "completed",
+        "attempts":  1,
+        "max_retries":  2,
+        "requires_exp014_0_gate":  true,
+        "created_at":  "2026-12-26T12:20:08",
+        "tasks":  [
+                      "reach",
+                      "push"
+                  ],
+        "started_at":  "2026-12-28T01:29:52",
+        "wall_min":  595.411,
+        "finished_at":  "2026-12-28T11:25:22"
+    }
+]
