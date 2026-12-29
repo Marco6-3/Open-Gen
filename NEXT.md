@@ -1,5 +1,107 @@
 # OpenGen-Lab 研究交接
 
+## 2026-12-29 · Exp014 和 Exp015 合入默认研究分支
+
+后续研究从 `research/exp010-physical-time` 继续。Exp014（`8380dec`）与 Exp015（`0f07163`）都基于 Exp013（`a362867`）。`research/capability-codesign`（`c981548`）的联合设计记录已完整保留在下方 12 月 25 日的交接中。`main` 仍指向上游原版。
+
+- **Exp014** 已完成 A6000 首轮诊断。见[结果摘要](exp014/reports/MORNING_DIGEST_EXP014.md)和[队列终态](exp014/evidence/queue_final_status.json)。
+- **Exp015** 已完成 A100 上的 Phase 0–2，确认阶段 72/72 个单元完成。Phase 3 和 Phase 4 尚未启动。见[交接](exp015/NEXT.md)、[阶段状态](exp015/evidence/campaign_status.json)和[实验账本](exp015/evidence/ledger_exp015.jsonl)。
+- **本次核验** `git merge-tree --write-tree 8380dec 0f07163` 无冲突。两个实验目录的 Git 树与来源提交逐一相同。合并前在独立工作目录运行 `python -m pytest -q exp014/tests exp015/tests -rs --disable-warnings --tb=short --basetemp="$shortPath"`，其中 `$shortPath` 为全新短路径。CPU 测试 237 项通过，3 项因缺少 MuJoCo 跳过。本次未启动 GPU 训练或正式闭环评测。
+
+下一步可在已安装 MuJoCo 的环境补跑以下三项测试。继续 Phase 4 之前，应先检查 [runner.py](exp015/runner.py) 中任务、训练种子与权重是否逐一对应，并复核 Push 的两组 180 ms 条件。下文按归档时点保留原有记录。
+
+```bash
+python -m pytest -q exp014/tests exp015/tests -k "isolated_kinematic_controller_cannot_read_live_mujoco_state or closed_loop_mujoco_falsification_rollouts or mujoco_physics_rollout_when_installed" -rs
+```
+
+---
+
+## 2026-12-29 19:30 · Exp014 Wave 1（014-0 / A / B / C 首轮）A6000 完整收官、Google Drive 归档与 GitHub 推送
+
+[Exp014 实验章程](exp014/CHARTER_EXP014.md) · [Exp014 完整清晨摘要](exp014/reports/MORNING_DIGEST_EXP014.md) · [Exp014 权重哈希清单](exp014/evidence/remote_checkpoint_manifest.json) · [Exp014 队列终态](exp014/evidence/queue_final_status.json) · [Exp014 最新心跳](exp014/evidence/latest_daemon_heartbeat.json) · [Exp013 正式报告](exp013/REPORT_EXP013.md)
+
+- **运行状态**:
+  1. **Wave 1 全部 5 个排队任务 100% 一次通过并释放 GPU**：实验室单卡 `NVIDIA RTX A6000`（`DESKTOP-OKA66E6`）后台任务计划程序守护 `OpenGen_Exp014_Daemon` 自 `2026-12-26 12:13` 连续运行至 `2026-12-28 11:25`（累计约 **47.2 小时**，**0 失败、0 重试、0 `stderr` 报错**），完成后优雅退出释放 GPU（`daemon_state = idle_queue_complete`，显存 `1,043 / 49,140 MiB`，利用率 `2%`，温度 `68°C`，剩余磁盘 `283.03 GB`）。
+  2. **任务逐项耗时**:
+     - `00_disconnect_smoke`: `completed`（`attempts=1`, `4.50 min`）
+     - `01_exp014_0_audit`: `completed`（`attempts=1`, `165.75 min`）
+     - `02_exp014_a_kinematics`: `completed`（`attempts=1`, `366.64 min`）
+     - `03_exp014_b_decoupled`: `completed`（`attempts=1`, `1,699.86 min`）
+     - `04_exp014_c_round1_reach_push`: `completed`（`attempts=1`, `595.41 min`）
+  3. **云盘与 GitHub 双归档**：
+     - **Google Drive**（`H:\我的云端硬盘\OpenGen-Research\Exp014_A6000\`）：完整备份全部证据 `evidence/`、摘要 `reports/`、队列与心跳 `queue/` & `heartbeat/`、运行日志 `logs/`、源码 `source/exp014/` 以及全部 **438 个最佳权重与完成标记文件**（`183 × ckpt_best.pt` + `36 × head_best.pt` + `183 × train_complete.json` + `36 × head_done.json`，合计 `1,427.65 MB`，全部通过 SHA-256 逐文件校验；8.47 GB 断点续训临时快照 `ckpt_latest_a/b.pt` 仍完整留存于远端 `a6000:C:\opengen_exp014\checkpoints\`）。
+     - **GitHub**（分支 `research/exp014-diagnosis` → `Marco6-3/Open-Gen`）：提交全部代码、完整 `exp014/evidence/`（`ledger_exp014_{0,a,b,c}.jsonl`、`summary_exp014_{0,a,b,c}.json`、`remote_checkpoint_manifest.json`、`queue_final_status.json`、`latest_daemon_heartbeat.json`）与最新 `exp014/reports/MORNING_DIGEST_EXP014.md`；零大文件 `.pt` 入库、零修改历史实验目录。
+- **区分设备检查 / 训练 / 任务评测**:
+  - **设备检查与门禁**:
+    - `01_exp014_0_audit`：`60/60` 历史权重 SHA-256 `verified=True`，9 项因果与数值门禁 `gate_passed=True`（`no_future_leakage=True`），原版 `SR_legacy` 复现最大误差 `0.00e+00`；300ms 修正口径 `SR_corrected` 与 30ms `SR_legacy` 在 C0 上差值仅 `0.0–1.4 pp`。
+    - 归档后静态检查与单测：`ruff check --select F,I,E9 exp014` 与 `pytest -q exp014/tests` 复核通过；历史目录 `git diff --stat` 为空。
+  - **训练（A6000 共完成 `183` 个主干模型 + `36` 个冻结特征动作头训练单元）**:
+    - `014-A`: `51` 单元（`A1_fk`, `A2_spatial_delta`, `A3_cross_modal_ik`, `A5_60ep` × 4 架构 × 3 种子 + `MW-CTAttn` `180ep` × 3 种子）；
+    - `014-B`: `144` 单元（3 任务 × 4 架构 × 3 种子 × `[B2, B3_frozen, B3_joint, B1]`）；
+    - `014-C`: 复用 `014-B` 共有检查点并补训 `Sync-ZOH-Age-Delta`、`Sync-Extrapolation`（Reach + Push）。
+  - **任务评测核心结果（详见 [MORNING_DIGEST_EXP014.md](exp014/reports/MORNING_DIGEST_EXP014.md)）**:
+    1. **014-A 运动学诊断**：原版异步架构并非学不会正运动学（`A1_fk`: `MW-CTAttn 0.0114` vs `Sync-ZOH 0.0094`），瓶颈断崖出现在 **`A2` 空间差值 $p_{\text{goal}}-p_{\text{ee}}$**（`MW-CTAttn 0.4518`, `LMW-Mamba 0.4881` vs `Concat-MLP 0.0506`）；3 倍训练时长（`180ep`）仅把 `MW-CTAttn` Reach 闭环从 `7.6%` 提到 `18.1%`。
+    2. **014-B 状态估计与控制解耦**：
+       - `Reach`：`B2` 解耦让 `Sync-ZOH` 从端到端 `82.6% / 70.1%` 升至 **`97.9% / 96.6%`**（持平经典 `AsyncEKF/ConstVel` `97.3%`），但 `MW-CTAttn`（`12.5% / 7.6%`）与 `LMW-Mamba`（`18.1% / 10.4%`）仍无法通过解耦恢复。
+       - `Push`：零参数经典基线 `B4_Classical-ConstVel` 达 **`S0=75.0%, S4_180ms=62.5%, 未见=47.6%`**，`B3_frozen::Sync-ZOH-Age` 未见达 **`47.5%`**。
+       - `Grasp`：神经网络 25D 状态估计严重失真（NRMSE `0.28–0.64`，`B2` 全部 `<12%`）；经典 `AsyncEKF/ZOH` `S0=100.0%`，但 `180ms` 纯延迟骤降至 `10.4–16.7%`。
+    3. **014-C 时间感知强同步基线挑战**：
+       - **物理外推同步模型在 Reach 与 Push 上均已反超原版 `MW-CTAttn` 与 `LMW-Mamba`**：`Reach` 下 `Decoupled_B2::Sync-ZOH` 未见 **`97.1%`**（`10–400ms` 均值 **`97.9%`**）；`Push` 下 `Decoupled_B2::Sync-Extrapolation` 未见 **`42.6%`**（`10–400ms` 均值 **`53.4%`** vs `E2E::MW-CTAttn` `35.7% / 40.0%`）。
+       - **两项单变量机制结论**：纯乱序效应（`S7 - S5`）全模型接近 **`0.0%`**（`±0.7%` 内）；直接喂原始线性 `age`（`Sync-ZOH-Age`）在 OOD 大延迟下反而退化（Reach `10–400ms` `86.8% → 63.8%`），与 `Exp015` 在 Colab A100 上的独立发现完全一致。
+- **实际跑过的核心命令**:
+  - 远端 A6000 脱机队列执行：`C:\opengen_exp009\venv\python.exe -u -m exp014.scheduler --root-dir C:\opengen_exp014 --repo-root C:\opengen_exp014\source --exp013-work-dir C:\opengen_exp013\work_full --action daemon`
+  - 证据与权重归档：生成 438 文件 SHA-256 清单并流式同步至 `H:\我的云端硬盘\OpenGen-Research\Exp014_A6000\`，推送分支 `research/exp014-diagnosis` 至 `https://github.com/Marco6-3/Open-Gen.git`。
+- **证据位置**:
+  - GitHub (`research/exp014-diagnosis`)：[exp014/reports/MORNING_DIGEST_EXP014.md](exp014/reports/MORNING_DIGEST_EXP014.md) · `exp014/evidence/`（`summary_exp014_{0,a,b,c}.json`、`ledger_exp014_{0,a,b,c}.jsonl`、`remote_checkpoint_manifest.json`、`queue_final_status.json`、`latest_daemon_heartbeat.json`）
+  - Google Drive：`H:\我的云端硬盘\OpenGen-Research\Exp014_A6000\`（含全部 438 个最佳权重、证据、日志与源码）
+  - 远端 A6000：`C:\opengen_exp014\`（含完整 `checkpoints/` 含 `ckpt_latest_a/b.pt`）
+- **未完成项**:
+  1. 结合 `Exp014 Wave 1` 与 `Exp015 Phase 1–2`（`OCG-EntityGraph-CT`、`MRH-FastSlowCascade`、`Sync-Extrapolation`）的交叉结论，规划下一阶段：`Exp014-D/E/F`（跨模态融合消融、Scaling 与 `212-robot` 真实时序回放）与 `Exp015 Phase 3–4` 的合流与 A6000 / RTX 5060 算力分配。
+- **下一条可执行命令（复核 Exp014 静态门禁、单测与历史目录零改动）**:
+  ```powershell
+  .\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp014; python -m pytest -q exp014/tests; git diff --stat -- open_gen/ experiments/ exp008/ exp009/ exp010/ exp011_mve/ exp011b/ exp012/ exp013/ data001/
+  ```
+
+---
+
+## 2026-12-26 12:38 · Exp014 立项、全套门禁验收、A6000 任务计划程序断连实测通过与 Wave 1（014-0 → 014-A → 014-B → 014-C 首轮）脱机队列启动
+
+[Exp014 实验章程](exp014/CHARTER_EXP014.md) · [Exp014 调度器](exp014/scheduler.py) · [Exp014 一键同步脚本](exp014/sync_from_a6000.ps1) · [断连验证记录](exp014/evidence/00_disconnect_smoke_verified.json) · [Exp014 清晨摘要](exp014/reports/MORNING_DIGEST_EXP014.md) · [Exp013 正式报告](exp013/REPORT_EXP013.md)
+
+- **运行状态**:
+  1. **分支与立项**：已在 `a362867` 基础上合并 `marco/research/capability-codesign`（`c981548`），新建独立分支 `research/exp014-diagnosis` 并完成 `exp014/`（**Exp014 — Diagnosing Asynchronous Representation and Control Bottlenecks**）的实验章程、双口径多阶段评分器、严格因果单变量压力测试套件（`S0–S11` + `10–400ms` 纯视觉延迟扫描）、`float64` 因果同步重采样与时间感知强基线、25D 全状态隔离运动学控制器（`IsolatedKinematicModel`）与异步乱序回放 `AsyncEKF`、真断点续训器（`ckpt_latest_a/b.pt` 双槽原子轮换）及独立后台队列调度器。
+  2. **A6000 脱机断连实测 100% 通过**：确认远端 `a6000` 交流电睡眠超时为 `0x00000000`（永不休眠）；通过 **Windows 任务计划程序（`OpenGen_Exp014_Daemon`，守护进程 `PID=49216`，父级为系统服务 `svchost.exe`，彻底脱离 `sshd.exe`）** 启动队列后，在**完全断开全部 SSH 连接 6 分钟**期间，`00_disconnect_smoke` 连续完成 `1,440` 步 GPU 训练与原子检查点更新并自动无缝切换至 `01_exp014_0_audit`。
+  3. **Wave 1 过夜队列已挂载运行**：远端 `C:\opengen_exp014\queue\` 已按序排入 `01_exp014_0_audit`（运行中）→ `02_exp014_a_kinematics` → `03_exp014_b_decoupled` → `04_exp014_c_round1_reach_push`（总预计连续耗时约 `19.5h`）。本机笔记本 22:30 正常关机完全不影响 A6000 夜间执行；每阶段结束自动更新 `C:\opengen_exp014\reports\MORNING_DIGEST_EXP014.md`。
+  4. **历史零修改校验通过**：`open_gen/`、`experiments/exp_001*..exp_007*`、`exp008/`..`exp013/`、`exp011_mve/`、`exp011b/`、`data001/` **零修改**；全程 **0 Colab GPU 消耗**。
+- **区分设备检查 / 训练 / 任务评测**:
+  - **设备检查与代码门禁**:
+    - 本地静态检查与单测：`.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve exp011b data001 exp012 exp013 exp014` **`All checks passed!`**；本地 `python -m pytest -q exp014/tests exp013/tests exp012/tests exp011b/tests data001/tests exp011_mve/tests` **`35 passed, 2 skipped`**（本地无 MuJoCo 项自动跳过）；
+    - 远端 `a6000` MuJoCo `4.0.1` + CUDA 全量单测：`C:\opengen_exp009\venv\python.exe -m pytest -v exp014/tests exp013/tests` **`14 passed in 18.38s`（0 skipped，含 `IsolatedKinematicModel` 零真值泄漏校验）**；
+    - 远端 `Exp013` 权重完整性与 9 项因果卫生门禁：核验 `C:\opengen_exp013\work_full` 全部 **`60/60` 个 `.pt` 权重 SHA-256 100% 匹配**；确认无任何未来未到达信息泄漏（`max_diff = 0.0`）、同时间戳置换不变、全视觉缺失无 `NaN`、`t=0` 零到达观测全架构一致输出 `0.0`、严格 IEEE `FP32` 下 `B=1` vs `B=8` 批大小不变（`< 1e-5`，同时记录 Ampere `TF32` 舍入差 `1.86e-4`），并实测证实原 `Exp013` `SyncZOHResampleModel` 在 `200us` 亚毫秒间隔下存在 `float32 + 1e4` ULP 吞没（`Exp014` `float64` 重采样已完全修复）；
+    - 远端四阶段全链路 GPU 冒烟（`--action smoke_all_local`）：`014-0 → 014-A → 014-B → 014-C` 共 `7.93 min` 0 报错跑通，其中 `B4` 传统基线冒烟已初步显示在 `Grasp` `180ms` 纯视觉延迟下 `AsyncEKF`（`50.0%`）显著优于简单 `ZOH` / `ConstVel`（`0.0%`）。
+  - **训练（A6000 后台队列自动推进中）**:
+    - 已完成断连验证冒烟 `00_disconnect_smoke`（`4.50 min`，`1,440` 步 GPU 更新 + 原子检查点轮换）；
+    - 队列待执行：`02_exp014_a_kinematics`（`A1_fk`, `A2_spatial_delta`, `A3_cross_modal_ik`, `A5_60ep` × 4 架构 × 3 种子 + `MW-CTAttn` `180ep` 3 倍训练预算探针 = `51` 训练单元）、`03_exp014_b_decoupled`（3 任务 × 4 架构 × 3 种子 × `[B2, B3_frozen, B3_joint, B1]` = `144` 单元，含真断点续训）、`04_exp014_c_round1_reach_push`（复用 `014-B` 4 个共有架构检查点，仅补训 `Sync-ZOH-Age-Delta` 与 `Sync-Extrapolation` `24` 单元）。
+  - **任务评测（进行中与排队中）**:
+    - **进行中 `01_exp014_0_audit`（零重训复测 45 个 `Exp013-C` 冻结权重）**：已完成的前 7 个 `Reach` 权重在原 `C0` 上 `SR_legacy` 复现误差严格为 **`0.00e+00`**，同时同步产出完整 300ms 稳定窗口 `SR_corrected`、超调/重出目标区次数、`Push` 接触/方向误差、`Grasp` 五阶段漏斗（`S1..S5`）及统一配对初态清单基准；
+    - **排队中 `014-A / 014-B / 014-C` 评测**：`A4`（`0..320ms` 纯模态时差）、`A5` 五级开闭环阶梯、`B4`（`Oracle-FullState` / `Classical-ZOH` / `Classical-ConstVel` / `Classical-AsyncEKF`）与 `S0–S11` 单变量正交扰动 + `10–400ms` 纯视觉固定延迟扫描（含 `S5` vs `S7` 同可见集纯乱序对照）。
+- **实际跑过的核心命令**:
+  - 本地门禁：`.\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp011_mve exp011b data001 exp012 exp013 exp014`、`python -m pytest -v exp014/tests`
+  - 远端门禁与四阶段冒烟：`C:\opengen_exp009\venv\python.exe -m pytest -v exp014/tests exp013/tests`、`C:\opengen_exp009\venv\python.exe -u -m exp014.scheduler --root-dir C:\opengen_exp014\work\smoke_4phase --repo-root C:\opengen_exp014\source --exp013-work-dir C:\opengen_exp013\work_full --action smoke_all_local`
+  - 远端任务计划程序守护启动与入队：`powershell -NoProfile -ExecutionPolicy Bypass -File C:\opengen_exp014\register_and_start_daemon.ps1`、`C:\opengen_exp009\venv\python.exe -m exp014.scheduler --root-dir C:\opengen_exp014 --repo-root C:\opengen_exp014\source --exp013-work-dir C:\opengen_exp013\work_full --action enqueue_wave1_overnight`
+- **证据位置**:
+  - 本地已归档：[exp014/CHARTER_EXP014.md](exp014/CHARTER_EXP014.md) · `exp014/evidence/`（`00_disconnect_smoke_verified.json`、`disconnect_verified_heartbeat.json`、`ledger_exp014_0_daytime_partial.jsonl`）· [exp014/reports/MORNING_DIGEST_EXP014.md](exp014/reports/MORNING_DIGEST_EXP014.md)
+  - 远端 `a6000` 持续生成中：`C:\opengen_exp014\evidence\`（`summary_exp014_0.json`、`summary_exp014_a.json`、`summary_exp014_b.json`、`summary_exp014_c.json` 及对应 `ledger_*.jsonl`）· `C:\opengen_exp014\reports\MORNING_DIGEST_EXP014.md` · `C:\opengen_exp014\heartbeat\daemon_heartbeat.json`
+- **未完成项（12月27日上午查看摘要后按证据触发）**:
+  1. 运行下方一键增量同步命令，拉取夜间完成的 `Exp014-0 / A / B / C(首轮)` 汇总 JSON 与 `MORNING_DIGEST_EXP014.md`；
+  2. 根据 `Exp014-A/B/C` 实测裁决：① `Sync-ZOH-Age` 是否已追平原生异步模型；② 25D 状态解耦或全状态监督是否解决了 `Reach` / `Grasp` 漏斗卡点；③ 决定是否对筛选出的候选模型补跑 `Exp014-C` `Grasp` 并进入 `Exp014-D`（`D0–D4` 跨模态融合消融）、`Exp014-E`（训练动力学与容量扩展）及 `Exp014-F`（`212-robot` 真实时序回放与墙钟延迟评测）。
+- **下一条可执行命令（今晚关机前或明早开机后：一键查看 A6000 实时队列心跳并增量拉取最新证据与清晨摘要）**:
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File exp014/sync_from_a6000.ps1
+  ```
+
+---
+
 ## 2026-12-26 10:12 · Exp013 全套 60/60 单元（MuJoCo 三阶段机械臂闭环 C + dysts 跨系统外部验证 A）完整收官归档
 
 [Exp013 立项说明](exp013/CHARTER_EXP013.md) · [Exp013 正式报告](exp013/REPORT_EXP013.md) · [Exp013 汇总 JSON](exp013/evidence/summary_exp013.json) · [Exp013 账本](exp013/evidence/ledger_exp013.jsonl) · [Exp013 专家基准](exp013/evidence/oracle_stats_13c.json) · [Exp013 远端权重哈希清单](exp013/evidence/remote_checkpoint_manifest.json) · [Exp012 正式报告](exp012/REPORT_EXP012.md)
@@ -116,15 +218,56 @@
 
 ---
 
-## 2026-12-25 · 当前目标与执行顺序（路线基准 `d43a29c` / `4a51dd4`）
+## 2026-12-25 · 以机器人能力为目标的联合设计（Co-design）
 
-**继续 Exp011B，保留已完成单元和正在运行的任务。** 已按 `52fdaf4` 开工的执行者可直接沿用下方四项复核、种子与评测约定。切换阶段前先核对本地进度、账本与检查点，合并本次文档更新，不因路线调整重跑实验。下文历史记录中的算力状态和扩模计划仅供追溯。
+**本分支仅供研究规划。** 据项目负责人同步，Gemini 正在运行 Exp013。当前运行沿用启动时的代码、配置、数据划分、种子、预算、检查点和评测协议。无需切换分支、合并、重启或追加实验。本页没有核验运行进度，也不把计划记为结果。后续建议从本轮归档后开始讨论。
 
-### 核心问题与立项准则
+### 长期方向与立项准则
 
-> 如何设计一种神经网络，使其能够直接接收具有不同采样频率和物理时间戳的多源异步 Token，并在采样条件变化时保持稳定的状态估计与控制能力？
+Open-Gen 的长期目标是让机器人利用不同来源、频率和物理时间戳的观测，在传感器、硬件和任务改变后仍能稳定操作。近期里程碑是持续估计物理状态，并在采样频率变化、延迟、乱序和短时中断下按时完成闭环控制。后续依据实际瓶颈推进视觉、本体与触觉融合、跨夹爪和跨机械臂迁移、少样本与一次示范。
 
-**新增实验前，先说明它如何回答这个问题。** 写清改变哪个变量、固定哪些信息、用什么指标判断，以及结果将影响哪项架构或控制决策。不能直接回答核心问题的想法先列入研究储备。已有对照能回答的问题，优先复用证据。
+> 新实验应当帮助构建目标能力、定位能力瓶颈，或解释关键机制，满足其中一项即可。允许复现、吸收和联合优化已有技术。长期目标保持开放，单次实验明确变量、比较对象、评价标准和结果将影响的决策。
+
+成熟方案可以直接成为系统组件，记录来源、许可、适配改动与验证结果。论文创新性在整理可发表贡献时单独评估。探索 GEN 的公开能力时，区分可观察行为、公开技术描述和我们自己的架构假说。
+
+### 两类实验如何相互指导
+
+| 实验 | 做法 | 可以得出的结论 |
+|---|---|---|
+| 系统联合优化 | 以当前最佳可复现系统为起点。针对同一失败场景，可同时调整采样与通信、事件表示、网络、训练目标、推理缓存和控制器。在相同任务与资源约束下配对重测。 | 判断整套方案是否更好，同时记录精度、实时性和资源代价。 |
+| 受控机制验证 | 对最影响下一步决策的改动做单因素或交叉消融，固定其他条件。先复用可比较的证据。 | 判断具体因素的贡献、交互作用和失效边界。联合改动的总增益不能直接归给某个模块。 |
+
+例如，当晚到的关节反馈使跟踪误差增大时，同时考察主机轮询与模型更新方式。用原调度和改进调度分别搭配原估计器和新估计器，比较四种组合。若调度优化已解决问题，就保留简单模型。若两者配合才有效，则记录协同条件。
+
+### 文献对设计的启示
+
+下表汇总外部工作，包含近期预印本。文献中的结果仅适用于各自实验条件，以下均为可借用的方法或待检验的假说。
+
+| 参考工作 | Open-Gen 可以借鉴的设计 |
+|---|---|
+| [InFuser](https://arxiv.org/abs/2203.08715) · [Chronos Policy](https://changhaowang.github.io/chronospolicy/) | 比较连续时间隐状态与物理时间注意力。把采样时间、计划执行时间和训练时序随机化分开评估。 |
+| [TCSC](https://arxiv.org/abs/2612.10438) · [异步观测下的世界模型](https://arxiv.org/abs/2609.07299) | 同步方法也可能有效。比较最近值保持、观测年龄、因果同步和原生事件流。仅在调度确实可知时提供下一次刷新信息。 |
+| [乱序多传感器估计](https://doi.org/10.1016/j.automatica.2011.02.030) · [历史事件回放](https://autowarefoundation.gitlab.io/autoware.auto/autowareauto/state-estimation-nodes-design.html) | 在动力学可建模时加入经典滤波与迟到观测回放，比较精度、历史缓存和重算开销。 |
+| [SIMPLER](https://proceedings.mlr.press/v270/li25c.html) · [AsyncRoboSim](https://corl26-async-robosim.dgrnd8pzg9mss.amplifyapp.com/) | 简单系统用于解释机制，候选模型进入匹配目标硬件的闭环仿真再排序。补测推理期间物理世界继续运行的表现。 |
+| [UMI](https://arxiv.org/abs/2402.10329) · [MimicGen](https://github.com/NVlabs/mimicgen) · [RECAP](https://www.pi.website/blog/pistar06) | 根据瓶颈选择采集与部署延迟匹配、示范扩增或真实执行纠错。将改进用数据与最终测试集隔离。 |
+
+### Exp013 归档后的决策顺序（备选）
+
+1. **从结果找瓶颈。** 对照原协议整理逐条件结果、失败样本和资源开销。区分未测、低置信度和已复现的失败。优先选择一项最限制任务成功的因素。以下各项按需选用。
+2. **用已有硬件记录校准仿真。** 从 212 机械臂的 [试点报告](https://github.com/li-dev-wei/212-robot/blob/5bcf10e18f761cae1dc2ae82157e4814a0f9339f/benchmark/docs/BASELINE_V1_REPORT.md) 和 [数据规范](https://github.com/li-dev-wei/212-robot/blob/5bcf10e18f761cae1dc2ae82157e4814a0f9339f/benchmark/docs/DATA_SPEC.md) 提取主机读取节奏、反馈序号及跨轴年龄差。将这些时序回放到 MuJoCo 轨迹上，与人工扰动配对。主机读取时刻不能代替电机采样时刻，未知时间保留缺失标识。该试点未验证独立急停，现阶段只用离线日志。
+3. **区分估计与控制。** 保留两到三个有互补性的候选。先固定控制器比较状态估计和扰动恢复，再按需联合训练策略。离线回放匹配可见事件，闭环匹配初态、目标、控制频率和扰动，让各模型自行演化。优先选择动态跟踪或接触修正等时间敏感任务。
+4. **核实实时收益。** 区分采样、到达、查询、推理结束、指令发送和实际执行时间。决策只能利用已到达信息与已知动作历史。执行时间未知时使用计划值并标明来源。先做可复现的事件时间仿真，再做不停表的墙钟评测。联合报告跟踪误差、恢复时间、成功率、P95/P99 端到端延迟、控制超期率与显存。
+5. **逐级迁移。** 从独立真机日志回放开始。硬件安全条件和独立急停完成现场验证后，再考虑只读影子运行与受限闭环。分别报告零样本迁移、少量真机适配和纯真机训练。根据失败类型修正仿真、采集或系统设计。
+
+**扩模由证据触发。** 若离线误差下降而闭环退化，先检查执行延迟、调度和数据分布。若增加独立轨迹持续改善留出结果，优先扩数据。若容量对照在相同评测协议下稳定改善任务表现且符合部署预算，再考虑放大模型。跨规模验证、完整 Scaling Law 和百万轨迹生产均不作为进入真机验证的前提。
+
+**后续交接建议**。记录目标能力、失败条件、修改组合、对照与固定项、主要指标和代价、证据路径、保留或撤销的理由，以及下一项决策。
+
+---
+
+## 既有实验方案与历史交接
+
+以下从 `4a51dd4` 保留 Data001、Exp011B 和 Exp013 等原计划，供核对既有实验编号与协议。历史排期不代表当前进度，文中的命令无需因本次文档更新重新运行。
 
 **本轮调整取代 `d43a29c` 中的 Exp013 排期。** C（机械臂传感器频率泛化）是主验证，A（跨动力学系统）用于外部验证。B（连续时间上下文学习）移入 GEN 一次示范研究储备，取消上下文长度扫描。D（时间组织方式对照）合并到标准评测，不单独立项。这里的 A–D 仅指原 Exp013 的四个方向，不改变历史实验分组或 Exp011B 的复核要求。
 

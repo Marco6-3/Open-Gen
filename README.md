@@ -1,6 +1,14 @@
 # OpenGen-Lab · Open-Gen 可证伪具身基础模型架构研究
 
-[长期研究路线图](docs/OPEN_GEN_RESEARCH_ROADMAP.md) · [Exp010 Stage 0–2 实证报告](exp010/REPORT_EXP010_STAGE1.md) · [Exp010 主方案](docs/EXP010_PHYSICAL_TIME.md) · [假说矩阵 H1–H7](docs/EXP010_HYPOTHESIS_MATRIX.md) · [Benchmark 规格](docs/EXP010_BENCHMARK_SPEC.md) · [Exp009 复核](exp009/README.md) · [Exp008 报告](exp008/REPORT_EXP008.md) · [Exp007 报告](REPORT.md) · [最新交接](NEXT.md)
+默认研究分支为 `research/exp010-physical-time`，包含 Exp001–015 的代码和已归档结果。`main` 保留上游原版，供复现和比较。下一步工作见[研究交接](NEXT.md)。
+
+| 最近实验 | 已完成的工作 | 证据 |
+|---|---|---|
+| [Exp015](exp015/NEXT.md) | A100 完成 17 种架构的初筛和 8 种架构的确认实验。Phase 2 完成后暂停，尚未开始扩模和反事实消融。 | [实验账本](exp015/evidence/ledger_exp015.jsonl) · [阶段状态](exp015/evidence/campaign_status.json) |
+| [Exp014](exp014/reports/MORNING_DIGEST_EXP014.md) | A6000 完成首轮评分复核、运动学诊断、估计与控制解耦、同步基线对照。 | [实验章程](exp014/CHARTER_EXP014.md) · [证据目录](exp014/evidence/) |
+| [Exp013](exp013/REPORT_EXP013.md) | 完成 60 个训练单元，覆盖机械臂闭环控制和跨动力学系统验证。 | [汇总](exp013/evidence/summary_exp013.json) |
+
+[长期研究路线图](docs/OPEN_GEN_RESEARCH_ROADMAP.md) · [Exp012](exp012/REPORT_EXP012.md) · [Exp011B](exp011b/REPORT_EXP011B.md) · [Exp011](exp011_mve/REPORT_EXP011_MVE.md) · [Exp010](exp010/REPORT_EXP010_STAGE1.md) · [Exp009](exp009/README.md) · [Exp008](exp008/REPORT_EXP008.md) · [Exp007](REPORT.md)
 
 ---
 
@@ -12,17 +20,17 @@
 
 1. **`[官方公开事实]`**：Generalist AI 官方博客公开声明，及同行评议/预印本论文（如 *Chronos Policy*, arXiv:2610.13929v1）中明文给出的方法与数据。
 2. **`[第三方架构推测]`**：上游 [open_gen/gen_model.py](open_gen/gen_model.py) 与 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 属于第三方反推重构，在本项目中明确作为 **`Hypothesis v0`**（待证伪假说集合），**不代表 Generalist AI 官方实现**。
-3. **`[我方已有实测]`**：`Exp001–Exp009` 实际运行并留存原始证据、哈希清单与审计局限的仿真实验结果（含负结果与评测更正）。
+3. **`[我方已有实测]`**：`Exp001–Exp015` 各已完成阶段实际运行并留存原始证据、哈希清单与审计局限的仿真实验结果（含负结果与评测更正）。
 4. **`[待验证假说]`**：在 `Exp010` 及后续子课题中预注册、等待实验证伪的研究假说。
 
 > **免责与范围声明**：本项目与 Generalist AI 无任何隶属关系。当前全部闭环结果均来自 2D/3D 仿真环境（含 MuJoCo Franka Emika Panda），**尚未验证真实视觉大规模迁移或物理真机部署**。原始 `open_gen/gen_model.py` 与 `Exp001–Exp009` 历史归档均保持零修改只读保护。
 
 ---
 
-## 二、当前主线 · 子课题 1（Exp010，Stage 0–2 实证收口）
+## 二、物理时间研究起点（Exp010，Stage 0–2）
 
 > **When Does Physical Time Matter? Investigating Temporal Information in Asynchronous Robot Policies**
-> （分支：`research/exp010-physical-time`｜当前状态：完成 Stage 0 纯 CPU 门禁、Exp009 全量 512 场景零训练复审与 H5 三重分离裁决，以及 Tier 1 全部 9 项解析孪生 `2M`/`32.7M` 417 runs 主实验，详见 [REPORT_EXP010_STAGE1.md](exp010/REPORT_EXP010_STAGE1.md)；Stage 3 3D MuJoCo 闭环暂缓待启）
+> Exp010 在 `research/exp010-physical-time` 上完成 Stage 0 纯 CPU 门禁、Exp009 全量 512 场景零训练复审与 H5 三重分离裁决，以及 Tier 1 全部 9 项解析孪生 `2M`/`32.7M` 417 runs 主实验，详见 [REPORT_EXP010_STAGE1.md](exp010/REPORT_EXP010_STAGE1.md)。后续机械臂闭环实验见 [Exp013](exp013/REPORT_EXP013.md)。
 
 - **核心问题**：首先严格拆解原生异步多速率输入的收益究竟来自 **① 更多数据包密度**、**② 最新观测包龄（含各模态独立包龄）**、**③ 真实历史采样间隔**，还是 **④ 查询动作执行时间信息**。
 - **关键设计**：
@@ -74,13 +82,22 @@ Open-Gen/
 ├── exp008/                    # [只读] Exp008 Franka Panda 3D MuJoCo 资产、L4 证据与门禁脚本
 ├── exp009/                    # [只读] Exp009 RTX A6000 Scaling 证据、图表与 README.md 复核
 ├── exp010/                    # Exp010 物理时间可证伪研究框架（Stage 0 代码、单测与门禁证据）
+├── exp011_mve/                # Exp011 最小验证实验
+├── exp011b/                   # Exp011B 因果复核
+├── data001/                   # 数据生成与评测支持
+├── exp012/                    # 机制验证
+├── exp013/                    # 机械臂闭环与跨系统验证
+├── exp014/                    # A6000 诊断实验和首轮结果
+├── exp015/                    # A100 架构筛选和多种子确认
 ├── tests/                     # Exp007 回归与防作弊单元测试
 └── NEXT.md                    # 按时间顺序维护的跨轮研究交接
 ```
 
-**分支拓扑（严格线性演进，全部历史分支保留）**：
+**分支与归档**
+
 - `main`：与上游 `kyegomez/Open-Gen` (`394e12e`) 保持完全一致，不改写；
-- `research/opengen-cpu-baseline` → `research/exp007-colab-results` → `research/exp008-3d-timing` → `research/exp008-results` → `research/exp009-a6000-scaling` → `research/exp010-physical-time`（当前默认展示与活跃分支）。
+- `research/opengen-cpu-baseline` → `research/exp007-colab-results` → `research/exp008-3d-timing` → `research/exp008-results` → `research/exp009-a6000-scaling` → `research/exp010-physical-time`（默认研究分支）。
+- `research/exp014-diagnosis` 和 `research/exp015-a100-architecture-swarm` 从 Exp013 的 `a362867` 分出，现已合回默认研究分支。`research/capability-codesign` 的设计记录保留在 [NEXT.md](NEXT.md) 中。
 
 ---
 

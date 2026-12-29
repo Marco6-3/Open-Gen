@@ -1,0 +1,15 @@
+{
+  "timestamp_iso": "2026-12-26T12:17:37",
+  "pid": 49216,
+  "version": "0.14.0",
+  "daemon_state": "running_job",
+  "active_job": "01_exp014_0_audit",
+  "progress": {},
+  "free_disk_gb": 293.08,
+  "gpu_live": {
+    "vram_used_mib": 730.0,
+    "vram_total_mib": 49140.0,
+    "gpu_util_pct": 7.0,
+    "gpu_temp_c": 69.0
+  }
+}
