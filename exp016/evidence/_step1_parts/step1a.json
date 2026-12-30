@@ -1,0 +1,13 @@
+{
+  "n_ledger_records": 72,
+  "n_verified": 72,
+  "n_mismatches": 0,
+  "all_verified": true,
+  "mismatches": [],
+  "d_out_by_task": {
+    "reach": 29,
+    "push": 29,
+    "grasp": 30
+  },
+  "binding_rule": "exact (task, arch, seed, scale=2M, d_out, config_hash, checkpoint_sha256, state_dict_sha256) with zero fallback"
+}

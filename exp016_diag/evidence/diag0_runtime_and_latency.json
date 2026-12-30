@@ -1,0 +1,62 @@
+{
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.4",
+  "torch": "2.4.1",
+  "cuda": "12.4",
+  "gpu_name": "NVIDIA RTX A6000",
+  "gpu_cc": "8.6",
+  "mujoco": "4.0.1",
+  "numpy": "2.0.1",
+  "source_sha256": {
+    "exp015\\env_and_scorers.py": "79464aa6009c51d7c942d7954b5d7339be7712f8c3fe38fc0e7d01e7676acb3f",
+    "exp015\\runner.py": "e40cce29c4eaf7924d21e767d488d240e7ccf7792b7adbb27204f20a5abab048",
+    "exp015\\models\\agent_b.py": "e0d4573d74a63febc020c9db4ac32e9fb3fc92d12bc3b4dc5b25f65816741ab7",
+    "exp016\\models.py": "31a50cd3b2681e06d900f32c7e3b0d4bbe2f2e786c265b42ae71483122830b4d",
+    "exp016\\checkpoints_and_splits.py": "776f39e1ba8e6e5827dc4a012d0ea2bb0fb22f76d005134278cf735b315c9010",
+    "exp016\\probes_and_training.py": "033c40a82ecf1f07dab89c26f3a953f01c7257f0b86bb6a3d00a06cd53237ee8"
+  },
+  "uncontended_b1_latency_a6000": {
+    "push__B_Sync_Geo__2M__uncontended": {
+      "p50_ms": 11.83960004709661,
+      "p95_ms": 12.315755151212215,
+      "p99_ms": 13.206830844283102,
+      "mean_ms": 11.910277670249343,
+      "meets_50hz_p99": true
+    },
+    "push__D_Async_Geo__2M__uncontended": {
+      "p50_ms": 13.532999902963638,
+      "p95_ms": 14.219735073857011,
+      "p99_ms": 17.873477349057794,
+      "mean_ms": 13.683772655203938,
+      "meets_50hz_p99": true
+    },
+    "push__R_Latest_Geo_MLP__2M__uncontended": {
+      "p50_ms": 5.630000028759241,
+      "p95_ms": 5.892115249298514,
+      "p99_ms": 6.741493083536622,
+      "mean_ms": 5.696168326151867,
+      "meets_50hz_p99": true
+    },
+    "grasp__B_Sync_Geo__2M__uncontended": {
+      "p50_ms": 11.89580000936985,
+      "p95_ms": 12.488780287094416,
+      "p99_ms": 14.737302986904979,
+      "mean_ms": 11.98537535344561,
+      "meets_50hz_p99": true
+    },
+    "grasp__D_Async_Geo__2M__uncontended": {
+      "p50_ms": 13.823900138959289,
+      "p95_ms": 14.303925284184515,
+      "p99_ms": 16.495439987629652,
+      "mean_ms": 13.925243988633156,
+      "meets_50hz_p99": true
+    },
+    "grasp__R_Latest_Geo_MLP__2M__uncontended": {
+      "p50_ms": 5.760200088843703,
+      "p95_ms": 5.941035063005984,
+      "p99_ms": 6.383579275570808,
+      "mean_ms": 5.795279343922933,
+      "meets_50hz_p99": true
+    }
+  }
+}

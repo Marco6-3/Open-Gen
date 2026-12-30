@@ -1,5 +1,43 @@
 # OpenGen-Lab 研究交接
 
+## 2026-12-30 · Exp016 补充诊断（`exp016_diag/`，零新训练）完成与一页中文结论归档
+
+[一页中文诊断结论](exp016_diag/DIAGNOSTIC_CONCLUSION_CN.md) · [Diag 0 运行时与独占延迟](exp016_diag/evidence/diag0_runtime_and_latency.json) · [Diag 1 历史 180 ms 复现](exp016_diag/evidence/diag1_exp015_180ms_replay.json) · [Diag 2 接触力与停推 v2](exp016_diag/evidence/diag2_push_contact_and_braking_v2.json) · [Diag 3 同快照分叉](exp016_diag/evidence/diag3_contact_snapshot_fork.json) · [Diag 4 帧间纠偏余弦](exp016_diag/evidence/diag4_interframe_direction_audit.json) · [离线汇总](exp016_diag/evidence/offline_diag_summary.json)
+
+- **运行状态**: 在 `Exp016` 自然收官归档且 `a6000` 空闲后，于独立目录 `exp016_diag/` 完成全部零训练补充诊断（`EXIT_CODE=0`，**0 新训练、0 扩模、0 覆盖 `exp013`–`exp016`**）。结项确认 `a6000` 空闲（`1,035 / 49,140 MiB`, `2%` util, `68°C`）。
+- **区分设备检查 / 训练 / 任务评测**:
+  - **设备与版本核验**: `a6000`（`RTX A6000 cc 8.6`, `Windows 10`, `PyTorch 2.4.1+cu124`, `MuJoCo 4.0.1`, `numpy 2.0.1`）vs `Exp015`（`A100 cc 8.0`, `PyTorch 2.14.1+cu130`, `MuJoCo 4.2.0`, `Linux`）；独占 GPU `B=1` P99 延迟全部满足 `50 Hz (<20 ms)`：`R` `6.38–6.74 ms`, `B_Sync_Geo` `13.21–14.74 ms`, `D_Async_Geo` `16.50–17.87 ms`。本地 `ruff`（`exp014–016, exp016_diag`）与 `pytest`（`exp016/tests`, `exp016_diag/tests`）通过。
+  - **训练**: **0 步**（严格复用冻结权重与轨迹）。
+  - **任务评测与诊断核心发现**: ① 历史 `ep_seed*13+7` 下 `fp32_fixed108`/`b48`/`b1` 严格 `max_abs_action_diff == 0.0`（`8/48` vs `8/48`），而 `bf16_tf32_dyn` 在 step 2 分叉（`max_abs=1.7734`, `6/48` 翻转）；② 双独立 workcell 证实 `Push` 的 `raw_cfrc_ext == 0.0 N`、`touch_force == 0.0 N`（`mj_contactForce` 真实接触力 `45.27 N`）；③ 同接触快照分叉中 `F5` 过冲 `0.0 mm`、`F4` 专家接管 `SR=87.5%–95.8%`、`F2` 仅改位置暴跌至 `1.4%–4.2%`、`F3` 同时修正位置与速度在 `400 ms` 回升至 `65.3%–69.4%`（`10 ms` 仍落后 `F4` 约 `39–43 pp`）；④ `s303` Grasp 35 例未分类失败 **`35/35` 为纯 Z 轴抬高 `+77.49 mm`**（水平仅 `14.27 mm`, `0` 掉落）；⑤ 帧间扰动 `Grasp` 下 `D_Async_Geo` 纠偏余弦 `+0.116 (58.1%)` > `B (+0.068)` > `R (-0.040)`；`Push` 因力通道为 0 几乎不可观，三模型余弦均为负。
+- **证据位置**: `exp016_diag/` · `exp016_diag/evidence/` · 云盘 `H:\我的云端硬盘\OpenGen-Research\Exp016_PostDiag_A6000\`
+- **实际跑过的核心命令**: `python -m exp016_diag.offline_analyses`、`C:\opengen_exp009\venv\python.exe -u -m exp016_diag.remote_diag_suite`、`C:\opengen_exp009\venv\python.exe -u -m exp016_diag.verify_cfrc_unmutated`
+- **未完成项 / 下一步**: 补齐 Push 真实接触力传感器后做“接触力开关 × 少量 DAgger 接触后刹车纠错示范”的 2×2 最小对照（MJPC 延后，Rerun 留待真机日志接入）。
+- **下一条可执行命令**:
+  ```powershell
+  python -m pytest -q exp016/tests exp016_diag/tests; .\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp014 exp015 exp016 exp016_diag; git diff --stat -- open_gen/ experiments/ exp008/ exp009/ exp010/ exp011_mve/ exp011b/ exp012/ exp013/ exp014/ exp015/ data001/
+  ```
+
+---
+
+## 2026-12-30 · Exp016 全套（Step 1 零重训审计 72 权重 + Step 2/3 共 50 新训单元）A6000 收官归档
+
+[Exp016 正式报告](exp016/REPORT_EXP016.md) · [Exp016 实验章程](exp016/CHARTER_EXP016.md) · [Step 1 汇总](exp016/evidence/summary_exp016_step1.json) · [Step 2 汇总](exp016/evidence/summary_exp016_step2.json) · [Step 3 汇总](exp016/evidence/summary_exp016_step3.json) · [50 权重哈希清单](exp016/evidence/remote_checkpoint_manifest.json)
+
+- **运行状态**: 实验室 `NVIDIA RTX A6000`（`49,140 MiB`）已完成 **Exp016 全套三阶段**（`1A–1E` 零重训审计 + `30` 个 Step 2 `2M` 单元 + `8` 个 Step 3 5 种子补测 + 自动门禁触发 `12` 个 `8M` 配对扩模 = **50/50 新训单元，`645.8 MB`**），结项显存已清零空闲（`1,035 / 49,140 MiB`，利用率 `2%`，温度 `66°C`）。历史目录（`open_gen/`、`experiments/`、`exp008/`–`exp015/`、`exp011_mve/`、`exp011b/`、`data001/`）**零修改**。
+- **区分设备检查 / 训练 / 任务评测**:
+  - **设备检查与门禁**: 本地 `pytest -q exp014/tests exp015/tests -rs` **`237 passed, 3 skipped`**；远端 `a6000` 补跑 `NEXT.md` 指定的 3 项 MuJoCo 测试 **`3 passed in 51.80s`**；`exp016/tests` 本地 `10 passed in 3.24s`、远端 `10 passed in 7.22s`，`ruff` 0 报错；A6000 并发校准：`w=4` `1.33 units/min` → `w=8` `2.30 units/min` (`91%` GPU) → **`w=12` `3.13 units/min` (`2.35×`, `17.1 GB`, `91%` GPU)**。
+  - **训练（50 个独立单元，`T3a` 双视图监督，共享无外推抽取与读出头）**: `step2_2x2`（`A/B/C/D/R × {push, grasp} × {101, 202, 303}` = 30 单元，`w=12`, `60m25s`）+ `step3_5seed`（`B/D × {push, grasp} × {404, 505}` = 8 单元）+ `step3_8m`（`B/D × {push, grasp} × {101, 202, 303}` = 12 单元，`w=4`, `98%` GPU util）。
+  - **任务评测**: Step `1A` `72/72` SHA-256 与任务绑定通过；Step `1B` `fixed108 + strict_fp32` 下 `24/24` 内部零差异（`orig_6cond_mix` 复现动作分叉）；Step `1C` `s303 400ms` 抓取 `47/48` 过 Stage 5、`12/48` 过 Stage 6（35 例全为 `steady_offset_unclassified`）；Step `1D` 证实 `S8` 反转完全由 `108` 截断引起（无截断 `Q2_dup4x_full_cap432` 下 `MW-CTAttn`/`Sync-ZOH` `6/6` 零差异）；Step `1E` 关物体两帧外推使 `EntityGraph` Push `400 ms` 从 `16.7%/18.1%` 升至 `41.0%/45.8%`；Step 2/3 在全新确认集 `test_confirm_016` 证实 Grasp 跃升主要来自显式相对几何（`B−A: +66.0 pp`, `D−C: +72.1 pp`, `LongCarry` `93.1%–99.3%`），无历史 `R_Latest_Geo_MLP`（`155K`）取得 Push `S0=84.7%/StrNT=66.0%` 与 Grasp `StrNT=93.9%`；**5 种子下 `D_Async_Geo` 在 Grasp 触发 `8M` 门禁并在 `8M` 进一步提升至 `LD180+=85.4%`（vs `B 72.7%`），但在 Push 上 `2M`（`-19.44 pp, 1/5`）与 `8M`（`11.3%` vs `51.9%`）均持续崩塌**。
+- **证据位置**: [exp016/REPORT_EXP016.md](exp016/REPORT_EXP016.md) · `exp016/evidence/` · 云盘 `H:\我的云端硬盘\OpenGen-Research\Exp016_A6000\` · 远端权重 `a6000:C:\opengen_exp016\work\units\`
+- **实际跑过的核心命令**: `exp016.step1_audit_and_push_diag --part all/--part 1e`、`exp016.a6000_parallel_orchestrator --mode calibrate/step2_train_2x2/step3_confirm_and_scale --workers 12`
+- **未完成项**: 独立目录 `exp016_diag/` 补充诊断（历史 Exp015 180 ms 原种子/分批复现、真实 `mj_contactForce` 与停推指标 v2、同快照因果分叉、Step 1C 35 例 `dx/dy/dz`、帧间扰动纠偏方向余弦检验与独占 `B=1` P99 延迟）。
+- **下一条可执行命令**:
+  ```powershell
+  python -m pytest -q exp016/tests; .\.venv\Scripts\python.exe -m ruff check --select F,I,E9 exp016
+  ```
+
+---
+
 ## 2026-12-29 · Exp014 和 Exp015 合入默认研究分支
 
 后续研究从 `research/exp010-physical-time` 继续。Exp014（`8380dec`）与 Exp015（`0f07163`）都基于 Exp013（`a362867`）。`research/capability-codesign`（`c981548`）的联合设计记录已完整保留在下方 12 月 25 日的交接中。`main` 仍指向上游原版。
